@@ -10,7 +10,7 @@
   "privacyPolicyUrl": "https://prabinpebam.github.io/focus-notes/privacy/",
   "supportUrl": "https://github.com/prabinpebam/focus-notes/issues",
   "copyright": "© 2026 Prabin Pebam. Focus Notes' own code is under the MIT License; the Microsoft DirectX files it includes are under Microsoft's terms.",
-  "siteOnly": ["Pick a swatch to see one."],
+  "siteOnly": ["Pick a swatch."],
   "about": [
     "Every note is a Markdown file in a project folder you choose, with its own history. Keep a project on this computer only, or sign in with your own GitHub account and Focus Notes backs it up to your own private repository.",
     "Rewrite selected words with a prompt or a preset. Connect an AI app you already run, an online service with your own API key, or GitHub Copilot, if you already use it in your terminal. Choose your default connection in Settings. Focus Notes does not install or run AI models; cloud services have their own terms and charges.",

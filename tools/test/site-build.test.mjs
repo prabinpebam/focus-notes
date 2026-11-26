@@ -70,7 +70,7 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     expect(render({ ...(await readContent(content)), help: [...(await readContent(content)).help, ...stubs] }, { assets: { css: [], fonts: [] } }).some((f) => f.file === "help/not-written-yet/index.html")).toBe(false);
   });
 
-  it("HLP-01, D-174: the landing page is visual first: the hero, the featured sections and the closing line, 120 words at most, every screenshot sized and described", async () => {
+  it("HLP-01, D-174: the landing page is visual first: the hero, the featured sections and the closing line, 140 words at most (D-434), every screenshot sized and described", async () => {
     const html = await read(out, "index.html");
     const landing = JSON.parse(await readFile(join(content, "landing.json"), "utf8"));
     const ids = [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
@@ -117,7 +117,7 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     await mkdir(o, { recursive: true });
     await writeFile(join(o, "index.html"), `<main><p>${"word ".repeat(21)}</p>${"<p>five words in a line</p>".repeat(30)}</main>`);
     const problems = await checkSite(o);
-    expect(problems).toEqual(expect.arrayContaining([expect.stringMatching(/a text block of 21 words/), expect.stringMatching(/171 words of visible text \(at most 120/)]));
+    expect(problems).toEqual(expect.arrayContaining([expect.stringMatching(/a text block of 21 words/), expect.stringMatching(/171 words of visible text \(at most 140/)]));
   });
 
   it("every page is the design system's document: light and dark by the visitor's setting, no script, one main heading, the site's links", async () => {

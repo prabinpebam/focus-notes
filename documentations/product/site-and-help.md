@@ -54,7 +54,7 @@ Visual first, in the manner of apple.com's product pages (D-174). Pictures carry
 
 **Not on the landing page:** prose paragraphs and bulleted prose. The questions people ask before installing, *Is it for you?* and how it works are help centre articles, reached through *Learn how it works*.
 
-**Limits, checked when the site is built:** at most about 120 words of visible text outside the navigation and footer, no text block over 20 words, and VVS ≥ 80 (D-127). Every image has alt text, a width and a height. The type is the system's display sans, never the note font. Every claim is true of the release it links to.
+**Limits, checked when the site is built:** at most about 140 words of visible text (D-434; 120 before 1.1.0) outside the navigation and footer, no text block over 20 words, and VVS ≥ 80 (D-127). Every image has alt text, a width and a height. The type is the system's display sans, never the note font. Every claim is true of the release it links to.
 <h2 id="the-help-centre">The help centre</h2>
 
 Help is the product site's `/help/` (D-442): [Help](https://prabinpebam.github.io/focus-notes/help/), built from `site/help/<id>.md` (the home `index.md`, eight section pages and the articles) by `tools/site/build.mjs` through the site's renderer and the design system, with no Slate shell: the `siteHelp` view (breadcrumbs, the TL;DR in a filled band, the article, and a footer with no link to the team docs). It's separate from these team docs: Help never links to the specification, and it's never reviewed through the Slate site. Its articles are written for people who write, in the [writing guide's](../design/help-writing.md) voice.

@@ -119,8 +119,8 @@ export async function placeApp(app, out) {
 }
 
 const HTML_REF = /\s(href|src|srcset)="([^"]*)"/gi;
-/** The landing page's word budget and its longest block (D-174; packages/core/src/site.ts says the same). */
-export const LANDING_WORDS = 120;
+/** The landing page's word budget and its longest block (D-174, raised to 140 by D-434; packages/core/src/site.ts says the same). */
+export const LANDING_WORDS = 140;
 export const LANDING_BLOCK = 20;
 const count = (s) => s.split(/\s+/).filter(Boolean).length;
 /**

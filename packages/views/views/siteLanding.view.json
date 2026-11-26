@@ -441,31 +441,6 @@
                   {
                     "type": "Icon",
                     "props": {
-                      "name": "lock",
-                      "size": "l"
-                    }
-                  },
-                  {
-                    "type": "SiteText",
-                    "props": {
-                      "value": {
-                        "t": "site.tile.private"
-                      },
-                      "look": "tile",
-                      "as": "h3"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "SiteSection",
-                "props": {
-                  "tone": "tile"
-                },
-                "children": [
-                  {
-                    "type": "Icon",
-                    "props": {
                       "name": "check",
                       "size": "l"
                     }

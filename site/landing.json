@@ -1,5 +1,5 @@
 {
-  "$comment": "The landing page (D-174, D-176): visual first, a few words each. The hero, up to five featured sections, and the closing line; the tiles and the buttons are in the view document (packages/views/views/siteLanding.view.json). Each image is the app's own window (apps/desktop/e2e/site-catalog.spec.ts, cut out by tools/site/scenes.py), light mode unless a section says otherwise. The Themes section shows the same note in every built-in theme, chosen by swatches with a Light / Dark switch. WP-10.5 writes the final words.",
+  "$comment": "The landing page (D-174, D-176): visual first, a few words each. The hero, up to five featured sections, and the closing line; the tiles and the buttons are in the view document (packages/views/views/siteLanding.view.json). Each image is the app's own window (apps/desktop/e2e/site-catalog.spec.ts, cut out by tools/site/scenes.py), light mode unless a section says otherwise. The Themes section shows the same note in every built-in theme, chosen by swatches with a Light / Dark switch. The 1.1.0 words (D-434): five sections, no eyebrows, 140 words at most.",
   "draft": "WP-10.5",
   "headline": "Write. Nothing else.",
   "line": "A calm writing app. Plain files on your computer or in your own GitHub.",
@@ -9,20 +9,45 @@
   },
   "features": [
     {
-      "id": "spotlight",
-      "eyebrow": "Spotlight",
-      "headline": "Find anything. Instantly.",
-      "line": "Notes, commands and settings, one keystroke away.",
+      "id": "projects",
+      "headline": "One project per window.",
+      "line": "On this computer, or backed up to your own GitHub.",
       "image": {
-        "scene": "spotlight-light",
-        "alt": "Spotlight open over a note, finding the Garden folder and its notes as you type."
+        "scene": "projects-light",
+        "alt": "Open projects in Focus Notes: each project as a card with its colour, ready to open in its own window."
+      }
+    },
+    {
+      "id": "files",
+      "headline": "Your notes, in folders.",
+      "line": "See what's open, shared or published at a glance.",
+      "image": {
+        "scene": "files-light",
+        "alt": "The Files panel beside a note: opened files above Pinned, and marks on the notes that are shared or published."
+      }
+    },
+    {
+      "id": "share",
+      "headline": "Share a note, privately.",
+      "line": "Encrypted, with an access code and an expiry. Your edits follow.",
+      "image": {
+        "scene": "share-details-dark",
+        "alt": "Share details over a note: one share with its expiry, and Copy, Extend and Withdraw."
+      }
+    },
+    {
+      "id": "publish",
+      "headline": "Publish your own website.",
+      "line": "Public pages on GitHub Pages, in your theme and font.",
+      "image": {
+        "scene": "website-light",
+        "alt": "A published note on the author's own website, in the Sepia theme with a serif font."
       }
     },
     {
       "id": "themes",
-      "eyebrow": "Themes",
       "headline": "Make it yours.",
-      "line": "Ten built-in themes, light and dark. Pick a swatch to see one.",
+      "line": "Ten themes, light and dark. Pick a swatch.",
       "themes": {
         "light": [
           {
@@ -68,16 +93,6 @@
             "label": "High contrast"
           }
         ]
-      }
-    },
-    {
-      "id": "files",
-      "eyebrow": "Files",
-      "headline": "Your notes, in folders.",
-      "line": "Plain Markdown files you can see, move and keep.",
-      "image": {
-        "scene": "files-light",
-        "alt": "The Files panel beside a note, with folders for a garden, a journal, projects and recipes."
       }
     }
   ],

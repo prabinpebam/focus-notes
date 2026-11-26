@@ -24,12 +24,12 @@ export const SITE_PATHS = {
 } as const;
 
 /**
- * The landing page's limits (D-174): visual first, a few words each. The site check also counts the
+ * The landing page's limits (D-174; 140 words since D-434): visual first, a few words each. The site check also counts the
  * rendered page: at most LANDING_WORDS of visible text outside the navigation and footer, and no
  * text block over LANDING_BLOCK words.
  */
 export const LANDING_LIMITS = { headline: 6, line: 14, features: 5, featureHeadline: 5, eyebrow: 2, closing: 8 } as const;
-export const LANDING_WORDS = 120;
+export const LANDING_WORDS = 140;
 export const LANDING_BLOCK = 20;
 
 /** The hero's anchor, the closing call to action's, and the downloads' (D-184). */
