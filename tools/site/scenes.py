@@ -60,13 +60,14 @@ def save(img: Image.Image, out: Path, name: str) -> dict:
 
 
 def scenes(landing: dict) -> set:
-    names = {landing["hero"]["scene"]}
+    names = {landing["hero"]["scene"], landing["hero"].get("dark")}
     for f in landing["features"]:
         if f.get("image"):
-            names.add(f["image"]["scene"])
+            names.update((f["image"]["scene"], f["image"].get("dark")))
         for mode in ("light", "dark"):
             for t in f.get("themes", {}).get(mode, []):
                 names.add(f"theme-{t['id']}")
+    names.discard(None)
     return names
 
 
