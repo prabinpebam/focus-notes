@@ -58,7 +58,7 @@ describe("HLP-08: the product site's content (WP-10.1)", () => {
   });
 
   it("the downloads offer the Microsoft Store only once landing.json names its app page, and link to Help's install section", () => {
-    const c = { headline: "Write.", line: "A calm writing app.", hero: { scene: "focus-light", alt: "Focus mode" }, features: [], closing: "Start writing." };
+    const c = { headline: "Write.", line: "A calm writing app.", hero: { scene: "focus-light", dark: "focus-dark", alt: "Focus mode" }, features: [], closing: "Start writing." };
     expect(landingModel(c)).toMatchObject({ hasStore: false, storeUrl: "", installHelp: "documentations/#help/get-started.md#install-focus-notes-on-windows" });
     expect(landingModel({ ...c, storeUrl: "https://apps.microsoft.com/detail/9abc" })).toMatchObject({ hasStore: true, storeUrl: "https://apps.microsoft.com/detail/9abc" });
     expect(() => landingModel({ ...c, storeUrl: "https://apps.microsoft.com.evil.example/x" })).toThrow(/storeUrl must be an app page on https:\/\/apps\.microsoft\.com/);
