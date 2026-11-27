@@ -44,12 +44,14 @@ These are the **product repository's** routes, not every project website's home.
 
 Visual first, in the manner of apple.com's product pages (D-174). Pictures carry the page, and the words are few. If something can be shown, it's shown.
 
+**The source for 1.1.0 (D-437)** is the owner's own framing, quoted with their permission for marketing ("Use this for marketing."): *Distraction free writing, lightweight and fast. Keep it simple, just use it casually to type your notes, OR scale and handle complexities with multiple projects, version controls and collaboration using GitHub. Share a note in private with link and access code, for free with GitHub pages. Publish a note as a website, for free with GitHub pages. Integrate AI editing with local AI models or APIs. Open source with MIT license and free to adapt and use for yourself.* The page keeps their claims and order, tightened to the copy rules; it measures 116 words.
+
 | # | Section | Content |
 | --- | --- | --- |
 | 1 | **Hero** | One headline of at most 6 words, one line of at most 14 words, Download and See how it works, and a large desktop scene with a real note open and fully legible. |
-| 2 | **Featured sections** | At most 5, the strongest first: focus mode, Spotlight, files and folders, private notes and sealed sharing, light and dark. Each has an optional eyebrow, a headline of at most 5 words, one line of at most 14 words, and a large screenshot, or a short loop if motion sells it. |
-| 3 | **Tiles** | One grid of small tiles, an icon and at most 4 words each: plain Markdown files, works offline, free and open source (MIT), private notes stay private, light and dark, nothing tracked, MCP for AI agents. |
-| 4 | **Closing** | One line, downloads again and one Learn how it works link to Help; no writing demo. |
+| 2 | **Featured sections** | At most 5, in the owner's 1.1.0 order (D-437): keep it simple or scale (projects, Git version control, GitHub collaboration), share a note privately, publish notes as a website, AI editing with local models or APIs. Each has an optional eyebrow (none in 1.1.0), a headline of at most 5 words, one line of at most 14 words, and a large screenshot, or a short loop if motion sells it. |
+| 3 | **Tiles** | One grid of small tiles, an icon and at most 4 words each. In 1.1.0: plain Markdown files, works offline, MIT license, nothing tracked. |
+| 4 | **Closing** | The open-source section (D-437): one line (*Open source. Free to adapt and use.*) above the tiles, downloads again and one Learn how it works link to Help; no writing demo. |
 | 5 | **Download** (`#download`, D-184) | An eyebrow, a headline, one tile per system (Windows, macOS, Linux) with its file, *Download from GitHub* to the latest release, and a caption that the builds aren't signed yet and list their checksums. Every *Download* on the site goes here. |
 
 **Not on the landing page:** prose paragraphs and bulleted prose. The questions people ask before installing, *Is it for you?* and how it works are help centre articles, reached through *Learn how it works*.

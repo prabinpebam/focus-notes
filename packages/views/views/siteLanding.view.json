@@ -355,6 +355,16 @@
         },
         "children": [
           {
+            "type": "SiteText",
+            "props": {
+              "value": {
+                "get": "vm.siteLanding.closing"
+              },
+              "look": "headline",
+              "as": "h2"
+            }
+          },
+          {
             "type": "SiteGrid",
             "children": [
               {
@@ -458,16 +468,6 @@
                 ]
               }
             ]
-          },
-          {
-            "type": "SiteText",
-            "props": {
-              "value": {
-                "get": "vm.siteLanding.closing"
-              },
-              "look": "headline",
-              "as": "h2"
-            }
           },
           {
             "type": "Inline",

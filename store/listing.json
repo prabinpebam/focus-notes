@@ -22,7 +22,7 @@
     "Find in all notes: search the text of every note in a project, with the same options as find in one note.",
     "Pictures in your notes: paste, drop or insert images, crop and rotate them, and add descriptions and captions.",
     "Open a Markdown or plain text file on its own; a .txt file stays plain text when you save it.",
-    "Private notes stay in your own private repository; share a sealed copy with only the people you choose.",
+    "Private notes stay in your own private repository; nothing private becomes public unless you publish or share it.",
     "A command-line tool and an MCP server, so the agents you allow can read and write notes, each change kept and undoable.",
     "Rewrite selected words with a prompt or preset; stop restores your original text, and a finished rewrite is undoable in one step.",
     "Choose your default AI connection in Settings and check its service, model and locality before generating. GitHub Copilot uses the cloud.",

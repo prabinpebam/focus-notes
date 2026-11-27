@@ -1,8 +1,8 @@
 {
-  "$comment": "The landing page (D-174, D-176): visual first, a few words each. The hero, up to five featured sections, and the closing line; the tiles and the buttons are in the view document (packages/views/views/siteLanding.view.json). Each image is the app's own window (apps/desktop/e2e/site-catalog.spec.ts, cut out by tools/site/scenes.py), light mode unless a section says otherwise. The Themes section shows the same note in every built-in theme, chosen by swatches with a Light / Dark switch. The 1.1.0 words (D-434): five sections, no eyebrows, 140 words at most.",
+  "$comment": "The landing page (D-174, D-176), in the owner's 1.1.0 framing and order (D-437): the hero, up to five featured sections, and the closing line, which opens the open-source section; the tiles and the buttons are in the view document (packages/views/views/siteLanding.view.json). Each image is the app's own window (apps/desktop/e2e/site-catalog.spec.ts, cut out by tools/site/scenes.py), or the author's website for the publish section. No eyebrows, 140 words at most (D-434).",
   "draft": "WP-10.5",
   "headline": "Write. Nothing else.",
-  "line": "A calm writing app. Plain files on your computer or in your own GitHub.",
+  "line": "Distraction-free writing. Lightweight and fast.",
   "hero": {
     "scene": "note-light",
     "alt": "Focus Notes with an essay, “On writing slowly”, open in the quiet, full-window editor."
@@ -10,26 +10,17 @@
   "features": [
     {
       "id": "projects",
-      "headline": "One project per window.",
-      "line": "On this computer, or backed up to your own GitHub.",
+      "headline": "Keep it simple. Or scale.",
+      "line": "Just type your notes. Or add projects, Git version control and GitHub collaboration.",
       "image": {
         "scene": "projects-light",
         "alt": "Open projects in Focus Notes: each project as a card with its colour, ready to open in its own window."
       }
     },
     {
-      "id": "files",
-      "headline": "Your notes, in folders.",
-      "line": "See what's open, shared or published at a glance.",
-      "image": {
-        "scene": "files-light",
-        "alt": "The Files panel beside a note: opened files above Pinned, and marks on the notes that are shared or published."
-      }
-    },
-    {
       "id": "share",
       "headline": "Share a note, privately.",
-      "line": "Encrypted, with an access code and an expiry. Your edits follow.",
+      "line": "With a link and an access code. Free with GitHub Pages.",
       "image": {
         "scene": "share-details-dark",
         "alt": "Share details over a note: one share with its expiry, and Copy, Extend and Withdraw."
@@ -37,64 +28,22 @@
     },
     {
       "id": "publish",
-      "headline": "Publish your own website.",
-      "line": "Public pages on GitHub Pages, in your theme and font.",
+      "headline": "Publish notes as a website.",
+      "line": "Free with GitHub Pages, in your own theme and font.",
       "image": {
         "scene": "website-light",
         "alt": "A published note on the author's own website, in the Sepia theme with a serif font."
       }
     },
     {
-      "id": "themes",
-      "headline": "Make it yours.",
-      "line": "Ten themes, light and dark. Pick a swatch.",
-      "themes": {
-        "light": [
-          {
-            "id": "paper",
-            "label": "Paper"
-          },
-          {
-            "id": "sepia",
-            "label": "Sepia"
-          },
-          {
-            "id": "harbor-light",
-            "label": "Harbor"
-          },
-          {
-            "id": "forest-light",
-            "label": "Forest"
-          },
-          {
-            "id": "contrast-light",
-            "label": "High contrast"
-          }
-        ],
-        "dark": [
-          {
-            "id": "ink",
-            "label": "Ink"
-          },
-          {
-            "id": "dusk",
-            "label": "Dusk"
-          },
-          {
-            "id": "harbor-dark",
-            "label": "Harbor"
-          },
-          {
-            "id": "forest-dark",
-            "label": "Forest"
-          },
-          {
-            "id": "contrast-dark",
-            "label": "High contrast"
-          }
-        ]
+      "id": "ai",
+      "headline": "AI editing, your way.",
+      "line": "Use local AI models or APIs. Only what you select is sent.",
+      "image": {
+        "scene": "ai-rewrite-light",
+        "alt": "Rewrite with AI over a note: the selected words, a prompt, and the rewritten words in place."
       }
     }
   ],
-  "closing": "Start writing."
+  "closing": "Open source. Free to adapt and use."
 }
