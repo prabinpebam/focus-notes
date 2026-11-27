@@ -44,9 +44,9 @@
       "headline": "AI editing, your way.",
       "line": "Use local AI models or APIs. Only what you select is sent.",
       "image": {
-        "scene": "ai-rewrite-light",
-        "dark": "ai-rewrite-dark",
-        "alt": "Rewrite with AI over a note: the selected words, a prompt, and the rewritten words in place."
+        "scene": "ai-prompt-light",
+        "dark": "ai-prompt-dark",
+        "alt": "Rewrite with AI over a note: the selected words and a prompt for the AI."
       }
     }
   ],
