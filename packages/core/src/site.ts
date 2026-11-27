@@ -11,12 +11,16 @@ import { BLOCK_LIST_SCHEMA } from "./public-page.ts";
 export const SITE_REPOSITORY = "https://github.com/prabinpebam/focus-notes";
 /** The newest release's installers and checksums: GitHub's stable address, so the site never needs updating for a release. */
 export const SITE_RELEASES = `${SITE_REPOSITORY}/releases/latest`;
+/** The Microsoft Store's web origin: a landing page's `storeUrl` must be an app page there (D-202). */
+export const SITE_STORE_ORIGIN = "https://apps.microsoft.com";
 
 /** Help is a section of the Slate docs (D-181): its home, by the docs' hash route. */
 export const HELP_DOCS = "documentations/#help/index.md";
 export const HELP_URL = `https://prabinpebam.github.io/focus-notes/${HELP_DOCS}`;
 /** A help page's address in the docs, from its file in documentations/help/ ("fix-a-problem.md"), with an optional anchor. */
 export const helpDocsPath = (page: string, anchor?: string): string => `documentations/#help/${page}${anchor ? `#${anchor}` : ""}`;
+/** Help's install section (Store or GitHub, SmartScreen), linked from the downloads. */
+export const HELP_INSTALL = helpDocsPath("get-started.md", "install-focus-notes-on-windows");
 
 /** The site's addresses (D-167), relative to its root. Downloads are the landing page's last section (D-184). */
 export const SITE_PATHS = {
@@ -230,6 +234,8 @@ export interface LandingContent {
    */
   features: { id: string; eyebrow?: string; headline: string; line: string; image?: SiteImage; themes?: { light: SiteThemeEntry[]; dark: SiteThemeEntry[] } }[];
   closing: string;
+  /** The app's Microsoft Store page. Unset, the downloads offer only GitHub; set, the Store button leads (D-202). */
+  storeUrl?: string;
 }
 /** The landing page (`vm.siteLanding`, HLP-01, D-174): the hero, each feature with its anchor, and the closing line. */
 export interface LandingModel extends Record<string, unknown> {
@@ -241,6 +247,9 @@ export interface LandingModel extends Record<string, unknown> {
   closingAnchor: string;
   closing: string;
   downloadAnchor: string;
+  hasStore: boolean;
+  storeUrl: string;
+  installHelp: string;
 }
 export const countWords = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length;
 const ANCHOR = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -273,8 +282,13 @@ export function landingModel(c: LandingContent): LandingModel {
     const shown = f.image ? image(f.id, f.image) : themes[0]!;
     return { key: f.id, anchor: f.id, hasEyebrow: Boolean(f.eyebrow), eyebrow: f.eyebrow ?? "", headline: f.headline, line: f.line, image: shown, hasThemes: themes.length > 0, themes };
   });
+  const storeUrl = c.storeUrl?.trim() ?? "";
+  if (storeUrl && !storeUrl.startsWith(`${SITE_STORE_ORIGIN}/`)) over.push(`storeUrl must be an app page on ${SITE_STORE_ORIGIN}`);
   if (over.length) throw new Error(`site/landing.json: ${over.join("; ")} (D-174).`);
-  return { heroAnchor: LANDING_HERO, headline: c.headline, line: c.line, hero, features, closingAnchor: LANDING_CLOSING, closing: c.closing, downloadAnchor: LANDING_DOWNLOAD };
+  return {
+    heroAnchor: LANDING_HERO, headline: c.headline, line: c.line, hero, features, closingAnchor: LANDING_CLOSING, closing: c.closing, downloadAnchor: LANDING_DOWNLOAD,
+    hasStore: Boolean(storeUrl), storeUrl, installHelp: HELP_INSTALL,
+  };
 }
 
 const BLOCKS = BLOCK_LIST_SCHEMA;
@@ -295,5 +309,8 @@ export const SITE_VIEW_MODELS = [
     closingAnchor: { type: "string" },
     closing: { type: "string" },
     downloadAnchor: { type: "string" },
+    hasStore: { type: "boolean" },
+    storeUrl: { type: "string" },
+    installHelp: { type: "string" },
   }),
 ] as const;

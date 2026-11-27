@@ -9,6 +9,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createServer, type Server } from "node:http";
 import { cp, mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
 import { publish } from "../../../packages/seal/src/publish.ts";
@@ -23,6 +24,7 @@ const TYPES: Record<string, string> = {
 const web = join(import.meta.dirname, "..");
 const repo = join(web, "..", "..");
 const PAGES = ["", "privacy/"];
+const landing = JSON.parse(readFileSync(join(repo, "site", "landing.json"), "utf8")) as { storeUrl?: string; features: { id: string }[] };
 let site = "";
 let server: Server;
 let origin = "";
@@ -104,6 +106,11 @@ test("the site's navigation reaches each address, the skip link goes to the cont
   await expect(page).toHaveURL(`${origin}/#download`);
   await expect(page.locator("#download")).toBeInViewport();
   await expect(page.getByRole("link", { name: "Download from GitHub" })).toHaveAttribute("href", "https://github.com/prabinpebam/focus-notes/releases/latest");
+  // The Store button waits for landing.json's storeUrl (D-202); the downloads link to Help's install section.
+  const download = page.locator("#download");
+  await expect(download.getByRole("link", { name: "Get it from Microsoft" })).toHaveCount(landing.storeUrl ? 1 : 0);
+  if (landing.storeUrl) await expect(download.getByRole("link", { name: "Get it from Microsoft" })).toHaveAttribute("href", landing.storeUrl);
+  await expect(download.getByRole("link", { name: "How to install" })).toHaveAttribute("href", "documentations/#help/get-started.md#install-focus-notes-on-windows");
   await page.goto(`${origin}/download/`);
   await expect(page).toHaveURL(`${origin}/#download`);
   // The browser demo is retired (D-292): its old address reaches the downloads, with no editor.
@@ -114,8 +121,8 @@ test("the site's navigation reaches each address, the skip link goes to the cont
   await expect(page).toHaveURL(`${origin}/privacy/`);
   await page.getByRole("link", { name: "Focus Notes", exact: true }).click();
   await expect(page).toHaveURL(`${origin}/`);
-  // The landing page's sections, in the specification's order, each with its anchor.
-  expect(await page.locator("main section[id]").evaluateAll((s) => s.map((e) => e.id))).toEqual(["start", "spotlight", "themes", "files", "get-focus-notes", "download"]);
+  // The landing page's sections, in landing.json's order, each with its anchor.
+  expect(await page.locator("main section[id]").evaluateAll((s) => s.map((e) => e.id))).toEqual(["start", ...landing.features.map((f) => f.id), "get-focus-notes", "download"]);
 });
 
 test("PRF-12: the landing page's LCP, INP and CLS on a throttled profile", async ({ page }) => {

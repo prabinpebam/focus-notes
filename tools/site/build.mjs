@@ -27,8 +27,8 @@ import { reportFreshness } from "./freshness.mjs";
 
 /** Plain pages: site/<name>.md at /<name>/. */
 export const SITE_PAGES = ["privacy"];
-/** The only other origin a site page may link to (help-writing.md → Links); nothing may be loaded from one. */
-export const LINK_ORIGINS = ["https://github.com"];
+/** The only other origins a site page may link to: GitHub (help-writing.md → Links) and the Microsoft Store's app page; nothing may be loaded from one. */
+export const LINK_ORIGINS = ["https://github.com", "https://apps.microsoft.com"];
 
 /** Help category and article IDs (help-writing.md → Every article). */
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;

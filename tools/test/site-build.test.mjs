@@ -82,6 +82,9 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     expect(html).toMatch(/>Free for Windows\.</);
     expect(html).not.toMatch(/macOS|Linux|\.dmg|AppImage/);
     expect(html).toMatch(/href="https:\/\/github\.com\/prabinpebam\/focus-notes\/releases\/latest"[^>]*>Download from GitHub</);
+    // The Store button waits for landing.json's storeUrl (D-202); the downloads link to Help's install section either way.
+    if (!landing.storeUrl) expect(html).not.toMatch(/apps\.microsoft\.com|Get it from Microsoft/);
+    expect(html).toMatch(/href="documentations\/#help\/get-started\.md#install-focus-notes-on-windows"[^>]*>How to install</);
     // The demo is retired (D-292, WP-10.6): nothing links to it.
     expect(html).not.toMatch(/Try the demo/);
     // Each scene is light and dark (D-437, amending D-176): the visitor's setting picks it, with no script.
@@ -156,6 +159,24 @@ describe("the site's check fails on what HLP-03 and PRV-01 forbid", () => {
     ]));
     expect(problems.some((p) => p.includes("github.com"))).toBe(false);
     expect(problems.some((p) => p.includes("#here"))).toBe(false);
+  });
+
+  it("with a storeUrl, the Store button leads and GitHub follows, and the check accepts the Store's origin", async () => {
+    const src = await readContent(content);
+    const storeUrl = "https://apps.microsoft.com/detail/9test";
+    const files = renderSite({ ...src, landing: { ...src.landing, storeUrl } }, { assets: { css: [], fonts: [] } });
+    const html = files.find((f) => f.file === "index.html").html;
+    const download = html.slice(html.indexOf('id="download"'));
+    expect(download).toMatch(new RegExp(`href="${storeUrl}" rel="noreferrer"[^>]*>Get it from Microsoft<[\\s\\S]*releases/latest" rel="noreferrer"[^>]*>Download from GitHub<`));
+    // Turning the Store button on keeps the landing page within its word budget (D-434).
+    expect(visibleText(html).words).toBeLessThanOrEqual(LANDING_WORDS);
+    const out = join(tmp, "store");
+    await mkdir(out, { recursive: true });
+    await writeFile(join(out, "index.html"), `<a href="${storeUrl}">s</a><a href="https://apps.microsoft.com.evil.example/">e</a>`);
+    const problems = await checkSite(out);
+    expect(problems.some((p) => p.includes(storeUrl))).toBe(false);
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems.every((p) => p.includes("apps.microsoft.com.evil.example"))).toBe(true);
   });
 });
 

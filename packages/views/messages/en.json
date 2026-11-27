@@ -2805,6 +2805,8 @@
   "site.download.eyebrow": "Download",
   "site.download.headline": "Free for Windows.",
   "site.download.cta": "Download from GitHub",
+  "site.download.store": "Get it from Microsoft",
+  "site.download.install": "How to install",
   "site.download.note": "Windows installer (.exe), not yet signed. Checksums come with each release.",
   "site.download.redirect": "Downloads are on the home page. Go to Download",
   "site.themes.light": "Light themes",

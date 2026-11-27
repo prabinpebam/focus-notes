@@ -552,15 +552,56 @@
             }
           },
           {
-            "type": "SiteLink",
-            "props": {
-              "label": {
-                "t": "site.download.cta"
+            "switch": {
+              "get": "vm.siteLanding.hasStore"
+            },
+            "cases": {
+              "true": {
+                "type": "Inline",
+                "props": {
+                  "gap": "inlineItem",
+                  "wrap": true,
+                  "justify": "center"
+                },
+                "children": [
+                  {
+                    "type": "SiteLink",
+                    "props": {
+                      "label": {
+                        "t": "site.download.store"
+                      },
+                      "href": {
+                        "get": "vm.siteLanding.storeUrl"
+                      },
+                      "variant": "primary"
+                    }
+                  },
+                  {
+                    "type": "SiteLink",
+                    "props": {
+                      "label": {
+                        "t": "site.download.cta"
+                      },
+                      "href": {
+                        "get": "vm.site.releases"
+                      },
+                      "variant": "secondary"
+                    }
+                  }
+                ]
               },
-              "href": {
-                "get": "vm.site.releases"
-              },
-              "variant": "primary"
+              "false": {
+                "type": "SiteLink",
+                "props": {
+                  "label": {
+                    "t": "site.download.cta"
+                  },
+                  "href": {
+                    "get": "vm.site.releases"
+                  },
+                  "variant": "primary"
+                }
+              }
             }
           },
           {
@@ -571,6 +612,17 @@
               },
               "look": "caption",
               "as": "p"
+            }
+          },
+          {
+            "type": "SiteLink",
+            "props": {
+              "label": {
+                "t": "site.download.install"
+              },
+              "href": {
+                "get": "vm.siteLanding.installHelp"
+              }
             }
           }
         ]
