@@ -75,7 +75,7 @@ Seven categories (eight until D-442 moved the developer section out), named by w
 | **Write** | Write and format with Markdown shortcuts · Use focus mode · Make tables · Find and replace · Use Spotlight to find anything · Change text size, theme and font |
 | **Organize your notes** | Create, rename, move and delete notes and folders · Pin the Files panel · Duplicate a note · Restore a deleted note |
 | **Save and back up** | How saving and backing up work · Save to cloud now · Work offline · Use your notes on another computer · Resolve a conflict |
-| **Private notes and sharing** | Public and private notes · Make a note public or private · Share a private note with a passcode · Read your private notes in a browser · What Focus Notes can and can't see |
+| **Private notes and sharing** | Public and private notes · Make a note public or private · Share a private note with an access code · Read your private notes in a browser · What Focus Notes can and can't see |
 | **Fix a problem** | Git isn't installed or is too old · Can't connect to GitHub · The sign-in code doesn't appear · Couldn't back up to GitHub · That folder already has other files · Windows SmartScreen or macOS warns about the download · My notes look different on another computer · Report a problem |
 | **Reference** | Keyboard shortcuts · Where Focus Notes keeps your files · Settings explained |
 | **For developers and AI agents** (removed by D-442) | Connect an AI agent (MCP) moved to Write · Edit your notes with other tools moved to Organize · the command-line tool and `focus-notes://` links are in the team docs |
