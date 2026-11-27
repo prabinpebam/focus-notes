@@ -206,6 +206,12 @@
               "avifSet": {
                 "get": "vm.siteLanding.hero.avifSet"
               },
+              "darkSrcSet": {
+                "get": "vm.siteLanding.hero.darkSrcSet"
+              },
+              "darkAvifSet": {
+                "get": "vm.siteLanding.hero.darkAvifSet"
+              },
               "sizes": {
                 "get": "vm.siteLanding.hero.sizes"
               },
@@ -218,7 +224,10 @@
               "height": {
                 "get": "vm.siteLanding.hero.height"
               },
-              "priority": true
+              "priority": true,
+              "tone": {
+                "get": "vm.siteLanding.hero.tone"
+              }
             }
           }
         ]
@@ -326,6 +335,12 @@
                     "avifSet": {
                       "get": "feature.image.avifSet"
                     },
+                    "darkSrcSet": {
+                      "get": "feature.image.darkSrcSet"
+                    },
+                    "darkAvifSet": {
+                      "get": "feature.image.darkAvifSet"
+                    },
                     "sizes": {
                       "get": "feature.image.sizes"
                     },
@@ -337,6 +352,9 @@
                     },
                     "height": {
                       "get": "feature.image.height"
+                    },
+                    "tone": {
+                      "get": "feature.image.tone"
                     }
                   }
                 }

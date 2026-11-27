@@ -84,23 +84,15 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     expect(html).toMatch(/href="https:\/\/github\.com\/prabinpebam\/focus-notes\/releases\/latest"[^>]*>Download from GitHub</);
     // The demo is retired (D-292, WP-10.6): nothing links to it.
     expect(html).not.toMatch(/Try the demo/);
-    // Light scenes for everyone (D-176): nothing switches by the visitor's setting; dark is a choice, by radio buttons.
-    expect(html).not.toMatch(/prefers-color-scheme/);
+    // Each scene is light and dark (D-437, amending D-176): the visitor's setting picks it, with no script.
+    expect(html).toMatch(/<source type="image\/avif" srcSet="media\/note-dark-720\.avif 720w, media\/note-dark-1440\.avif 1440w" sizes="[^"]+" media="\(prefers-color-scheme: dark\)"\/>/i);
     expect(html).toMatch(/<source type="image\/avif" srcSet="media\/note-light-720\.avif 720w, media\/note-light-1440\.avif 1440w" sizes="[^"]+"\/>/i);
-    // Every theme (D-176): a swatch each, by its own tokens, in a labelled group per scheme, and its screenshot.
-    const themes = [...landing.features.find((f) => f.themes).themes.light.map((t) => ({ ...t, scheme: "light" })), ...landing.features.find((f) => f.themes).themes.dark.map((t) => ({ ...t, scheme: "dark" }))];
-    expect(themes).toHaveLength(10);
-    expect(html).toMatch(/<legend[^>]*>Show the app in<\/legend><input[^>]*type="radio" id="themes-scheme-light" name="themes-scheme" checked="" value="light"\/>/);
-    expect(html).toMatch(/<legend[^>]*>Light themes<\/legend>/);
-    expect(html).toMatch(/<legend[^>]*>Dark themes<\/legend>/);
-    for (const t of themes) {
-      expect(html, t.id).toMatch(new RegExp(`<label[^>]*for="themes-${t.id}" data-theme-sample="${t.id}" title="${t.label}">`));
-      expect(html, t.id).toMatch(new RegExp(`srcSet="media/theme-${t.id}-720\\.avif 720w, media/theme-${t.id}-1440\\.avif 1440w"`));
-    }
     expect(html).toMatch(/data-tone="dark"/);
     expect(html).toMatch(/fetchPriority="high"/i);
-    // D-176: every screenshot is in site/media at both widths, both formats; no wallpaper.
-    for (const s of [landing.hero.scene, ...landing.features.filter((f) => f.image).map((f) => f.image.scene), ...themes.map((t) => `theme-${t.id}`)]) {
+    const images = [landing.hero, ...landing.features.filter((f) => f.image).map((f) => f.image)];
+    for (const i of images) expect(i.dark, i.scene).toBeTruthy();
+    // D-176: every screenshot is in site/media at both widths, both formats, light and dark; no wallpaper.
+    for (const s of images.flatMap((i) => [i.scene, i.dark])) {
       for (const f of [`${s}-720.avif`, `${s}-1440.avif`, `${s}-720.webp`, `${s}-1440.webp`]) expect((await readFile(join(out, "media", f))).length, f).toBeGreaterThan(0);
     }
     expect(html).not.toMatch(/Unsplash|wallpaper/i);

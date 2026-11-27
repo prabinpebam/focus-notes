@@ -199,19 +199,20 @@ export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel
 /**
  * A screenshot on the site (D-176): the app's own window, made by
  * tools/site/scenes.py as `media/<scene>-<width>.avif` and `.webp` at each of SCENE_WIDTHS, all
- * SCENE_SIZE: the window alone, its corners kept, with no wallpaper (D-176). Light mode unless a
- * section shows the themes.
+ * SCENE_SIZE: the window alone, its corners kept, with no wallpaper (D-176). Each landing scene has a
+ * light and a dark variant (`dark`), shown by the visitor's setting (D-437, amending D-176).
  */
-export interface SiteImage { scene: string; alt: string }
+export interface SiteImage { scene: string; dark?: string; alt: string }
 export const SCENE_WIDTHS = [720, 1440] as const;
 export const SCENE_SIZE = { width: 1440, height: 900 } as const;
 /** What a SiteFigure is given: its sources at each width, and its size. */
-export interface SiteFigureModel { src: string; srcSet: string; avifSet: string; sizes: string; alt: string; width: number; height: number }
+export interface SiteFigureModel { src: string; srcSet: string; avifSet: string; darkSrcSet: string; darkAvifSet: string; tone: "light" | "dark"; sizes: string; alt: string; width: number; height: number }
 const sceneSet = (scene: string, ext: string) => SCENE_WIDTHS.map((w) => `media/${scene}-${w}.${ext} ${w}w`).join(", ");
 /** As wide as the page's widest column, or the viewport below it (cmp.siteFigure.maxWidth is 1200 px). */
 export const SCENE_SIZES = "(min-width: 1200px) 1200px, 100vw";
 export function sceneFigure(i: SiteImage): SiteFigureModel {
-  return { src: `media/${i.scene}-${SCENE_WIDTHS[0]}.webp`, srcSet: sceneSet(i.scene, "webp"), avifSet: sceneSet(i.scene, "avif"), sizes: SCENE_SIZES, alt: i.alt, ...SCENE_SIZE };
+  const dark = i.dark ? { darkSrcSet: sceneSet(i.dark, "webp"), darkAvifSet: sceneSet(i.dark, "avif"), tone: "dark" as const } : { darkSrcSet: "", darkAvifSet: "", tone: "light" as const };
+  return { src: `media/${i.scene}-${SCENE_WIDTHS[0]}.webp`, srcSet: sceneSet(i.scene, "webp"), avifSet: sceneSet(i.scene, "avif"), ...dark, sizes: SCENE_SIZES, alt: i.alt, ...SCENE_SIZE };
 }
 export interface SiteThemeEntry { id: string; label: string }
 /** One theme in the Themes section's model: its swatch and its screenshot. */
@@ -248,9 +249,10 @@ const ANCHOR = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export function landingModel(c: LandingContent): LandingModel {
   const over: string[] = [];
   const limit = (what: string, text: string | undefined, max: number) => { if (text !== undefined && countWords(text) > max) over.push(`${what} has ${countWords(text)} words (at most ${max})`); };
-  const image = (what: string, i: SiteImage): SiteFigureModel => {
+  const image = (what: string, i: SiteImage, dark = true): SiteFigureModel => {
     if (!i?.scene || !ANCHOR.test(i.scene) || !i.alt?.trim()) over.push(`${what}'s screenshot needs a scene and alt text`);
-    return sceneFigure({ scene: i?.scene ?? "", alt: i?.alt ?? "" });
+    else if (dark && (!i.dark || !ANCHOR.test(i.dark))) over.push(`${what}'s screenshot needs a dark scene (D-437)`);
+    return sceneFigure({ scene: i?.scene ?? "", ...(dark && i?.dark ? { dark: i.dark } : {}), alt: i?.alt ?? "" });
   };
   limit("The headline", c.headline, LANDING_LIMITS.headline);
   limit("The hero's line", c.line, LANDING_LIMITS.line);
@@ -264,7 +266,7 @@ export function landingModel(c: LandingContent): LandingModel {
     limit(`${f.id}'s eyebrow`, f.eyebrow, LANDING_LIMITS.eyebrow);
     const themes: SiteThemeModel[] = (["light", "dark"] as const).flatMap((scheme) => (f.themes?.[scheme] ?? []).map((t) => {
       if (!ANCHOR.test(t.id) || !t.label?.trim()) over.push(`${f.id}'s theme "${t.id}" needs an ID and a name`);
-      return { ...image(t.id, { scene: `theme-${t.id}`, alt: `The same note in the ${t.label} theme, ${scheme}.` }), id: t.id, label: t.label, scheme };
+      return { ...image(t.id, { scene: `theme-${t.id}`, alt: `The same note in the ${t.label} theme, ${scheme}.` }, false), id: t.id, label: t.label, scheme };
     }));
     if (themes.length > 16) over.push(`${f.id} has ${themes.length} themes (at most 8 light and 8 dark)`);
     if (!f.image && !themes.length) over.push(`${f.id} needs an image or themes`);
@@ -276,7 +278,7 @@ export function landingModel(c: LandingContent): LandingModel {
 }
 
 const BLOCKS = BLOCK_LIST_SCHEMA;
-const IMAGE: JsonSchema = { type: "object", properties: Object.fromEntries(["src", "srcSet", "avifSet", "sizes", "alt"].map((k) => [k, { type: "string" } as JsonSchema]).concat([["width", { type: "number" }], ["height", { type: "number" }]])) };
+const IMAGE: JsonSchema = { type: "object", properties: Object.fromEntries(["src", "srcSet", "avifSet", "darkSrcSet", "darkAvifSet", "sizes", "alt"].map((k) => [k, { type: "string" } as JsonSchema]).concat([["width", { type: "number" }], ["height", { type: "number" }], ["tone", { type: "string", enum: ["light", "dark"] }]])) };
 const vm = (id: string, properties: Record<string, JsonSchema>) => ({ id, schema: { type: "object" as const, properties } });
 /** The site's view models, filled by the site's renderer (WP-10.1), not the app. */
 export const SITE_VIEW_MODELS = [

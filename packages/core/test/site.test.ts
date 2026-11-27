@@ -39,13 +39,14 @@ describe("HLP-08: the product site's content (WP-10.1)", () => {
     expect(sitePageModel(page)).toMatchObject({ title: [{ type: "heading", attrs: { level: 1 } }] });
   });
 
-  it("HLP-01, D-174, D-176: the landing page is a hero, a few featured sections and a closing line, each within its word limit, with light desktop scenes in AVIF and WebP, and dark only behind a choice", () => {
-    const image = { scene: "spotlight-light", alt: "Spotlight" };
-    const c = { headline: "Write. Nothing else.", line: "A calm writing app.", hero: { scene: "focus-light", alt: "Focus mode" }, features: [{ id: "spotlight", eyebrow: "Spotlight", headline: "Find anything. Instantly.", line: "One keystroke away.", image }, { id: "themes", headline: "Make it yours.", line: "Light or dark.", themes: { light: [{ id: "paper", label: "Paper" }], dark: [{ id: "ink", label: "Ink" }] } }], closing: "Start writing." };
+  it("HLP-01, D-174, D-176: the landing page is a hero, a few featured sections and a closing line, each within its word limit, with desktop scenes in AVIF and WebP, each light and dark by the visitor's setting (D-437)", () => {
+    const image = { scene: "spotlight-light", dark: "spotlight-dark", alt: "Spotlight" };
+    const c = { headline: "Write. Nothing else.", line: "A calm writing app.", hero: { scene: "focus-light", dark: "focus-dark", alt: "Focus mode" }, features: [{ id: "spotlight", eyebrow: "Spotlight", headline: "Find anything. Instantly.", line: "One keystroke away.", image }, { id: "themes", headline: "Make it yours.", line: "Light or dark.", themes: { light: [{ id: "paper", label: "Paper" }], dark: [{ id: "ink", label: "Ink" }] } }], closing: "Start writing." };
     const m = landingModel(c);
     expect(m).toMatchObject({ heroAnchor: "start", headline: "Write. Nothing else.", closingAnchor: "get-focus-notes" });
     expect(m.hero).toEqual({
       src: "media/focus-light-720.webp", srcSet: "media/focus-light-720.webp 720w, media/focus-light-1440.webp 1440w", avifSet: "media/focus-light-720.avif 720w, media/focus-light-1440.avif 1440w",
+      darkSrcSet: "media/focus-dark-720.webp 720w, media/focus-dark-1440.webp 1440w", darkAvifSet: "media/focus-dark-720.avif 720w, media/focus-dark-1440.avif 1440w", tone: "dark",
       sizes: "(min-width: 1200px) 1200px, 100vw", alt: "Focus mode", width: 1440, height: 900,
     });
     expect(m.features[0]).toMatchObject({ key: "spotlight", anchor: "spotlight", hasEyebrow: true, eyebrow: "Spotlight", hasThemes: false, themes: [] });
@@ -53,5 +54,6 @@ describe("HLP-08: the product site's content (WP-10.1)", () => {
     expect(() => landingModel({ ...c, headline: "A calm place to write your notes in" })).toThrow(/headline has 8 words \(at most 6\)/);
     expect(() => landingModel({ ...c, features: Array.from({ length: 6 }, (_, i) => ({ ...c.features[0]!, id: `f${i}` })) })).toThrow(/6 featured sections \(at most 5\)/);
     expect(() => landingModel({ ...c, hero: { scene: "focus-light", alt: "" } })).toThrow(/needs a scene and alt text/);
+    expect(() => landingModel({ ...c, hero: { scene: "focus-light", alt: "Focus mode" } })).toThrow(/hero's screenshot needs a dark scene/);
   });
 });
