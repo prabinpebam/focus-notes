@@ -63,5 +63,12 @@ describe("HLP-08: the product site's content (WP-10.1)", () => {
     expect(landingModel({ ...c, storeUrl: "https://apps.microsoft.com/detail/9abc" })).toMatchObject({ hasStore: true, storeUrl: "https://apps.microsoft.com/detail/9abc" });
     expect(() => landingModel({ ...c, storeUrl: "https://apps.microsoft.com.evil.example/x" })).toThrow(/storeUrl must be an app page on https:\/\/apps\.microsoft\.com/);
     expect(() => landingModel({ ...c, storeUrl: "http://apps.microsoft.com/detail/9abc" })).toThrow(/storeUrl/);
+    for (const bad of [
+      "https://apps.microsoft.com.evil.tld/detail/9abc", "https://appsmicrosoft.com/detail/9abc", "https://apps.microsoft.com@evil.tld/detail/9abc",
+      "https://evil.tld@apps.microsoft.com/detail/9abc", "https://apps.microsoft.com:8443/detail/9abc", "https://apps.microsoft.com/",
+      "https://apps.microsoft.com/detail/../../evil", "https://apps.microsoft.com/detail/9abc\"><script>", "javascript:alert(1)//https://apps.microsoft.com/detail/9abc",
+      "HTTPS://APPS.MICROSOFT.COM/detail/9abc", "https://apps.microsoft.com/detail/9abc#x",
+    ]) expect(() => landingModel({ ...c, storeUrl: bad }), bad).toThrow(/storeUrl/);
+    expect(landingModel({ ...c, storeUrl: "https://apps.microsoft.com/detail/9NBLGGH4R2R6?hl=en-us&gl=US" })).toMatchObject({ hasStore: true });
   });
 });

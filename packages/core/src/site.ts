@@ -251,6 +251,8 @@ export interface LandingModel extends Record<string, unknown> {
   storeUrl: string;
   installHelp: string;
 }
+/** A Store app page, exactly: https, that host, no userinfo or port, `/detail/<product ID>`, an optional query. */
+const STORE_APP_PAGE = /^https:\/\/apps\.microsoft\.com\/detail\/[A-Za-z0-9]+\/?(\?[^\s"'<>#]*)?$/;
 export const countWords = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length;
 const ANCHOR = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -283,7 +285,7 @@ export function landingModel(c: LandingContent): LandingModel {
     return { key: f.id, anchor: f.id, hasEyebrow: Boolean(f.eyebrow), eyebrow: f.eyebrow ?? "", headline: f.headline, line: f.line, image: shown, hasThemes: themes.length > 0, themes };
   });
   const storeUrl = c.storeUrl?.trim() ?? "";
-  if (storeUrl && !storeUrl.startsWith(`${SITE_STORE_ORIGIN}/`)) over.push(`storeUrl must be an app page on ${SITE_STORE_ORIGIN}`);
+  if (storeUrl && !STORE_APP_PAGE.test(storeUrl)) over.push(`storeUrl must be an app page on ${SITE_STORE_ORIGIN}`);
   if (over.length) throw new Error(`site/landing.json: ${over.join("; ")} (D-174).`);
   return {
     heroAnchor: LANDING_HERO, headline: c.headline, line: c.line, hero, features, closingAnchor: LANDING_CLOSING, closing: c.closing, downloadAnchor: LANDING_DOWNLOAD,
