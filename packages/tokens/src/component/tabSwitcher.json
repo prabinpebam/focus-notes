@@ -32,6 +32,7 @@
   "cardShadow": { "$type": "shadow", "$value": "{shadow.2}" },
   "rowHeight": { "$type": "dimension", "$value": "{size.hit}", "$description": "An Opened files row: where the pin centres on the first one." },
   "rowInset": { "$type": "dimension", "$value": "{space.insetSm}", "$description": "A row's own start inset, so the title's words line up with the names." },
+  "menuEdge": { "$type": "dimension", "$value": "{space.marginPage}", "$description": "A row menu keeps this far inside the window's drawn edge, its own padding included." },
   "rowRadius": { "$type": "dimension", "$value": "{radius.control}" },
   "focusRing": { "$type": "color", "$value": "{color.focusRing}" },
   "focusWidth": { "$type": "dimension", "$value": "{border.focus}" },

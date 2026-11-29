@@ -78,6 +78,7 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
   const rootRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLButtonElement | null>(null);
   const probeRef = useRef<HTMLSpanElement | null>(null);
+  const edgeRef = useRef<HTMLSpanElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const list = useRef<HTMLUListElement | null>(null);
   const openRef = useRef<Open>(null);
@@ -221,6 +222,7 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
   return (
     <div ref={rootRef} id={id} className={s.root} data-tab-switcher="">
       <span ref={probeRef} className={s.probe} aria-hidden="true" />
+      <span ref={edgeRef} className={s.edgeProbe} aria-hidden="true" />
       {railShown ? (
         <button
           ref={railRef} type="button" className={s.rail} aria-label={label} aria-expanded={cardShown}
@@ -283,9 +285,10 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
             })}
           </ul>
           {menuAt && menuItem ? (
-            // At the pointer, beside it: the menu shifts up or down to fit the window (flipping left when there's no room), so it's never clamped to the room below or above the row.
+            // Beside the pointer, centred on it: the menu has the window's whole height and shifts up or down to fit inside its edge (flipping left when there's no room), so it's never clamped to the room below or above the row.
             <Popover triggerRef={menuAnchor} isOpen onOpenChange={(o) => { if (!o) menuClosed(); }}
-              placement="end top" offset={4} className={menuStyles.popover} {...boundary}
+              placement="end" offset={4} className={menuStyles.popover} {...boundary}
+              containerPadding={(boundary.containerPadding ?? 0) + (edgeRef.current?.getBoundingClientRect().width ?? 0)}
               data-surface="popover" aria-label={tabMenuFor === menuItem.id && tabMenuLabel ? tabMenuLabel : menuItem.label} data-floating-child="">
               <CommandMenu label={tabMenuFor === menuItem.id && tabMenuLabel ? tabMenuLabel : menuItem.label} sections={sections} autoFocus
                 onAction={({ id: command }) => {

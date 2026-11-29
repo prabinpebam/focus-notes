@@ -62,3 +62,5 @@ export const head = style({
 export const closeSlot = style({ display: "inline-flex", flexShrink: 0 });
 // Shown on the highlighted row too (Ctrl+Tab, or arrows after Enter on the rail), not only under the pointer.
 globalStyle(`${list} > [data-active] ${rowClose}, ${list} > [data-menu-open] ${rowClose}`, { visibility: "visible" });
+/** Resolves the row menu's edge margin to pixels; never seen. */
+export const edgeProbe = style({ position: "absolute", insetInlineStart: 0, top: 0, width: t.menuEdge, height: 0, visibility: "hidden", pointerEvents: "none" });
