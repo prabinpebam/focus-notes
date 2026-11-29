@@ -283,8 +283,9 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
             })}
           </ul>
           {menuAt && menuItem ? (
+            // At the pointer, beside it: the menu shifts up or down to fit the window (flipping left when there's no room), so it's never clamped to the room below or above the row.
             <Popover triggerRef={menuAnchor} isOpen onOpenChange={(o) => { if (!o) menuClosed(); }}
-              placement="bottom start" offset={4} className={menuStyles.popover} {...boundary}
+              placement="end top" offset={4} className={menuStyles.popover} {...boundary}
               data-surface="popover" aria-label={tabMenuFor === menuItem.id && tabMenuLabel ? tabMenuLabel : menuItem.label} data-floating-child="">
               <CommandMenu label={tabMenuFor === menuItem.id && tabMenuLabel ? tabMenuLabel : menuItem.label} sections={sections} autoFocus
                 onAction={({ id: command }) => {
