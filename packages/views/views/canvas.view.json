@@ -10530,20 +10530,19 @@
   }]
 },
 {
-  "type": "DialogPanel",
+  "type": "TabSwitcher",
   "id": "tabSwitcher",
-  "when": { "get": "vm.switcher.open" },
-  "props": { "label": { "t": "tabs.switcher.label" }, "open": { "get": "vm.switcher.open" }, "size": "s", "placement": "center", "height": "adaptive", "material": "frosted" },
-  "on": { "openChange": { "run": "tabs.switchCancel" } },
-  "children": [{
-    "type": "TabSwitcher",
-    "id": "tabSwitcherList",
-    "props": { "label": { "t": "tabs.switcher.label" }, "items": { "get": "vm.switcher.items" }, "activeId": { "get": "vm.switcher.activeId" } },
-    "on": {
-      "choose": { "run": "tabs.switchCommit", "args": { "id": { "get": "event.id" } } },
-      "activeChange": { "run": "tabs.switchSetActive", "args": { "id": { "get": "event.id" } } }
-    }
-  }]
+  "props": {
+    "label": { "t": "tabs.switcher.label" }, "items": { "get": "vm.switcher.items" }, "activeId": { "get": "vm.switcher.activeId" }, "keyboard": { "get": "vm.switcher.open" },
+    "rail": { "get": "vm.switcher.rail" }, "railShown": { "get": "vm.switcher.railShown" }, "pinLabel": { "t": "files.pin" }
+  },
+  "on": {
+    "choose": { "run": "tabs.switchCommit", "args": { "id": { "get": "event.id" } } },
+    "open": { "run": "files.activateOpened", "args": { "id": { "get": "event.id" } } },
+    "activeChange": { "run": "tabs.switchSetActive", "args": { "id": { "get": "event.id" } } },
+    "dismiss": { "run": "tabs.switchCancel" },
+    "pin": { "run": "files.togglePin", "args": { "value": true } }
+  }
 }
 ]
 }

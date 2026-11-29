@@ -1966,25 +1966,30 @@ export function registerFiles(ctx: Ctx) {
     id: "vm.switcher",
     schema: {
       type: "object",
-      properties: { open: { type: "boolean" }, items: { type: "array", items: TREE_ITEM }, activeId: { type: "string" } },
+      properties: { open: { type: "boolean" }, items: { type: "array", items: TREE_ITEM }, activeId: { type: "string" }, rail: { type: "array", items: TREE_ITEM }, railShown: { type: "boolean" } },
     },
-    reads: ["ui.files.switcher", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
+    reads: ["ui.files.switcher", "ui.files.opened", "ui.files.open", "ui.files.pinned", "ui.files.fits", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
     select: (s) => {
       const sw = s.ui.files.switcher;
-      if (!sw.open) return { open: false, items: [], activeId: "" };
-      const items = sw.order.map((path, i) => {
+      const itemOf = (path: string, current: boolean) => {
         const found = findNode(s.workspace.tree, path);
         const label = found ? titleOfNode(found.node) : stemOf(path.split(/[\\/:]/).at(-1) ?? path);
         return {
           id: path, kind: "note", level: 1, label, title: path,
-          current: i === sw.active,
+          current,
           description: "", detail: "", parent: "",
           expanded: false, hasChildren: false, selected: false,
           pending: false, readOnly: false, draggable: false, droppable: false, editing: false, pinned: false,
           ...(found ? siteMarksOf(s, path, catalog) : {}),
         };
-      });
-      return { open: true, items, activeId: sw.order[sw.active] ?? "" };
+      };
+      // The rail and the hover card: the tabs in panel order, the open note current. Hidden while Files is docked (pinned).
+      const f = s.ui.files;
+      const rail = f.opened.filter((p) => tabShown(s, p)).map((p) => itemOf(p, p === s.note.path));
+      const railShown = rail.length >= 2 && !(f.pinned && f.fits && f.open);
+      if (!sw.open) return { open: false, items: [], activeId: "", rail, railShown };
+      const items = sw.order.map((path, i) => itemOf(path, i === sw.active));
+      return { open: true, items, activeId: sw.order[sw.active] ?? "", rail, railShown };
     },
   });
   viewModels.register({

@@ -10288,7 +10288,7 @@
     },
     "c_TabSwitcher": {
       "type": "object",
-      "description": "Ctrl+Tab's list of the opened tabs (owner, 29 November): the same rows as Opened files, most recently used first, the highlighted one drawn as the active tab. The list keeps focus and moves the highlight (aria-activedescendant); a click or Enter opens a row. Shown in a centred DialogPanel.",
+      "description": "The opened files on the window's left edge (owner, 29 November; D-439): the document minimap's rail mirrored, one mark per opened file, the open note's current. Hover or Enter opens a card of the Opened files rows in panel order (a row opens its file); Ctrl+Tab opens the same card most recently used first, the app moving the highlight and opening it as Ctrl is released. The card's pin docks the Files panel; the rail hides while it's docked, with fewer than two files, or without room beside the text.",
       "required": [
         "type",
         "props"
@@ -10341,6 +10341,48 @@
                   "$ref": "#/$defs/read"
                 }
               ]
+            },
+            "keyboard": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "rail": {
+              "$ref": "#/$defs/read"
+            },
+            "railShown": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "pinLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
             }
           },
           "required": [
@@ -10355,7 +10397,16 @@
             "choose": {
               "$ref": "#/$defs/actions"
             },
+            "open": {
+              "$ref": "#/$defs/actions"
+            },
             "activeChange": {
+              "$ref": "#/$defs/actions"
+            },
+            "dismiss": {
+              "$ref": "#/$defs/actions"
+            },
+            "pin": {
               "$ref": "#/$defs/actions"
             }
           }
