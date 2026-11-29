@@ -1,4 +1,5 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
+import { close as rowClose } from "../OpenedFiles/OpenedFiles.css.ts";
 import { tokens } from "@focus-notes/tokens";
 
 const t = tokens.cmp.tabSwitcher;
@@ -57,3 +58,7 @@ export const head = style({
   minHeight: t.pinSize, paddingBlockStart: t.cardPadding,
   paddingInlineStart: `calc(${t.cardPadding} + ${t.rowInset})`, paddingInlineEnd: t.cardPadding,
 });
+/** The row's × in its kept place, as on the Opened files tabs; its click never opens the row. */
+export const closeSlot = style({ display: "inline-flex", flexShrink: 0 });
+// Shown on the highlighted row too (Ctrl+Tab, or arrows after Enter on the rail), not only under the pointer.
+globalStyle(`${list} > [data-active] ${rowClose}, ${list} > [data-menu-open] ${rowClose}`, { visibility: "visible" });

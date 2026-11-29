@@ -10383,6 +10383,49 @@
                   "$ref": "#/$defs/expr"
                 }
               ]
+            },
+            "closeLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "tabMenu": {
+              "$ref": "#/$defs/read"
+            },
+            "tabMenuLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/read"
+                }
+              ]
+            },
+            "tabMenuFor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/read"
+                }
+              ]
+            },
+            "closeTabLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
             }
           },
           "required": [
@@ -10407,6 +10450,15 @@
               "$ref": "#/$defs/actions"
             },
             "pin": {
+              "$ref": "#/$defs/actions"
+            },
+            "close": {
+              "$ref": "#/$defs/actions"
+            },
+            "tabMenu": {
+              "$ref": "#/$defs/actions"
+            },
+            "tabMenuAction": {
               "$ref": "#/$defs/actions"
             }
           }

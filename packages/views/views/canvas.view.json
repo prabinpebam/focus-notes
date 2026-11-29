@@ -10534,14 +10534,18 @@
   "id": "tabSwitcher",
   "props": {
     "label": { "t": "tabs.switcher.label" }, "items": { "get": "vm.switcher.items" }, "activeId": { "get": "vm.switcher.activeId" }, "keyboard": { "get": "vm.switcher.open" },
-    "rail": { "get": "vm.switcher.rail" }, "railShown": { "get": "vm.switcher.railShown" }, "pinLabel": { "t": "files.pin" }
+    "rail": { "get": "vm.switcher.rail" }, "railShown": { "get": "vm.switcher.railShown" }, "pinLabel": { "t": "files.pin" },
+    "closeLabel": { "t": "files.opened.close" }, "tabMenu": { "get": "vm.switcher.menu" }, "tabMenuLabel": { "get": "vm.switcher.menuLabel" }, "tabMenuFor": { "get": "vm.switcher.menuFor" }, "closeTabLabel": { "t": "files.opened.closeTab" }
   },
   "on": {
     "choose": { "run": "tabs.switchCommit", "args": { "id": { "get": "event.id" } } },
     "open": { "run": "files.activateOpened", "args": { "id": { "get": "event.id" } } },
     "activeChange": { "run": "tabs.switchSetActive", "args": { "id": { "get": "event.id" } } },
     "dismiss": { "run": "tabs.switchCancel" },
-    "pin": { "run": "files.togglePin", "args": { "value": true } }
+    "pin": { "run": "files.togglePin", "args": { "value": true } },
+    "close": { "run": "files.closeOpened", "args": { "id": { "get": "event.id" } } },
+    "tabMenu": { "run": "files.selectForMenu", "args": { "id": { "get": "event.id" } } },
+    "tabMenuAction": { "run": "command.run", "args": { "id": { "get": "event.id" } } }
   }
 }
 ]

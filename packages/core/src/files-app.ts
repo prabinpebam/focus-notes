@@ -472,6 +472,14 @@ export function registerFiles(ctx: Ctx) {
         }
       }
       setFiles((f) => ({ opened: f.opened.filter((p) => p !== path) }));
+      // Closed from Ctrl+Tab's card: the cycle goes on without it.
+      const sw = files().switcher;
+      if (sw.open && sw.order.includes(path)) {
+        const order = sw.order.filter((p) => p !== path);
+        const removed = sw.order.indexOf(path);
+        if (order.length < 2) setFiles(() => ({ switcher: { open: false, order: [], active: 0 } }));
+        else setFiles(() => ({ switcher: { open: true, order, active: Math.min(removed < sw.active ? sw.active - 1 : sw.active, order.length - 1) } }));
+      }
     },
   });
   commands.register({
@@ -487,6 +495,16 @@ export function registerFiles(ctx: Ctx) {
   commands.register<{ id: string }>({
     id: "files.selectShortcut", title: "command.files.select",
     run: ({ id }) => { if (!id.startsWith("root:")) reveal(id, false); },
+  });
+  // The opened-files card's right-click (D-439): the file becomes the selection, so its Files row menu is built for it, without opening the panel.
+  commands.register<{ id: string }>({
+    id: "files.selectForMenu", title: "command.files.select",
+    run: ({ id }) => {
+      const path = String(id);
+      if (!findNode(tree(), path)) return;
+      const add = ancestorsOf(tree(), path);
+      setFiles((f) => ({ expanded: [...new Set([...f.expanded, ...add])], selection: { selected: [path], anchor: path, focus: path } }));
+    },
   });
   commands.register<{ id: string }>({
     id: "files.activateShortcut", title: "command.files.openItem",
@@ -1966,9 +1984,9 @@ export function registerFiles(ctx: Ctx) {
     id: "vm.switcher",
     schema: {
       type: "object",
-      properties: { open: { type: "boolean" }, items: { type: "array", items: TREE_ITEM }, activeId: { type: "string" }, rail: { type: "array", items: TREE_ITEM }, railShown: { type: "boolean" } },
+      properties: { open: { type: "boolean" }, items: { type: "array", items: TREE_ITEM }, activeId: { type: "string" }, rail: { type: "array", items: TREE_ITEM }, railShown: { type: "boolean" }, menu: { type: "array", items: { type: "object", properties: { id: { type: "string" }, items: { type: "array", items: ctx.itemSchema } } } }, menuLabel: { type: "string" }, menuFor: { type: "string" } },
     },
-    reads: ["ui.files.switcher", "ui.files.opened", "ui.files.open", "ui.files.pinned", "ui.files.fits", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
+    reads: ["ui.files.switcher", "ui.files.opened", "ui.files.open", "ui.files.pinned", "ui.files.fits", "ui.files.selection", "ui.files.pins", "ui.files.expanded", "ui.files.collapsed", "commits", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
     select: (s) => {
       const sw = s.ui.files.switcher;
       const itemOf = (path: string, current: boolean) => {
@@ -1987,9 +2005,13 @@ export function registerFiles(ctx: Ctx) {
       const f = s.ui.files;
       const rail = f.opened.filter((p) => tabShown(s, p)).map((p) => itemOf(p, p === s.note.path));
       const railShown = rail.length >= 2 && !(f.pinned && f.fits && f.open);
-      if (!sw.open) return { open: false, items: [], activeId: "", rail, railShown };
+      // A row's right-click: the Files row menu of the selected file (vm.files.menu's, built the same way).
+      const focus = f.selection.focus;
+      const rowMenu = railShown || sw.open ? menuOf(s, rowsOf(s)) : { menu: [], menuLabel: "" };
+      const menus = { ...rowMenu, menuFor: rowMenu.menu.length ? focus : "" };
+      if (!sw.open) return { open: false, items: [], activeId: "", rail, railShown, ...menus };
       const items = sw.order.map((path, i) => itemOf(path, i === sw.active));
-      return { open: true, items, activeId: sw.order[sw.active] ?? "", rail, railShown };
+      return { open: true, items, activeId: sw.order[sw.active] ?? "", rail, railShown, ...menus };
     },
   });
   viewModels.register({

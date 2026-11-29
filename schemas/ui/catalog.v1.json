@@ -4608,7 +4608,26 @@
         },
         "pinLabel": {
           "kind": "message",
-          "description": "The card's pin, which docks the Files panel: Pin Files."
+          "description": "The card's pin, on its Opened files title row, which docks the Files panel: Dock Files."
+        },
+        "closeLabel": {
+          "kind": "message",
+          "description": "A row's ×, the Opened files tab's own: its tooltip and the start of its name, Close."
+        },
+        "tabMenu": {
+          "kind": "list",
+          "of": "menuSections",
+          "description": "A row's right-click: the Files row menu of the same file; Close tab follows it."
+        },
+        "tabMenuLabel": {
+          "kind": "text"
+        },
+        "tabMenuFor": {
+          "kind": "text",
+          "description": "The file the row menu is for: another row's menu shows only Close tab."
+        },
+        "closeTabLabel": {
+          "kind": "message"
         }
       },
       "events": {
@@ -4628,7 +4647,22 @@
           }
         },
         "dismiss": {},
-        "pin": {}
+        "pin": {},
+        "close": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "tabMenu": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "tabMenuAction": {
+          "payload": {
+            "id": "text"
+          }
+        }
       },
       "slots": {},
       "states": [
@@ -4638,6 +4672,7 @@
         "truncated",
         "siteMarked",
         "hover",
+        "menuOpen",
         "noRoom",
         "hidden"
       ],

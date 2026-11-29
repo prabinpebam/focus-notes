@@ -1,9 +1,15 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { Button as AriaButton, Popover } from "react-aria-components";
 import { tokens } from "@focus-notes/tokens";
 import { Icon } from "../Icon/Icon.tsx";
 import { IconButton } from "../IconButton/IconButton.tsx";
+import { Tooltip } from "../Tooltip/Tooltip.tsx";
+import { CommandMenu } from "../MenuButton/MenuButton.tsx";
+import * as menuStyles from "../MenuButton/MenuButton.css.ts";
+import { anchor as anchorStyle, anchorX, anchorY } from "../FileTree/FileTree.css.ts";
+import { useWindowBoundary } from "../../layouts/AppRoot/in-window.tsx";
 import { FileGlyph, SiteMarksName } from "../FileTree/SiteMarks.tsx";
-import type { TreeItem } from "../../data.ts";
+import type { MenuSection, TreeItem } from "../../data.ts";
 import * as row from "../OpenedFiles/OpenedFiles.css.ts";
 import * as s from "./TabSwitcher.css.ts";
 
@@ -23,13 +29,25 @@ export interface TabSwitcherProps {
   railShown?: boolean;
   /** The pin's name: "Pin Files". */
   pinLabel?: string;
+  /** The × on a row, as on the Opened files tabs: its tooltip and the start of its name ("Close"). */
+  closeLabel?: string;
+  /** A row's right-click: the Files row menu of the same file (built once, for the selection), then Close tab. */
+  tabMenu?: MenuSection[];
+  tabMenuLabel?: string;
+  tabMenuFor?: string;
+  closeTabLabel?: string;
   id: string;
   onChoose?: (p: { id: string }) => void;
   onOpen?: (p: { id: string }) => void;
   onActiveChange?: (p: { id: string }) => void;
   onDismiss?: () => void;
   onPin?: () => void;
+  onClose?: (p: { id: string }) => void;
+  onTabMenu?: (p: { id: string }) => void;
+  onTabMenuAction?: (p: { id: string }) => void;
 }
+
+const CLOSE_TAB = "openedFiles.closeTab";
 
 type Open = null | "hover" | "click";
 const varName = (ref: string) => ref.slice(4, -1);
@@ -48,7 +66,11 @@ const ms = (el: Element, ref: string) => {
  * @a11y The rail is a button named like the list, aria-expanded; the card's list is a listbox that keeps
  * focus, its highlighted option named by aria-activedescendant.
  */
-export function TabSwitcher({ label, items, activeId = "", keyboard = false, rail = [], railShown = false, pinLabel = "", id, onChoose, onOpen, onActiveChange, onDismiss, onPin }: TabSwitcherProps) {
+export function TabSwitcher({ label, items, activeId = "", keyboard = false, rail = [], railShown = false, pinLabel = "", closeLabel = "", tabMenu = [], tabMenuLabel = "", tabMenuFor = "", closeTabLabel = "", id, onChoose, onOpen, onActiveChange, onDismiss, onPin, onClose, onTabMenu, onTabMenuAction }: TabSwitcherProps) {
+  const boundary = useWindowBoundary();
+  const [menuAt, setMenuAt] = useState<{ id: string; x: number; y: number } | null>(null);
+  const menuAnchor = useRef<HTMLElement | null>(null);
+  const menuOpen = useRef(false);
   const base = useId();
   const [open, setOpenState] = useState<Open>(null);
   const [localActive, setLocalActive] = useState("");
@@ -132,7 +154,7 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
     if (openRef.current !== "hover") return;
     clearTimeout(timers.current.close);
     timers.current.close = setTimeout(() => {
-      if (!cardRef.current?.contains(document.activeElement)) setOpen(null);
+      if (!menuOpen.current && !cardRef.current?.contains(document.activeElement)) setOpen(null);
     }, delay("close"));
   };
   // A press never takes focus from the note: typing carries on where it was.
@@ -148,6 +170,11 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
     onOpen?.({ id: itemId });
   };
   const keyDown = (e: KeyboardEvent) => {
+    if (((e.key === "F10" && e.shiftKey) || e.key === "ContextMenu") && activeIndex >= 0) {
+      e.preventDefault();
+      const el = list.current?.querySelector<HTMLElement>(`[id="${CSS.escape(optionId(activeIndex))}"]`);
+      return openMenu(shown[activeIndex]!.id, 0, el?.offsetHeight ?? 0);
+    }
     if (e.key === "Escape") {
       e.preventDefault();
       e.stopPropagation();
@@ -166,6 +193,25 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
       choose(shown[activeIndex]!.id);
     }
   };
+  // Right-click on a row (or Shift+F10 / the Menu key on the highlighted one): its Files menu, then Close tab, as on the Opened files tabs.
+  const openMenu = (itemId: string, x: number, y: number) => {
+    if (!onClose) return;
+    onTabMenu?.({ id: itemId });
+    menuOpen.current = true;
+    setMenuAt({ id: itemId, x, y });
+  };
+  const rowMenu = (e: MouseEvent, itemId: string) => {
+    e.preventDefault();
+    const r = e.currentTarget.getBoundingClientRect();
+    openMenu(itemId, e.button === 2 ? e.clientX - r.left : 0, e.button === 2 ? e.clientY - r.top : r.height);
+  };
+  const menuClosed = () => {
+    menuOpen.current = false;
+    setMenuAt(null);
+    requestAnimationFrame(() => { if (cardRef.current && (keyboard || openRef.current === "click")) list.current?.focus({ preventScroll: true }); });
+  };
+  const menuItem = menuAt ? shown.find((i) => i.id === menuAt.id) : undefined;
+  const sections: MenuSection[] = menuItem ? [...(tabMenuFor === menuItem.id ? tabMenu : []), { id: "openedTab", items: [{ id: CLOSE_TAB, label: closeTabLabel }] }] : [];
   const pin = () => {
     setOpen(null);
     onPin?.();
@@ -197,22 +243,57 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
             {shown.map((item, i) => {
               const nameId = `${base}-n${i}`;
               const marksId = `${base}-m${i}`;
+              const closeId = `${base}-c${i}`;
               const marked = Boolean(item.siteLabel && (item.shared || item.published));
               const highlighted = keyboard ? i === activeIndex : item.current || (open === "click" && i === activeIndex);
+              const pointed = menuAt?.id === item.id;
               return (
                 <li key={item.id} id={optionId(i)} role="option" aria-selected={i === activeIndex} className={row.tab}
-                  data-current={highlighted ? "" : undefined}
+                  data-current={highlighted ? "" : undefined} data-active={(keyboard || open === "click") && i === activeIndex ? "" : undefined}
+                  data-menu-open={pointed ? "" : undefined}
                   aria-labelledby={marked ? `${nameId} ${marksId}` : nameId}
-                  onPointerDown={keepFocus} onClick={() => choose(item.id)}>
+                  ref={(el) => { if (el && pointed && menuAt && !menuAt.x) menuAnchor.current = el; }}
+                  onPointerDown={keepFocus} onClick={() => choose(item.id)} onContextMenu={(e) => rowMenu(e, item.id)}>
                   <span className={row.activate}>
                     <FileGlyph item={item} className={row.icon}><Icon name="document" size="s" /></FileGlyph>
                     <span className={row.name} id={nameId} dir="auto" title={item.title || item.label}>{item.label}</span>
                     {marked ? <SiteMarksName item={item} nameId={marksId} /> : null}
                   </span>
+                  {onClose && closeLabel ? (
+                    // The Opened files tab's own ×: shown on hover and on the highlighted row, its place always kept.
+                    <span className={s.closeSlot} onClick={(e) => e.stopPropagation()}>
+                      <Tooltip label={closeLabel}>
+                        <AriaButton className={row.close} id={closeId} excludeFromTabOrder aria-labelledby={`${closeId} ${nameId}`} aria-label={closeLabel}
+                          onPress={() => onClose({ id: item.id })}>
+                          <Icon name="dismiss" size="s" />
+                        </AriaButton>
+                      </Tooltip>
+                    </span>
+                  ) : null}
+                  {pointed && menuAt && menuAt.x ? (
+                    <span className={anchorStyle} aria-hidden="true" ref={(el) => {
+                      if (!el) return;
+                      el.style.setProperty(anchorX.slice(4, -1), `${menuAt.x}px`);
+                      el.style.setProperty(anchorY.slice(4, -1), `${menuAt.y}px`);
+                      menuAnchor.current = el;
+                    }} />
+                  ) : null}
                 </li>
               );
             })}
           </ul>
+          {menuAt && menuItem ? (
+            <Popover triggerRef={menuAnchor} isOpen onOpenChange={(o) => { if (!o) menuClosed(); }}
+              placement="bottom start" offset={4} className={menuStyles.popover} {...boundary}
+              data-surface="popover" aria-label={tabMenuFor === menuItem.id && tabMenuLabel ? tabMenuLabel : menuItem.label} data-floating-child="">
+              <CommandMenu label={tabMenuFor === menuItem.id && tabMenuLabel ? tabMenuLabel : menuItem.label} sections={sections} autoFocus
+                onAction={({ id: command }) => {
+                  const tab = menuAt.id;
+                  menuClosed();
+                  if (command === CLOSE_TAB) onClose?.({ id: tab }); else onTabMenuAction?.({ id: command });
+                }} />
+            </Popover>
+          ) : null}
         </div>
       ) : null}
     </div>

@@ -11489,7 +11489,26 @@
         },
         "pinLabel": {
           "kind": "message",
-          "description": "The card's pin, which docks the Files panel: Pin Files."
+          "description": "The card's pin, on its Opened files title row, which docks the Files panel: Dock Files."
+        },
+        "closeLabel": {
+          "kind": "message",
+          "description": "A row's ×, the Opened files tab's own: its tooltip and the start of its name, Close."
+        },
+        "tabMenu": {
+          "kind": "list",
+          "of": "menuSections",
+          "description": "A row's right-click: the Files row menu of the same file; Close tab follows it."
+        },
+        "tabMenuLabel": {
+          "kind": "text"
+        },
+        "tabMenuFor": {
+          "kind": "text",
+          "description": "The file the row menu is for: another row's menu shows only Close tab."
+        },
+        "closeTabLabel": {
+          "kind": "message"
         }
       },
       "events": {
@@ -11509,7 +11528,22 @@
           }
         },
         "dismiss": {},
-        "pin": {}
+        "pin": {},
+        "close": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "tabMenu": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "tabMenuAction": {
+          "payload": {
+            "id": "text"
+          }
+        }
       },
       "slots": {},
       "states": [
@@ -11519,6 +11553,7 @@
         "truncated",
         "siteMarked",
         "hover",
+        "menuOpen",
         "noRoom",
         "hidden"
       ],
@@ -11529,6 +11564,7 @@
       },
       "uncovered": {
         "hover": "Pointer hover: a static fixture can't show it, and no journey checks it yet.",
+        "menuOpen": "Opened by interaction: the gallery shows it closed, and no journey checks it open yet.",
         "noRoom": "Measured against the note's text in the running window."
       },
       "fixtures": [
