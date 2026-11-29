@@ -4,10 +4,10 @@ export const contract = defineContract({
   type: "TabSwitcher",
   tier: "primitive",
   requiresId: true,
-  description: "The opened files on the window's left edge (owner, 29 November; D-439): the document minimap's rail mirrored, one mark per opened file, the open note's current. Hover or Enter opens a card of the Opened files rows in panel order (a row opens its file); Ctrl+Tab opens the same card most recently used first, the app moving the highlight and opening it as Ctrl is released. The card's pin docks the Files panel; the rail hides while it's docked, with fewer than two files, or without room beside the text.",
+  description: "The opened files on the window's left edge (owner, 29 November; D-439): the document minimap's rail mirrored, one mark per opened file, the open note's current. Hover or Enter opens a card of the Opened files rows in panel order (a row opens its file); Ctrl+Tab opens the same card in the same panel order with the next file highlighted, the app moving the highlight and opening it as Ctrl is released. The card's pin docks the Files panel; the rail hides while it's docked, with fewer than two files, or without room beside the text.",
   props: {
     label: { kind: "message", required: true },
-    items: { kind: "list", of: "treeItems", required: true, description: "Ctrl+Tab's list, most recently used first; `current` marks the highlighted one." },
+    items: { kind: "list", of: "treeItems", required: true, description: "Ctrl+Tab's list, in panel order like the rail; `current` marks the open note, `activeId` the highlighted one." },
     activeId: { kind: "text" },
     keyboard: { kind: "boolean", default: false, description: "Ctrl+Tab is held: the card shows `items`." },
     rail: { kind: "list", of: "treeItems", description: "The opened files in panel order, the open note current: the marks and the hover card." },
