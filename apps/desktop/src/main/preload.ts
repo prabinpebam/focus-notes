@@ -253,6 +253,7 @@ contextBridge.exposeInMainWorld("focusNotes", {
     // Recently deleted (FIL-10): found from Git history, put back by the main process.
     deleted: () => ipcRenderer.invoke("history:deleted"),
     restore: (ids: string[], folder?: string) => ipcRenderer.invoke("history:restore", ids, folder),
+    readDeleted: (id: string) => ipcRenderer.invoke("history:readDeleted", id),
     // Note history (FIL-13): a note's versions and their text, read from Git by the main process.
     versions: (path: string, page?: { from?: { commit: string; file: string }; limit: number }) => ipcRenderer.invoke("history:versions", path, page),
     version: (path: string, commit: string, file: string) => ipcRenderer.invoke("history:version", path, commit, file),

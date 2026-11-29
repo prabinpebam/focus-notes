@@ -15,7 +15,14 @@ export function sourceOf(path: string | undefined): NoteSource {
   const m = path ? PREFIX.exec(path) : null;
   return (m?.[1] as NoteSource | undefined) ?? "local";
 }
-export const isReadOnlyPath = (path: string | undefined) => sourceOf(path) !== "local";
+export const isReadOnlyPath = (path: string | undefined) => sourceOf(path) !== "local" || deletedIdOf(path) !== undefined;
+/**
+ * A deleted note opened from Recently deleted (D-440): addressed as `deleted:<deletion id>`, read from
+ * Git history and never written. Nothing is ever saved at this address or at the note's old path.
+ */
+const DELETED = "deleted:";
+export const deletedPath = (id: string) => `${DELETED}${id}`;
+export const deletedIdOf = (path: string | undefined) => (path?.startsWith(DELETED) ? path.slice(DELETED.length) : undefined);
 /** The path inside its source, without the prefix. */
 export const innerPath = (path: string) => path.replace(PREFIX, "");
 export const titleOfPath = (path: string) => innerPath(path).split("/").at(-1)!.replace(/\.(md|markdown)$/i, "");

@@ -6,7 +6,7 @@ import { ViewModelRegistry } from "./view-models.ts";
 import { MessageCatalog, type Messages } from "./messages.ts";
 import { opErrorCode, type PlatformBridge, type AppStateFile, type Compositing, type RepoId } from "./bridge.ts";
 import { registerBrowserFeatures, PICKER_CLOSED, UNLOCK_CLOSED, NO_INSTANCE, type PickerState, type UnlockState, type InstanceState } from "./browser.ts";
-import { isReadOnlyPath, sourceOf } from "./notes.ts";
+import { deletedIdOf, isReadOnlyPath, sourceOf } from "./notes.ts";
 import { atOrUnder } from "./journal.ts";
 import { registerWorkspaceFeatures, noteReadOnly, NO_WORKSPACE, type WorkspaceState, type WorkspaceFormatOptions } from "./workspace-app.ts";
 import type { Platform } from "./commands.ts";
@@ -691,13 +691,15 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
     // The toolbar and link editor belong to the note that was open.
     store.update((s) => ({ ...s, ui: { ...s.ui, format: FORMAT_CLOSED } }));
     try {
-      const md = await bridge.readNote(path);
+      const deletedId = deletedIdOf(path);
+      // A deleted note is read from Git history only (D-440); its old path is never read or written.
+      const md = deletedId !== undefined ? await bridge.workspace!.readDeleted!(deletedId) : await bridge.readNote(path);
       if (opts.current && !opts.current()) return false;
       if (opts.accept && !opts.accept(md)) return false;
       const key = `${path}#${Date.now()}`;
-      const kept = tabPositions.get(path);
+      const kept = deletedId === undefined ? tabPositions.get(path) : undefined;
       if (kept) restorePosition = { ...kept, key };
-      else if (bridge.projects) {
+      else if (bridge.projects && deletedId === undefined) {
         try {
           const position = await bridge.projects.position(path);
           if (opts.current && !opts.current()) return false;
@@ -718,7 +720,8 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
       conflicts.offer(path);
       // A new draft from its first edit; text a crash left for it comes back now (QLT-06).
       drafts.opened(path, md);
-      // A private note's name is private: it's never written to this browser's storage (D-90).
+      // A private note's name is private: it's never written to this browser's storage (D-90). A deleted note is never the launch's note (D-440).
+      if (deletedId !== undefined) return true;
       if (sourceOf(path) !== "private") {
         try { await persistAppState({ lastNotePath: path }); }
         catch {

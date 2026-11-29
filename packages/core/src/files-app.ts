@@ -10,7 +10,7 @@ import type { MessageCatalog } from "./messages.ts";
 import type { Store } from "./store.ts";
 import type { ViewModelRegistry } from "./view-models.ts";
 import type { TaskTracker } from "./tasks.ts";
-import { sourceOf } from "./notes.ts";
+import { deletedIdOf, deletedPath, sourceOf } from "./notes.ts";
 import { atOrUnder } from "./journal.ts";
 import { blocksOf, groupByDay, type DeletedNote } from "./history.ts";
 import { followImages, planLinkWrites, rewriteLinks, sameRootOf, type LinkWrite, type PathMove } from "./links.ts";
@@ -175,6 +175,8 @@ export function registerFiles(ctx: Ctx) {
     const path = store.state.note.path;
     if (!path || path === lastVisited || store.state.note.status !== "ready") return;
     lastVisited = path;
+    // A deleted note opened read-only isn't an opened file or a recent one (D-440).
+    if (deletedIdOf(path) !== undefined) return;
     usedTabs = [path, ...usedTabs.filter((p) => p !== path)].slice(0, 100);
     const opened = files().opened.includes(path) ? files().opened : [...files().opened, path];
     if (!cacheEnabled || filteredRoots.some(root => atOrUnder(path, root))) {
@@ -1312,7 +1314,32 @@ export function registerFiles(ctx: Ctx) {
   } });
   // The footer's button shows the list and goes back to the tree, so focus stays on it.
   commands.register({ id: "files.toggleDeleted", title: "command.files.showDeleted", enabled: canRestore, run: (_a, c) => c.run(recent().open ? "files.hideDeleted" : "files.showDeleted") });
-  const deletedNote = (id: string) => recent().notes?.find((n) => n.id === id);
+  const deletedNote = (id: string) => recent().notes?.find((n) => n.id === id) ?? openedDeleted.get(id);
+  /** Deleted notes opened read-only (D-440), so the banner's Restore works after the list is gone. */
+  const openedDeleted = new Map<string, DeletedNote>();
+  let openFailedId: string | undefined;
+  /** Opens a deleted note's last text read-only in the writing window (D-440): never written, never at its old path. */
+  async function openDeleted(id: string): Promise<void> {
+    const n = deletedNote(id);
+    if (!n || !ws?.readDeleted) return;
+    openedDeleted.set(id, n);
+    try {
+      await ws.readDeleted(id);
+    } catch (e) {
+      console.warn("history.readDeleted", opErrorCode(e));
+      openFailedId = id;
+      return void toast(catalog.format("deleted.openFailed", { title: n.title }), { tone: "error", action: { command: "files.retryOpenDeleted", label: catalog.format("commit.retry") } });
+    }
+    dismiss();
+    if (store.state.note.path !== deletedPath(id)) await ctx.load(deletedPath(id));
+  }
+  commands.register<{ id: string }>({ id: "files.openDeleted", title: "command.files.openDeleted", run: ({ id }) => openDeleted(String(id)) });
+  commands.register({ id: "files.retryOpenDeleted", title: "commit.retry", run: () => (openFailedId ? openDeleted(openFailedId) : undefined) });
+  // A row's ⋯ menu (D-440): its item names the command, the row names the note.
+  commands.register<{ action: string; id: string }>({
+    id: "files.deletedAction", title: "command.files.openDeleted",
+    run: ({ action, id }, c) => (["files.openDeleted", "files.restore", "files.restoreTo"].includes(String(action)) ? c.run(String(action), { id: String(id) }) : undefined),
+  });
   /** Puts deleted notes back, in place or in a chosen folder of their section, in one commit (FIL-10). */
   async function doRestore(ids: string[], folder?: string): Promise<void> {
     const notes = ids.map(deletedNote).filter((n): n is DeletedNote => Boolean(n));
@@ -1332,6 +1359,9 @@ export function registerFiles(ctx: Ctx) {
       const done = catalog.format("files.restoredTo", { what, where: catalog.format("files.quoted", { name: where }) });
       toast(done);
       announce(done);
+      // The deleted note open read-only is now the restored note: it opens there, editable (D-440).
+      const shown = ids.findIndex((id) => store.state.note.path === deletedPath(id));
+      if (shown >= 0 && back[shown]) await ctx.load(back[shown]!.path);
     } catch (e) {
       refused("files.restoreFailed", { what }, opErrorCode(e));
     }
@@ -2092,7 +2122,12 @@ export function registerFiles(ctx: Ctx) {
   });
 
   // Recently deleted in the Files sheet: its footer, and the list that opens in place (Files → Deleting and restoring).
-  const DELETED_NOTE = { type: "object" as const, properties: { id: { type: "string" as const }, title: { type: "string" as const }, description: { type: "string" as const } } };
+  const DELETED_NOTE = { type: "object" as const, properties: {
+    id: { type: "string" as const }, title: { type: "string" as const }, description: { type: "string" as const },
+    excerpt: { type: "string" as const }, excerptMuted: { type: "boolean" as const }, preview: { type: "string" as const },
+    menuLabel: { type: "string" as const }, previewLabel: { type: "string" as const },
+  } };
+  const MENU_SECTIONS = { type: "array" as const, items: { type: "object" as const, properties: { id: { type: "string" as const }, items: { type: "array" as const, items: ctx.itemSchema } } } };
   const dayLabel = (at: number, today: Date) => {
     const d = new Date(at);
     const days = Math.round((new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 86_400_000);
@@ -2107,6 +2142,7 @@ export function registerFiles(ctx: Ctx) {
         closed: { type: "boolean" },
         groups: { type: "array", items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, notes: { type: "array", items: DELETED_NOTE } } } },
         empty: { type: "boolean" }, failed: { type: "boolean" }, retrying: { type: "boolean" }, status: { type: "string" },
+        menu: MENU_SECTIONS,
       },
     },
     reads: ["ui.files.recent", "ui.files.recovered", "ui.files.open", "sync.git", "workspace.access", "workspace.tree", "tasks"],
@@ -2117,15 +2153,25 @@ export function registerFiles(ctx: Ctx) {
       const footer = available ? catalog.format(count === undefined ? "deleted.footer" : "deleted.footerCount", { count: count ?? 0 }) : "";
       // `closed`: the tree shows, neither Recently deleted nor Recovered in its place.
       const tree = !s.ui.files.recovered.open;
-      if (!available || !r.open) return { available, open: false, closed: tree, loading: false, failed: false, retrying: false, footer, footerIcon: "history", focus: r.focus, groups: [], empty: false, status: "" };
+      if (!available || !r.open) return { available, open: false, closed: tree, loading: false, failed: false, retrying: false, footer, footerIcon: "history", focus: r.focus, groups: [], empty: false, status: "", menu: [] };
       const now = new Date();
+      // Each row's ⋯ menu, and its right-click (D-440): Open, Restore, Restore to….
+      const menu = [{ id: "deleted", items: ["files.openDeleted", "files.restore", "files.restoreTo"].map((id) => ({ ...ctx.describeItem(id), shortcut: "" })) }];
       const groups = groupByDay(r.notes ?? []).map((g) => ({
         id: g.day, label: dayLabel(g.at, now),
-        notes: g.notes.map((n) => ({
-          id: n.id, title: n.title,
-          description: n.folder ? catalog.format("deleted.where", { root: catalog.format(`files.root.${n.root}`), folder: n.folder, at: n.deletedAt })
-            : catalog.format("deleted.whereRoot", { root: catalog.format(`files.root.${n.root}`), at: n.deletedAt }),
-        })),
+        notes: g.notes.map((n) => {
+          const empty = n.excerpt === "";
+          return {
+            id: n.id, title: n.title,
+            description: n.folder ? catalog.format("deleted.where", { root: catalog.format(`files.root.${n.root}`), folder: n.folder, at: n.deletedAt })
+              : catalog.format("deleted.whereRoot", { root: catalog.format(`files.root.${n.root}`), at: n.deletedAt }),
+            excerpt: empty ? catalog.format("deleted.emptyNote") : n.excerpt ?? "",
+            excerptMuted: empty,
+            preview: empty ? catalog.format("deleted.emptyNote") : n.excerpt ?? "",
+            menuLabel: catalog.format("deleted.actions", { title: n.title }),
+            previewLabel: catalog.format("deleted.preview", { title: n.title }),
+          };
+        }),
       }));
       return {
         // Back to the tree from the list (D-189): the footer says where it goes.
@@ -2135,6 +2181,22 @@ export function registerFiles(ctx: Ctx) {
         footer: catalog.format("deleted.browseFiles"), footerIcon: "folder", focus: r.focus, groups,
         empty: r.notes !== undefined && !r.loading && !r.failed && !groups.length,
         status: r.failed ? "" : r.loading ? catalog.format("deleted.loading") : count ? catalog.format("deleted.count", { count }) : "",
+        menu,
+      };
+    },
+  });
+
+  // A deleted note open read-only in the writing window (D-440): its one banner, with Restore and, in its menu, Restore to….
+  viewModels.register({
+    id: "vm.deletedNote",
+    schema: { type: "object", properties: { open: { type: "boolean" }, id: { type: "string" }, canRestore: { type: "boolean" }, menu: MENU_SECTIONS } },
+    reads: ["note.path", "note.status", "sync.git", "workspace.access"],
+    select: (s) => {
+      const id = deletedIdOf(s.note.path);
+      const open = id !== undefined && s.note.status === "ready";
+      return {
+        open, id: id ?? "", canRestore: open && canRestore(s),
+        menu: open ? [{ id: "deletedNote", items: [{ ...ctx.describeItem("files.restoreTo"), shortcut: "" }] }] : [],
       };
     },
   });
