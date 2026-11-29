@@ -1,4 +1,4 @@
-import { globalStyle, style } from "@vanilla-extract/css";
+import { style } from "@vanilla-extract/css";
 import { tokens } from "@focus-notes/tokens";
 
 const t = tokens.cmp.tabSwitcher;
@@ -51,12 +51,9 @@ export const card = style({
 /** The list scrolls inside the card's one inset; the highlighted row is the focus sign, the list draws none. */
 export const list = style({ padding: t.cardPadding, overflowY: "auto", overscrollBehavior: "contain", minHeight: 0, outline: "none" });
 
-/** The pin, on the first row's end, over the list, as on the minimap's card. */
+/** The card's title row: Opened files, with the pin at its end; its words line up with the rows' names. */
 export const head = style({
-  position: "absolute",
-  top: `calc(${t.cardPadding} + (${t.rowHeight} - ${t.pinSize}) / 2)`,
-  insetInlineEnd: t.cardPadding,
-  display: "flex",
+  display: "flex", alignItems: "center", justifyContent: "space-between", gap: t.cardPadding,
+  minHeight: t.pinSize, paddingBlockStart: t.cardPadding,
+  paddingInlineStart: `calc(${t.cardPadding} + ${t.rowInset})`, paddingInlineEnd: t.cardPadding,
 });
-// The first row leaves room for the pin at its end: marked by the switcher, never by its position (spacing ST-2).
-globalStyle(`${list} > [data-pin-room]`, { paddingInlineEnd: t.pinSize });

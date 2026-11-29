@@ -187,7 +187,12 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
       ) : null}
       {cardShown ? (
         <div ref={cardRef} className={s.card} data-surface="popover" onPointerEnter={pointerIn} onPointerLeave={pointerOut}>
-          <ul ref={list} className={`${row.list} ${row.steadyWeight} ${s.list}`} role="listbox" aria-label={label} tabIndex={-1}
+          {/* The card's title row, the pin at its end (as the minimap's card): never on a file's row. */}
+          <div className={s.head}>
+            <span className={row.headerLabel} id={`${base}-title`}>{label}</span>
+            {onPin && pinLabel ? <IconButton icon="pin" label={pinLabel} tone="muted" onPress={pin} /> : null}
+          </div>
+          <ul ref={list} className={`${row.list} ${row.steadyWeight} ${s.list}`} role="listbox" aria-labelledby={`${base}-title`} tabIndex={-1}
             aria-activedescendant={activeIndex >= 0 ? optionId(activeIndex) : undefined} onKeyDown={keyDown}>
             {shown.map((item, i) => {
               const nameId = `${base}-n${i}`;
@@ -196,7 +201,7 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
               const highlighted = keyboard ? i === activeIndex : item.current || (open === "click" && i === activeIndex);
               return (
                 <li key={item.id} id={optionId(i)} role="option" aria-selected={i === activeIndex} className={row.tab}
-                  data-current={highlighted ? "" : undefined} data-pin-room={onPin && pinLabel && i === 0 ? "" : undefined}
+                  data-current={highlighted ? "" : undefined}
                   aria-labelledby={marked ? `${nameId} ${marksId}` : nameId}
                   onPointerDown={keepFocus} onClick={() => choose(item.id)}>
                   <span className={row.activate}>
@@ -208,12 +213,6 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
               );
             })}
           </ul>
-          {/* After the list, so it paints over the first row without a layer of its own. */}
-          {onPin && pinLabel ? (
-            <div className={s.head}>
-              <IconButton icon="pin" label={pinLabel} tone="muted" onPress={pin} />
-            </div>
-          ) : null}
         </div>
       ) : null}
     </div>
