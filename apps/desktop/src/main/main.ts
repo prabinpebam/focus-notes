@@ -3117,6 +3117,13 @@ function registerIpc(win: () => BrowserWindow | undefined): void {
   });
   handle("history:deleted", async () => (isWorkspace() ? (await gitOpening)?.deleted() ?? [] : []));
   handle("history:restore", (ids, folder) => restoreNotes(ids, folder));
+  // D-440: a deleted note opened read-only; only its text from history, nothing touches its old path.
+  handle("history:readDeleted", async (id) => {
+    const g = isWorkspace() ? await gitOpening : undefined;
+    const d = g && typeof id === "string" && id.length < 2048 ? await g.readDeleted(id) : undefined;
+    if (!d) throw refuse("notFound");
+    return d.text;
+  });
   // Note history (FIL-13, D-175): a note in the workspace, its versions read from Git by the main process.
   handle("history:versions", async (p, page) => {
     const o = page && typeof page === "object" ? page as { from?: unknown; limit?: unknown } : {};

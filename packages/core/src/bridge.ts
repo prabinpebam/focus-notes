@@ -578,6 +578,8 @@ export interface WorkspaceBridge {
    * Resolves to where each went. Rejects like `apply`.
    */
   restore?(ids: string[], folder?: string): Promise<{ path: string; title: string }[]>;
+  /** A deleted note's last text, read from Git history only, never from or to its old path (D-440). Rejects when it can't be read. */
+  readDeleted?(id: string): Promise<string>;
   /**
    * A note's saved versions from Git, newest first, following renames (FIL-13, D-175): a page at a
    * time, at most `limit`, from HEAD or from a version already listed (`from`, which comes first again).

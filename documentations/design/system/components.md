@@ -9,7 +9,7 @@
 The design system's components: what each one is for, its variants and key props, the accessibility pattern it implements, and which views and IA components use it. Every row says whether the component is **implemented** (a registered contract a view can name), **composed** (built from implemented parts in a view document, or drawn inside another implemented component), or **planned** (no contract yet, so no view can use it). Views are assembled only from implemented components.
 
 > [!NOTE]
-> **TL;DR.** **88 registered contracts**: **58 primitives** (Text, Icon, Button, TextField, SearchField, Slider, FileTree, WindowControls, and so on), **5 host components** that wrap imperative DOM (EditorSurface, TableControls, BlockHandle, WindowFrame, TextMenu), **20 layouts** (AppRoot, Stack, Section, IconLayout, Inline, Columns, Surface, Layer, Positioner, Sheet, and so on), **1 block component** (NoteContent, which renders a note's blocks on published pages and on paper), and **4 compound components** (Trigger, Toolbar, Dialog, SecureKeyField). The [implemented inventory](#inventory) is generated from those contracts and checked by `pnpm check`, so its names and counts can't drift (D-200). The guidance tables below also keep composed entries (Spotlight, the find bar, the formatting toolbar and other surfaces built in the canvas view document) and planned entries (Checkbox, Select, VirtualList, and others), each marked. The view schema is generated from the contracts (DSY-05).
+> **TL;DR.** **89 registered contracts**: **59 primitives** (Text, Icon, Button, TextField, SearchField, Slider, FileTree, WindowControls, and so on), **5 host components** that wrap imperative DOM (EditorSurface, TableControls, BlockHandle, WindowFrame, TextMenu), **20 layouts** (AppRoot, Stack, Section, IconLayout, Inline, Columns, Surface, Layer, Positioner, Sheet, and so on), **1 block component** (NoteContent, which renders a note's blocks on published pages and on paper), and **4 compound components** (Trigger, Toolbar, Dialog, SecureKeyField). The [implemented inventory](#inventory) is generated from those contracts and checked by `pnpm check`, so its names and counts can't drift (D-200). The guidance tables below also keep composed entries (Spotlight, the find bar, the formatting toolbar and other surfaces built in the canvas view document) and planned entries (Checkbox, Select, VirtualList, and others), each marked. The view schema is generated from the contracts (DSY-05).
 
 <h2 id="button-geometry" data-reader-personas="design engineering">Button geometry</h2>
 
@@ -58,12 +58,13 @@ A declared state is covered by a fixture, reached by a named journey, or listed 
 
 <!-- generated:component-inventory: node tools/component-inventory.mjs; do not edit by hand -->
 
-**88 registered contracts:** 58 primitives, 5 host components, 20 layouts, 1 block component, 4 compound components.
+**89 registered contracts:** 59 primitives, 5 host components, 20 layouts, 1 block component, 4 compound components.
 
 | Component | Tier | Declared states | Fixtures | States listed as gaps |
 | --- | --- | --- | ---: | --- |
 | EmptyState | primitive | `rest` | 4 | None |
 | OpenItem | primitive | `rest`, `selected` | 37 | None |
+| NotePreviewRow | primitive | `rest`, `hover`, `focusVisible`, `menuOpen`, `previewOpen`, `loading` | 3 | `hover`, `focusVisible`, `menuOpen`, `previewOpen` |
 | ImageCrop | primitive | `rest`, `editing` | 9 | None |
 | ToolbarComposer | primitive | `rest`, `dragging`, `holding`, `lifted`, `full` | 2 | `dragging`, `holding`, `lifted` |
 | Text | primitive | `rest` | 20 | None |
@@ -251,6 +252,7 @@ Each component declares a contract in `packages/ui`. `ui:check` turns the contra
 | **EmptyState** | Implemented | `title`, `detail`, `icon`, `size` component/section/view, neutral/good `tone`, optional `actionLabel` and `action`. A sealed styled wrapper, therefore a primitive; only for known-empty results, never loading or failure | Text and optional button | Open, Files, AI, Sharing and site preview |
 | **CommitMark** | Implemented | Pending, confirmed and failed in one fixed trailing slot; compact controls reuse its own-border progress treatment. Failure actions retain Retry and Revert | Status, no colour-only meaning | Committed controls |
 | **OpenItem** | Implemented | Project card or recent-file row; open, reveal-folder and pin targets remain independent; token-only isolated hit layers | Button group | Open |
+| **NotePreviewRow** | Implemented | A note shown by its title, two-line excerpt and meta; the whole row opens it, a transient ⋯ menu (and right-click) holds its actions, a hover or focus preview uses the popover panel's card (D-440) | Button with a menu button | Recently deleted |
 | **ItemCard** | Implemented | `title` (required), `detail`, `badge`, `icon`, `avatar`, `initials`, `mark`, `size` m or l, `personal`, `label`, `busy`, `disabled`, `skeleton`, `autoFocus`; event `press`; a default slot for its actions. One thing shown rather than described: an account, a workspace, or an option (D-126, D-127); `cmp.itemCard.*` | Group, named by its label | The first run's account and workspace choices |
 | **AppMark** | Implemented | `size` m or l, `label`. The app icon drawn from the brand tokens, a dark tile in a dark theme (D-126, D-135); decorative unless labelled | Image | The full-window setup's hero |
 | **FontChoice** | Implemented | `font` mono, sans, serif, hyperlegible, dyslexic or system; `label`; `selected`; a toggle button drawing a large Aa and the font's name in that font, so a writing font is chosen by eye (D-316) | Toggle button | Settings → Project (mocks, awaiting approval) |

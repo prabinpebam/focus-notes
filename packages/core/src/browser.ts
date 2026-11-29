@@ -9,7 +9,7 @@ import type { AppStateFile, NoteSummary, PlatformBridge } from "./bridge.ts";
 import { UnlockError } from "./bridge.ts";
 import type { CommandRegistry } from "./commands.ts";
 import type { MessageCatalog } from "./messages.ts";
-import { freePath, innerPath, isReadOnlyPath, safeLocalPath, sourceOf, titleOfPath } from "./notes.ts";
+import { deletedIdOf, freePath, innerPath, isReadOnlyPath, safeLocalPath, sourceOf, titleOfPath } from "./notes.ts";
 import type { Store } from "./store.ts";
 import type { TaskTracker } from "./tasks.ts";
 import type { ViewModelRegistry } from "./view-models.ts";
@@ -292,7 +292,8 @@ export function registerBrowserFeatures(ctx: BrowserContext): { start(): Promise
     reads: "*",
     select: (s) => {
       const i = s.instance;
-      const readOnly = noteReadOnly(s) && s.note.status === "ready";
+      // A deleted note says so in its own banner (D-440), not here.
+      const readOnly = noteReadOnly(s) && s.note.status === "ready" && deletedIdOf(s.note.path) === undefined;
       const about = i.present && i.vault !== "unlocked";
       // An instance note can be copied; a workspace that can't be written says why (DST-05).
       const why = isReadOnlyPath(s.note.path) ? "account.readOnly" : s.workspace.access === "migrate" ? "account.readOnlyOlder"
