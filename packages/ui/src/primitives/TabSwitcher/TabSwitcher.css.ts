@@ -64,3 +64,6 @@ export const closeSlot = style({ display: "inline-flex", flexShrink: 0 });
 globalStyle(`${list} > [data-active] ${rowClose}, ${list} > [data-menu-open] ${rowClose}`, { visibility: "visible" });
 /** Resolves the row menu's edge margin to pixels; never seen. */
 export const edgeProbe = style({ position: "absolute", insetInlineStart: 0, top: 0, width: t.menuEdge, height: 0, visibility: "hidden", pointerEvents: "none" });
+
+// The highlight (Ctrl+Tab, or arrows after Enter on the rail) is a ring on the row, so the open note keeps its own fill and outline.
+globalStyle(`${list} > [data-active]`, { outlineStyle: "solid", outlineWidth: t.focusWidth, outlineColor: t.focusRing, outlineOffset: `calc(-1 * ${t.focusWidth})` });

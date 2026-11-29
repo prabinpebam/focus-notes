@@ -18,7 +18,7 @@ const t = tokens.cmp.tabSwitcher;
 export interface TabSwitcherProps {
   /** The rail's and the list's name: "Opened files". */
   label: string;
-  /** Ctrl+Tab's list, most recently used first; `current` marks the highlighted one. */
+  /** Ctrl+Tab's list, in panel order like the rail; `current` marks the open note. */
   items: TreeItem[];
   activeId?: string;
   /** Ctrl+Tab is held: the card shows `items` and the app moves the highlight. */
@@ -247,11 +247,10 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
               const marksId = `${base}-m${i}`;
               const closeId = `${base}-c${i}`;
               const marked = Boolean(item.siteLabel && (item.shared || item.published));
-              const highlighted = keyboard ? i === activeIndex : item.current || (open === "click" && i === activeIndex);
               const pointed = menuAt?.id === item.id;
               return (
                 <li key={item.id} id={optionId(i)} role="option" aria-selected={i === activeIndex} className={row.tab}
-                  data-current={highlighted ? "" : undefined} data-active={(keyboard || open === "click") && i === activeIndex ? "" : undefined}
+                  data-current={item.current ? "" : undefined} data-active={(keyboard || open === "click") && i === activeIndex ? "" : undefined}
                   data-menu-open={pointed ? "" : undefined}
                   aria-labelledby={marked ? `${nameId} ${marksId}` : nameId}
                   ref={(el) => { if (el && pointed && menuAt && !menuAt.x) menuAnchor.current = el; }}

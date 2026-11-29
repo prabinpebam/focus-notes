@@ -169,15 +169,12 @@ export function registerFiles(ctx: Ctx) {
   };
   const rootLabel = (id: string) => catalog.format(`files.root.${id === "local" && bridge.platform !== "web" ? "folder" : id}`);
   let lastVisited = "";
-  /** The notes this window showed, most recent first: Ctrl+Tab's order. Kept in memory only. */
-  let usedTabs: string[] = [];
   store.subscribe(() => {
     const path = store.state.note.path;
     if (!path || path === lastVisited || store.state.note.status !== "ready") return;
     lastVisited = path;
     // A deleted note opened read-only isn't an opened file or a recent one (D-440).
     if (deletedIdOf(path) !== undefined) return;
-    usedTabs = [path, ...usedTabs.filter((p) => p !== path)].slice(0, 100);
     const opened = files().opened.includes(path) ? files().opened : [...files().opened, path];
     if (!cacheEnabled || filteredRoots.some(root => atOrUnder(path, root))) {
       if (opened !== files().opened) setFiles(() => ({ opened }));
@@ -394,11 +391,10 @@ export function registerFiles(ctx: Ctx) {
     if (found) return found.node.kind === "note";
     return s.workspace.tree.roots.length === 0 || path === s.note.path;
   };
+  // Panel order, never recency (the owner, 29 November 14:03: "that spatial memory should be preserved").
   const switchOrder = (): string[] => {
     const s = store.state;
-    const open = s.ui.files.opened.filter((p) => tabShown(s, p));
-    const used = usedTabs.filter((p) => open.includes(p));
-    return [...used, ...open.filter((p) => !used.includes(p))];
+    return s.ui.files.opened.filter((p) => tabShown(s, p));
   };
   const switchStep = (step: 1 | -1) => {
     const sw = files().switcher;
@@ -409,7 +405,9 @@ export function registerFiles(ctx: Ctx) {
     }
     const order = switchOrder();
     if (order.length < 2) return;
-    setFiles(() => ({ switcher: { open: true, order, active: step === 1 ? 1 : order.length - 1 } }));
+    // The next file after the open one (Ctrl+Tab) or the one before it (Ctrl+Shift+Tab), wrapping.
+    const at = Math.max(0, order.indexOf(store.state.note.path ?? ""));
+    setFiles(() => ({ switcher: { open: true, order, active: (at + step + order.length) % order.length } }));
   };
   const switchClose = () => setFiles((f) => ({ switcher: { ...f.switcher, open: false } }));
   commands.register({
@@ -2040,7 +2038,7 @@ export function registerFiles(ctx: Ctx) {
       const rowMenu = railShown || sw.open ? menuOf(s, rowsOf(s)) : { menu: [], menuLabel: "" };
       const menus = { ...rowMenu, menuFor: rowMenu.menu.length ? focus : "" };
       if (!sw.open) return { open: false, items: [], activeId: "", rail, railShown, ...menus };
-      const items = sw.order.map((path, i) => itemOf(path, i === sw.active));
+      const items = sw.order.map((path) => itemOf(path, path === s.note.path));
       return { open: true, items, activeId: sw.order[sw.active] ?? "", rail, railShown, ...menus };
     },
   });
