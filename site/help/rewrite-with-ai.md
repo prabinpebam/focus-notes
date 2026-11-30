@@ -13,7 +13,7 @@ Ask an AI service you chose to rewrite a few words or a paragraph, and watch the
 
 **Before you start:** connect an AI service once. See [Connect an AI service](../connect-an-ai-service/).
 
-Already using GitHub Copilot in your terminal? **Find on this computer** can add its supported signed-in integration directly. It says **Cloud** and uses the same Rewrite and Stop flow.
+Already using GitHub Copilot in your terminal? **Find on this PC** can add its supported signed-in integration directly. It says **Cloud** and uses the same Rewrite and Stop flow.
 
 ## Rewrite
 
@@ -79,3 +79,7 @@ If the service can't answer, your words stay as they were, and a message says wh
 - [Write](../write/)
 
 [Back to Help](../)
+
+---
+
+*Describes Focus Notes 1.1.0 on Windows. Last updated 30 November 2026.* [Was this helpful? Tell us on GitHub](https://github.com/prabinpebam/focus-notes/issues/new?title=Help%3A%20Rewrite%20selected%20text%20with%20AI)

@@ -34,6 +34,11 @@ Use any of these:
 - Focus mode changes only what you see. Your note, its file and its formatting don't change.
 - Printing and shared or published pages always show the whole note.
 
+## If something goes wrong
+
+- The whole note looks faded and you didn't mean it to: focus mode is on. Press `Ctrl+Shift+D` or `F8` to turn it off.
+- Anything else: start from the message's words in [Fix a problem](../fix-a-problem/).
+
 ## Related
 
 - [Change the theme, font and text size](../change-the-look/)

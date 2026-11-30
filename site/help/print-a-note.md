@@ -28,7 +28,7 @@ Turn on **Page numbers when printing**, right after **Print…** in ⋯. Each pa
 
 ## Start a new page where you want {#page-breaks}
 
-Pages break on their own, never just after a heading or in the middle of a table row or list item. To start a new page at a certain place, put this on a line of its own:
+Pages break on their own, never right after a heading or in the middle of a table row or list item. To start a new page at a certain place, put this on a line of its own:
 
 ```
 <!-- pagebreak -->

@@ -81,7 +81,7 @@ Use **Find on this PC**, with one explanation: **Scans this PC for running AI se
 - To delete a connection and its key, select **Remove**. Your notes don't change.
 - Focus Notes offers 26 API/server kinds plus the Copilot CLI integration. It doesn't work with Amazon Bedrock or Vertex AI yet.
 
-## If the test fails
+## If something goes wrong {#if-the-test-fails}
 
 - "Couldn't reach the service." Start the app on this computer, or check that you're online. Then test again.
 - "The service refused the key." Paste the key again, then select **Save connection**.
@@ -96,3 +96,7 @@ Use **Find on this PC**, with one explanation: **Scans this PC for running AI se
 - [Reference](../reference/)
 
 [Back to Help](../)
+
+---
+
+*Describes Focus Notes 1.1.0 on Windows. Last updated 30 November 2026.* [Was this helpful? Tell us on GitHub](https://github.com/prabinpebam/focus-notes/issues/new?title=Help%3A%20Connect%20an%20AI%20service)
