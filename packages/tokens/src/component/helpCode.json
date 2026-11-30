@@ -1,0 +1,59 @@
+{
+  "cmp": {
+    "helpCode": {
+      "$description": "Support Help's code and command blocks (D-443): the Copy button over the block and its copied state.",
+      "inset": {
+        "$type": "dimension",
+        "$value": "{space.scale.s}"
+      },
+      "buttonPadding": {
+        "$type": "dimension",
+        "$value": "{space.insetSm}"
+      },
+      "buttonRadius": {
+        "$type": "dimension",
+        "$value": "{radius.small}"
+      },
+      "buttonBackground": {
+        "$type": "color",
+        "$value": "{color.surfaceRaised}"
+      },
+      "buttonHover": {
+        "$type": "color",
+        "$value": "{color.hover}"
+      },
+      "buttonText": {
+        "$type": "color",
+        "$value": "{color.text}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border}"
+      },
+      "borderWidth": {
+        "$type": "dimension",
+        "$value": "{border.hairline}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.success}"
+      },
+      "pending": {
+        "$type": "color",
+        "$value": "{color.textMuted}"
+      },
+      "anchor": {
+        "$type": "color",
+        "$value": "{color.textMuted}"
+      },
+      "focusRing": {
+        "$type": "color",
+        "$value": "{color.focusRing}"
+      },
+      "focusWidth": {
+        "$type": "dimension",
+        "$value": "{border.focus}"
+      }
+    }
+  }
+}

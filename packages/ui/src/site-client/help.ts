@@ -6,6 +6,9 @@ interface Entry { id: string; title: string; section: string; href: string; head
 
 const box = document.querySelector<HTMLElement>("[data-help-search]");
 if (box) search(box);
+const viewer = document.querySelector<HTMLDialogElement>("dialog[data-help-lightbox]");
+if (viewer) lightbox(viewer);
+copyButtons();
 
 function search(box: HTMLElement) {
   const input = box.querySelector<HTMLInputElement>("input")!;
@@ -79,4 +82,75 @@ function search(box: HTMLElement) {
     const t = e.target as HTMLElement;
     if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.isContentEditable) { e.preventDefault(); input.focus(); }
   });
+}
+
+/** Screenshots open full screen (HelpLightbox): Previous and Next through the article's, Actual size or Fit, Escape closes. */
+function lightbox(dialog: HTMLDialogElement) {
+  const figures = [...document.querySelectorAll<HTMLElement>("main [data-help-figure]")].filter((f) => f.querySelector("img"));
+  const part = <T extends HTMLElement>(name: string) => dialog.querySelector<T>(`[data-help-lightbox="${name}"]`)!;
+  const image = part<HTMLImageElement>("image"), frame = part("frame"), zoom = part<HTMLButtonElement>("zoom");
+  const previous = part<HTMLButtonElement>("previous"), next = part<HTMLButtonElement>("next");
+  let at = 0;
+  let opener: HTMLElement | null = null;
+  const actual = (on: boolean) => {
+    frame.dataset.actual = String(on);
+    zoom.setAttribute("aria-pressed", String(on));
+    zoom.textContent = (on ? dialog.dataset.fit : dialog.dataset.actual) ?? "";
+  };
+  const show = (i: number) => {
+    at = (i + figures.length) % figures.length;
+    const img = figures[at]!.querySelector("img")!;
+    image.src = img.currentSrc || img.src;
+    image.alt = img.alt;
+    part("caption").textContent = figures[at]!.querySelector("figcaption")?.textContent ?? "";
+    part("alt").textContent = img.alt;
+    part("count").textContent = figures.length > 1 ? `${at + 1} / ${figures.length}` : "";
+    previous.disabled = next.disabled = figures.length < 2;
+    actual(false);
+  };
+  figures.forEach((f, i) => {
+    const img = f.querySelector("img")!;
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    if (img.dataset.openLabel) img.setAttribute("aria-label", `${img.dataset.openLabel}: ${img.alt}`);
+    const open = () => { opener = img; show(i); dialog.showModal(); part<HTMLButtonElement>("close").focus(); };
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+  part("close").addEventListener("click", () => dialog.close());
+  previous.addEventListener("click", () => show(at - 1));
+  next.addEventListener("click", () => show(at + 1));
+  zoom.addEventListener("click", () => actual(frame.dataset.actual !== "true"));
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+  });
+  // A click on the backdrop closes it; focus goes back to the picture that opened it.
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => { opener?.focus(); });
+}
+
+/** Copy on code blocks, and a heading's link copies its address (D-443). */
+function copyButtons() {
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-help-copy]")) {
+    const block = button.closest("[data-help-code]")!;
+    const status = block.querySelector<HTMLElement>("[data-help-copy-status]")!;
+    const label = button.textContent ?? "";
+    button.addEventListener("click", async () => {
+      button.dataset.state = "pending";
+      try {
+        await navigator.clipboard.writeText(block.querySelector("code")?.textContent ?? "");
+        button.dataset.state = "done";
+        button.textContent = button.dataset.copied ?? label;
+        status.textContent = button.dataset.copied ?? "";
+      } catch {
+        delete button.dataset.state;
+        status.textContent = button.dataset.failed ?? "";
+      }
+      setTimeout(() => { delete button.dataset.state; button.textContent = label; }, 2000);
+    });
+  }
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-help-anchor]")) {
+    a.addEventListener("click", () => { void navigator.clipboard?.writeText(new URL(a.getAttribute("href")!, location.href).href).catch(() => {}); });
+  }
 }

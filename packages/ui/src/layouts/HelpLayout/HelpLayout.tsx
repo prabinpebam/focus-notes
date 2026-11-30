@@ -21,6 +21,8 @@ export interface HelpLayoutProps {
   /** On this page, on wide windows. */
   aside?: ReactNode;
   footer?: ReactNode;
+  /** The screenshot viewer, once per page. */
+  overlay?: ReactNode;
   id?: string;
   children?: ReactNode;
 }
@@ -30,7 +32,7 @@ export interface HelpLayoutProps {
  * windows (the navigation and On this page each sticky with their own scroll, the article between at
  * about 80 characters); below the wide breakpoint the navigation moves into a menu (a disclosure, no script).
  */
-export function HelpLayout({ skipLabel, navLabel, menuLabel, header, search, nav, aside, footer, id, children }: HelpLayoutProps) {
+export function HelpLayout({ skipLabel, navLabel, menuLabel, header, search, nav, aside, footer, overlay, id, children }: HelpLayoutProps) {
   return (
     <div id={id} className={page.root}>
       <a className={page.skip} href="#main">{skipLabel}</a>
@@ -51,7 +53,8 @@ export function HelpLayout({ skipLabel, navLabel, menuLabel, header, search, nav
         </div>
         <aside className={s.toc}>{aside}</aside>
       </div>
-      {footer ? <footer className={page.footer}>{footer}</footer> : null}
+      {footer ? <footer className={`${page.footer} ${s.noPrint}`}>{footer}</footer> : null}
+      {overlay}
     </div>
   );
 }

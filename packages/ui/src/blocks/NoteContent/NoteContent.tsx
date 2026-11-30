@@ -51,7 +51,9 @@ function Block({ node, path, muted = false }: { node: BlockNode; path: string; m
       const H = `h${level}` as "h1";
       // A help page's heading carries its stable anchor (D-442); a note's headings have none.
       const anchor = typeof node.attrs?.anchor === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(node.attrs.anchor) ? node.attrs.anchor : undefined;
-      return <H dir="auto" id={anchor} {...focus}><Inline nodes={node.content} /></H>;
+      // A help heading's link to itself (D-443): shown on hover or focus, for copying the address.
+      const anchorLabel = anchor && typeof node.attrs?.anchorLabel === "string" ? node.attrs.anchorLabel : undefined;
+      return <H dir="auto" id={anchor} {...focus}><Inline nodes={node.content} />{anchorLabel ? <a className={s.anchor} href={`#${anchor}`} aria-label={anchorLabel} data-help-anchor="">#</a> : null}</H>;
     }
     case "bulletList": return <ul {...focus}>{kids(node, path)}</ul>;
     case "orderedList": {
@@ -70,7 +72,18 @@ function Block({ node, path, muted = false }: { node: BlockNode; path: string; m
       );
     }
     case "blockquote": return <blockquote {...focus}>{kids(node, path)}</blockquote>;
-    case "codeBlock": return <pre tabIndex={0} {...focus}><code>{(node.content ?? []).map((c) => c.text ?? "").join("")}</code></pre>;
+    case "codeBlock": {
+      const code = (node.content ?? []).map((c) => c.text ?? "").join("");
+      // A help article's code or command (D-443): with Copy, whose state the site's script sets.
+      if (typeof node.attrs?.copyLabel === "string") {
+        return <div className={s.code} data-help-code="">
+          <pre tabIndex={0} {...focus}><code>{code}</code></pre>
+          <button type="button" className={s.copy} data-help-copy="" data-copied={String(node.attrs.copiedLabel ?? "")} data-failed={String(node.attrs.copyFailedLabel ?? "")}>{node.attrs.copyLabel}</button>
+          <span className={s.live} aria-live="polite" data-help-copy-status="" />
+        </div>;
+      }
+      return <pre tabIndex={0} {...focus}><code>{code}</code></pre>;
+    }
     case "horizontalRule": return <hr {...focus} />;
     // A page break the note asks for (<!-- pagebreak -->, SHR-12): nothing on screen, a new page on paper.
     case "pageBreak": return <div data-page-break="" aria-hidden="true" />;
@@ -127,9 +140,10 @@ function HelpImage({ node }: { node: BlockNode }) {
   const dark = own(attrs.helpDark);
   const alt = typeof attrs.alt === "string" ? attrs.alt : "";
   const caption = typeof attrs.title === "string" ? attrs.title : "";
-  return <figure className={s.printImage} data-image-mode="column">
+  const open = typeof attrs.openLabel === "string" ? attrs.openLabel : undefined;
+  return <figure className={s.printImage} data-image-mode="column" data-help-figure="">
     {light
-      ? <picture>{dark ? <source media="(prefers-color-scheme: dark)" srcSet={dark} /> : null}<img src={light} alt={alt} width={1440} height={900} /></picture>
+      ? <picture>{dark ? <source media="(prefers-color-scheme: dark)" srcSet={dark} /> : null}<img src={light} alt={alt} width={1440} height={900} data-open-label={open} /></picture>
       : <em>{alt}</em>}
     {caption ? <figcaption>{caption}</figcaption> : null}
   </figure>;

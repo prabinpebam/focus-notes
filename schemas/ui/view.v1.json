@@ -446,6 +446,9 @@
           "$ref": "#/$defs/c_HelpSearch"
         },
         {
+          "$ref": "#/$defs/c_HelpLightbox"
+        },
+        {
           "$ref": "#/$defs/c_EditorSurface"
         },
         {
@@ -13392,6 +13395,12 @@
               "items": {
                 "$ref": "#/$defs/node"
               }
+            },
+            "overlay": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              }
             }
           }
         }
@@ -13628,6 +13637,134 @@
             "root",
             "empty",
             "resultsLabel"
+          ]
+        },
+        "on": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        }
+      }
+    },
+    "c_HelpLightbox": {
+      "type": "object",
+      "description": "Support Help's screenshot viewer (D-443): a full-screen modal dialog the site's script opens from an article's screenshot, with Previous and Next through the article's screenshots, Actual size or Fit, the caption and the picture's description. Escape closes it, focus stays inside while it's open and returns to the picture after; nothing moves for people who reduce motion.",
+      "required": [
+        "type",
+        "props"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "HelpLightbox"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9-]*$"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expr"
+            },
+            {
+              "$ref": "#/$defs/read"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "closeLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "previousLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "nextLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "actualLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "fitLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            }
+          },
+          "required": [
+            "label",
+            "closeLabel",
+            "previousLabel",
+            "nextLabel",
+            "actualLabel",
+            "fitLabel"
           ]
         },
         "on": {

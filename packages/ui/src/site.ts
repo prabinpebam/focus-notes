@@ -19,11 +19,12 @@ import { HelpLayout } from "./layouts/HelpLayout/HelpLayout.tsx";
 import { HelpNav } from "./primitives/HelpNav/HelpNav.tsx";
 import { HelpToc } from "./primitives/HelpToc/HelpToc.tsx";
 import { HelpSearch } from "./primitives/HelpSearch/HelpSearch.tsx";
+import { HelpLightbox } from "./primitives/HelpLightbox/HelpLightbox.tsx";
 import { NoteContent } from "./blocks/NoteContent/NoteContent.tsx";
 import { contractByType } from "./contracts.ts";
 import { defineRegistry } from "./register.ts";
 
-export const siteRegistry = defineRegistry({ Text, SiteLink, SiteText, SiteFigure, SiteThemeShowcase, Icon, Stack, Inline, SitePage, SiteSection, SiteGrid, NoteContent, HelpLayout, HelpNav, HelpToc, HelpSearch });
+export const siteRegistry = defineRegistry({ Text, SiteLink, SiteText, SiteFigure, SiteThemeShowcase, Icon, Stack, Inline, SitePage, SiteSection, SiteGrid, NoteContent, HelpLayout, HelpNav, HelpToc, HelpSearch, HelpLightbox });
 export const siteContracts: ReadonlyMap<string, Contract> = new Map(Object.keys(siteRegistry).map((type) => [type, contractByType.get(type)!]));
 
 /** No script and no other origin (PRV-01, HLP-08): the site's own styles, fonts and images, nothing else. */

@@ -144,7 +144,11 @@ export interface HelpPageOptions {
   /** A review build's status banner (D-442). Never set in a production build. */
   review?: HelpStatus;
   /** The words: the breadcrumbs' first link, and each status's review banner (site.help.* messages). */
-  labels: { help: string; separator: string; review: Record<"planned" | "draft" | "done", string> };
+  labels: {
+    help: string; separator: string; review: Record<"planned" | "draft" | "done", string>;
+    /** D-443: a heading's link to itself, a code block's Copy and its states, a screenshot's full-size viewer, and previous/next. */
+    anchor?: string; copy?: string; copied?: string; copyFailed?: string; openImage?: string; previous?: string; next?: string;
+  };
   /** Whether a help page is on the site: a link to one that isn't (an article not written yet) keeps its words, unlinked. */
   exists?: (id: string) => boolean;
   /** Help's sections and articles, for the navigation. */
@@ -157,7 +161,7 @@ export interface HelpPageOptions {
  */
 /** A help page (`vm.siteHelp`, D-442): its title, breadcrumbs, the review banner and TL;DR as filled bands (never a one-sided rule), and the body. */
 export interface HelpPageModel extends Record<string, unknown> {
-  title: PMNode[]; crumbs: PMNode[]; hasReview: boolean; review: PMNode[]; hasSummary: boolean; summary: PMNode[]; body: PMNode[];
+  title: PMNode[]; crumbs: PMNode[]; hasReview: boolean; review: PMNode[]; hasSummary: boolean; summary: PMNode[]; body: PMNode[]; pager: PMNode[];
   /** The navigation (sections at level 0, their articles at 1) and On this page (headings at 2 and 3), D-443. */
   nav: HelpLinkModel[]; toc: HelpLinkModel[];
   /** The search index and the site's root, relative to the page. */
@@ -186,11 +190,14 @@ export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel
       const last = content[content.length - 1];
       const m = last?.text ? EXPLICIT_ANCHOR.exec(last.text) : null;
       if (m && last) content[content.length - 1] = { ...last, text: last.text!.slice(0, m.index) };
-      return { ...n, attrs: { ...n.attrs, anchor: anchor(m?.[1] ?? slug(plain(content))) }, content };
+      return { ...n, attrs: { ...n.attrs, anchor: anchor(m?.[1] ?? slug(plain(content))), ...(o.labels.anchor ? { anchorLabel: o.labels.anchor } : {}) }, content };
+    }
+    if (n.type === "codeBlock" && o.labels.copy) {
+      return { ...n, attrs: { ...n.attrs, copyLabel: o.labels.copy, copiedLabel: o.labels.copied ?? "", copyFailedLabel: o.labels.copyFailed ?? "" } };
     }
     if (n.type === "image") {
       const scene = HELP_SCENE.exec(String(n.attrs?.src ?? ""))?.[1];
-      if (scene) return { ...n, attrs: { ...n.attrs, helpLight: `${up}media/${scene}-light.png`, helpDark: `${up}media/${scene}-dark.png` } };
+      if (scene) return { ...n, attrs: { ...n.attrs, helpLight: `${up}media/${scene}-light.png`, helpDark: `${up}media/${scene}-dark.png`, ...(o.labels.openImage ? { openLabel: o.labels.openImage } : {}) } };
     }
     if (n.type === "text" && n.marks && o.exists) {
       const marks = n.marks.filter((m) => {
@@ -221,7 +228,14 @@ export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel
   });
   const toc: HelpLinkModel[] = body.filter((b) => b.type === "heading" && (b.attrs?.level === 2 || b.attrs?.level === 3) && typeof b.attrs?.anchor === "string")
     .map((b) => ({ id: String(b.attrs!.anchor), label: plain(b.content).trim(), href: `#${String(b.attrs!.anchor)}`, level: Number(b.attrs!.level) }));
-  return { title: c.title, crumbs, hasReview: review.length > 0, review, hasSummary: summary.length > 0, summary, body, nav, toc, searchIndex: `${up}search-index.json`, root: `${up}../` };
+  // Previous and next, in the navigation's order (D-443).
+  const order = nav.filter((l) => l.level === 1 || l.id === o.id);
+  const here = order.findIndex((l) => l.id === o.id);
+  const pager: PMNode[] = here < 0 || o.id === "index" ? [] : [
+    ...(here > 0 && o.labels.previous ? [{ type: "paragraph", content: [text(`${o.labels.previous}: `), text(order[here - 1]!.label, order[here - 1]!.href)] }] : []),
+    ...(here < order.length - 1 && o.labels.next ? [{ type: "paragraph", content: [text(`${o.labels.next}: `), text(order[here + 1]!.label, order[here + 1]!.href)] }] : []),
+  ];
+  return { title: c.title, crumbs, hasReview: review.length > 0, review, hasSummary: summary.length > 0, summary, body, pager, nav, toc, searchIndex: `${up}search-index.json`, root: `${up}../` };
 }
 
 /**
@@ -313,7 +327,7 @@ export const SITE_VIEW_MODELS = [
     .concat([["currentDemo", { type: "boolean" }]]))),
   vm("vm.sitePage", { title: BLOCKS, body: BLOCKS }),
   vm("vm.siteHelp", {
-    title: BLOCKS, crumbs: BLOCKS, hasReview: { type: "boolean" }, review: BLOCKS, hasSummary: { type: "boolean" }, summary: BLOCKS, body: BLOCKS,
+    title: BLOCKS, crumbs: BLOCKS, hasReview: { type: "boolean" }, review: BLOCKS, hasSummary: { type: "boolean" }, summary: BLOCKS, body: BLOCKS, pager: BLOCKS,
     nav: HELP_LINKS, toc: HELP_LINKS, searchIndex: { type: "string" }, root: { type: "string" },
   }),
   vm("vm.siteLanding", {

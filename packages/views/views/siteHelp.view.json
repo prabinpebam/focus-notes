@@ -183,6 +183,31 @@
             }
           ]
         }
+      ],
+      "overlay": [
+        {
+          "type": "HelpLightbox",
+          "props": {
+            "label": {
+              "t": "site.help.lightbox"
+            },
+            "closeLabel": {
+              "t": "site.help.close"
+            },
+            "previousLabel": {
+              "t": "site.help.previousImage"
+            },
+            "nextLabel": {
+              "t": "site.help.nextImage"
+            },
+            "actualLabel": {
+              "t": "site.help.actualSize"
+            },
+            "fitLabel": {
+              "t": "site.help.fit"
+            }
+          }
+        }
       ]
     },
     "children": [
@@ -253,6 +278,14 @@
         "props": {
           "blocks": {
             "get": "vm.siteHelp.body"
+          }
+        }
+      },
+      {
+        "type": "NoteContent",
+        "props": {
+          "blocks": {
+            "get": "vm.siteHelp.pager"
           }
         }
       }

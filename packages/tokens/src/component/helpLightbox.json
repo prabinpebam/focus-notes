@@ -1,0 +1,63 @@
+{
+  "cmp": {
+    "helpLightbox": {
+      "$description": "Support Help's full-screen screenshot viewer (D-443): the scrim, the toolbar of buttons, the picture fitted or at actual size, its caption and description.",
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.scrim}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{color.canvas}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.textMuted}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.insetMd}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.scale.s}"
+      },
+      "buttonPadding": {
+        "$type": "dimension",
+        "$value": "{space.insetSm}"
+      },
+      "buttonRadius": {
+        "$type": "dimension",
+        "$value": "{radius.small}"
+      },
+      "buttonBackground": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "buttonHover": {
+        "$type": "color",
+        "$value": "{color.hover}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border}"
+      },
+      "borderWidth": {
+        "$type": "dimension",
+        "$value": "{border.hairline}"
+      },
+      "focusRing": {
+        "$type": "color",
+        "$value": "{color.focusRing}"
+      },
+      "focusWidth": {
+        "$type": "dimension",
+        "$value": "{border.focus}"
+      }
+    }
+  }
+}
