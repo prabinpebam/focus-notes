@@ -30,6 +30,12 @@ Each project has an `AGENTS.md` that tells coding agents how to edit notes corre
 
 A project folder can sit in OneDrive, Google Drive, iCloud Drive or Dropbox. Let the sync app finish before opening the project on another computer, and keep backing up to GitHub as well.
 
+## If something goes wrong
+
+- A note changed here and in another app at the same time: Focus Notes shows both versions. See [Choose between two versions of a note](../resolve-a-conflict/).
+- A link between notes stopped working after a rename outside Focus Notes: update the link yourself, or rename the note in Focus Notes so its links follow.
+- Anything else: start from the message's words in [Fix a problem](../fix-a-problem/).
+
 ## Related
 
 - [Where Focus Notes keeps your files](../where-files-are-kept/)
