@@ -1,0 +1,207 @@
+{
+  "$schema": "https://prabinpebam.github.io/focus-notes/schemas/ui/view.v1.json",
+  "id": "siteHelp",
+  "ia": "IA-VIEW-HELP",
+  "viewModels": [
+    "vm.site",
+    "vm.siteHelp"
+  ],
+  "focus": "page",
+  "root": {
+    "type": "SitePage",
+    "id": "page",
+    "props": {
+      "skipLabel": {
+        "t": "site.skip"
+      },
+      "navLabel": {
+        "t": "site.nav.label"
+      }
+    },
+    "slots": {
+      "header": [
+        {
+          "type": "SiteLink",
+          "props": {
+            "label": {
+              "t": "site.brand"
+            },
+            "href": {
+              "get": "vm.site.home"
+            },
+            "variant": "brand"
+          }
+        },
+        {
+          "type": "SiteLink",
+          "props": {
+            "label": {
+              "t": "site.nav.help"
+            },
+            "href": {
+              "get": "vm.site.help"
+            },
+            "variant": "nav"
+          }
+        },
+        {
+          "type": "SiteLink",
+          "props": {
+            "label": {
+              "t": "site.nav.download"
+            },
+            "href": {
+              "get": "vm.site.download"
+            },
+            "variant": "nav"
+          }
+        }
+      ],
+      "footer": [
+        {
+          "type": "Stack",
+          "props": {
+            "gap": "stackItem"
+          },
+          "children": [
+            {
+              "type": "Inline",
+              "props": {
+                "gap": "inlineGroup",
+                "wrap": true
+              },
+              "children": [
+                {
+                  "type": "SiteLink",
+                  "props": {
+                    "label": {
+                      "t": "site.footer.privacy"
+                    },
+                    "href": {
+                      "get": "vm.site.privacy"
+                    }
+                  }
+                },
+                {
+                  "type": "SiteLink",
+                  "props": {
+                    "label": {
+                      "t": "site.footer.help"
+                    },
+                    "href": {
+                      "get": "vm.site.help"
+                    }
+                  }
+                },
+                {
+                  "type": "SiteLink",
+                  "props": {
+                    "label": {
+                      "t": "site.footer.source"
+                    },
+                    "href": {
+                      "get": "vm.site.source"
+                    }
+                  }
+                },
+                {
+                  "type": "SiteLink",
+                  "props": {
+                    "label": {
+                      "t": "site.footer.app"
+                    },
+                    "href": {
+                      "get": "vm.site.app"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Text",
+              "props": {
+                "value": {
+                  "t": "site.footer.note"
+                },
+                "role": "caption",
+                "tone": "muted"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "children": [
+      {
+        "type": "NoteContent",
+        "props": {
+          "blocks": {
+            "get": "vm.siteHelp.title"
+          }
+        }
+      },
+      {
+        "type": "NoteContent",
+        "props": {
+          "blocks": {
+            "get": "vm.siteHelp.crumbs"
+          }
+        }
+      },
+      {
+        "switch": {
+          "get": "vm.siteHelp.hasReview"
+        },
+        "cases": {
+          "true": {
+            "type": "SiteSection",
+            "props": {
+              "tone": "band"
+            },
+            "children": [
+              {
+                "type": "NoteContent",
+                "props": {
+                  "blocks": {
+                    "get": "vm.siteHelp.review"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "switch": {
+          "get": "vm.siteHelp.hasSummary"
+        },
+        "cases": {
+          "true": {
+            "type": "SiteSection",
+            "props": {
+              "tone": "band"
+            },
+            "children": [
+              {
+                "type": "NoteContent",
+                "props": {
+                  "blocks": {
+                    "get": "vm.siteHelp.summary"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "NoteContent",
+        "props": {
+          "blocks": {
+            "get": "vm.siteHelp.body"
+          }
+        }
+      }
+    ]
+  }
+}

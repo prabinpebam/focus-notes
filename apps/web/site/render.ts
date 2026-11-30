@@ -79,7 +79,7 @@ export function renderSite(src: SiteSource, o: SiteOptions): SiteFile[] {
     const sectionId = typeof content.data.section === "string" ? content.data.section : undefined;
     const section = sectionId ? { id: sectionId, title: titles.get(sectionId) ?? sectionId } : undefined;
     const model = helpPageModel(content, { id, labels, exists: (x) => shown.has(x), ...(section ? { section } : {}), ...(o.review ? { review: status } : {}) });
-    page(helpPath(id), "sitePage", "vm.sitePage", model, { titleText: content.titleText, description: content.description });
+    page(helpPath(id), "siteHelp", "vm.siteHelp", model, { titleText: content.titleText, description: content.description });
   }
 
   const redirect = (path: string, to: string, title = en.format("site.nav.help"), label = en.format("site.help.redirect")) => {

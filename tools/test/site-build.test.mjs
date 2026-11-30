@@ -38,16 +38,17 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     expect(ids).toEqual(expect.arrayContaining(["index", "get-started", "fix-a-problem", "start-a-project", "couldnt-back-up", "ai-service-problem"]));
     for (const id of ids) {
       const html = await read(out, id === "index" ? "help/index.html" : `help/${id}/index.html`);
-      // The site's shared footer may name the team's docs; a help page's own content never does (D-442).
-      const main = /<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? "";
-      expect(html, id).not.toMatch(/http-equiv="refresh"|<script/);
-      expect(main, id).not.toMatch(/documentations\//);
+      // A help page never links into the team's docs, not even from the footer (D-442).
+      expect(html, id).not.toMatch(/http-equiv="refresh"|<script|documentations\//);
+      // The TL;DR is a filled band, never a quote with a one-sided rule (the owner's rule).
+      expect(html, id).not.toMatch(/<blockquote><p dir="auto"><strong>TL;DR/);
       expect(html.match(/<h1[\s>]/g), id).toHaveLength(1);
     }
     const article = await read(out, "help/start-a-project/index.html");
     // Breadcrumbs to the home and the article's section, a stable anchor, and each screenshot's light and dark pair.
     expect(article).toMatch(/<a href="\.\.\/">Help<\/a> › <a href="\.\.\/get-started\/">Get started<\/a>/);
     expect(article).toMatch(/<h2 dir="auto" id="where">Choose where to keep it<\/h2>/);
+    expect(article).toMatch(/<section class="[^"]*"><div class="[^"]*"><p dir="auto"><strong>TL;DR\.<\/strong>/);
     expect(article).toMatch(/<picture><source media="\(prefers-color-scheme: dark\)" srcSet="\.\.\/media\/help-new-project-where-dark\.png"\/><img src="\.\.\/media\/help-new-project-where-light\.png" alt="[^"]+" width="1440" height="900"\/><\/picture>/i);
     // A production build never shows a review status or a planned stub (D-442).
     for (const id of ids) expect(await read(out, id === "index" ? "help/index.html" : `help/${id}/index.html`), id).not.toMatch(/Review build only/);

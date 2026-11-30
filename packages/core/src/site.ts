@@ -153,7 +153,11 @@ export interface HelpPageOptions {
  * with each heading's anchor (`## Title {#anchor}`, else its words) and each screenshot
  * (`![alt](media/help-<scene>-light.png "caption")`) as its light and dark pair.
  */
-export function helpPageModel(c: SiteContent, o: HelpPageOptions): SitePageModel {
+/** A help page (`vm.siteHelp`, D-442): its title, breadcrumbs, the review banner and TL;DR as filled bands (never a one-sided rule), and the body. */
+export interface HelpPageModel extends Record<string, unknown> {
+  title: PMNode[]; crumbs: PMNode[]; hasReview: boolean; review: PMNode[]; hasSummary: boolean; summary: PMNode[]; body: PMNode[];
+}
+export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel {
   const depth = o.id === "index" ? 0 : 1;
   const up = "../".repeat(depth);
   const seen = new Set<string>();
@@ -184,11 +188,12 @@ export function helpPageModel(c: SiteContent, o: HelpPageOptions): SitePageModel
     type: "paragraph",
     content: [text(o.labels.help, up), ...(o.section ? [text(o.labels.separator), text(o.section.title, `${up}${o.section.id}/`)] : [])],
   }];
-  const banner: PMNode[] = o.review && o.review !== "section" ? [{
-    type: "blockquote",
-    content: [paragraph(o.labels.review[o.review])],
-  }] : [];
-  return { title: c.title, body: [...crumbs, ...banner, ...c.body.map(fix)] };
+  const review: PMNode[] = o.review && o.review !== "section" ? [paragraph(o.labels.review[o.review])] : [];
+  // The TL;DR: the first quote that starts with it, shown in its own band.
+  const body = c.body.map(fix);
+  const at = body.findIndex((b) => b.type === "blockquote" && /^TL;DR\./.test(plain(b.content?.[0]?.content).trim()));
+  const summary = at >= 0 ? body.splice(at, 1)[0]!.content ?? [] : [];
+  return { title: c.title, crumbs, hasReview: review.length > 0, review, hasSummary: summary.length > 0, summary, body };
 }
 
 /**
@@ -278,6 +283,7 @@ export const SITE_VIEW_MODELS = [
   vm("vm.site", Object.fromEntries([...Object.keys(SITE_PATHS), "source", "releases"].map((k) => [k, { type: "string", description: `The ${k} link, relative to the page.` } as JsonSchema])
     .concat([["currentDemo", { type: "boolean" }]]))),
   vm("vm.sitePage", { title: BLOCKS, body: BLOCKS }),
+  vm("vm.siteHelp", { title: BLOCKS, crumbs: BLOCKS, hasReview: { type: "boolean" }, review: BLOCKS, hasSummary: { type: "boolean" }, summary: BLOCKS, body: BLOCKS }),
   vm("vm.siteLanding", {
     heroAnchor: { type: "string" },
     headline: { type: "string" },
