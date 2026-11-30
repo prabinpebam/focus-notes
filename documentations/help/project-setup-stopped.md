@@ -23,7 +23,7 @@ What to do when New project, Open, or downloading a project from GitHub stops pa
 | *The project was created but couldn't open.* | [Created but didn't open](#didnt-open) |
 | *Project setup stopped. Your choices are kept…* · *GitHub couldn't find something this step needs.* · *That didn't work. Retry, or check GitHub.* · *An earlier step needs to finish first.* · *Creating your notes couldn't start.* | [Setup stopped for another reason](#other) |
 | *Couldn't reopen your last note.* · *Couldn't reopen the notes you had open.* · *Could not remember this note for next launch.* · *Couldn't read …'s recent notes.* | [Your last notes didn't reopen](#reopen) |
-| *The file couldn't be opened.* · *The folder couldn't be shown.* · *GitHub couldn't be opened.* · *Your projects couldn't be listed.* · *The pin couldn't be changed.* | [Something in Open didn't work](#open) |
+| *The file couldn't be opened.* · *The folder couldn't be shown.* · *GitHub couldn't be opened.* · *Your projects couldn't be listed.* · *The pin couldn't be changed.* | [Something in Open didn't work](#open-failed) |
 
 <figure class="slate-figure" data-scene="help-problem-setup-stopped">
   <picture>
@@ -73,7 +73,7 @@ Choose **Retry**. If it stops again, check the project's folder and its reposito
 
 Your notes aren't changed. Focus Notes opens your most recent note, or an empty one. Open the note you want from Files or **Open…**; next time it reopens that one.
 
-<h2 id="open">Something in Open didn't work</h2>
+<h2 id="open-failed">Something in Open didn't work</h2>
 
 Nothing was changed. Check that the folder or file still exists, that a file is Markdown or text, and that you're online for GitHub links, then try again.
 

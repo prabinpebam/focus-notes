@@ -17,7 +17,7 @@ What to do when Focus Notes can't find a project's folder, or notes went missing
 | *You're offline. Connect to the internet to download your notes.* · *You're offline. Connect to the internet and try again.* | [Offline](#offline) |
 | *You're signed out of GitHub. Sign in again to download your notes.* · *This account can't reach these notes.* | [Signed out or no access](#access) |
 | *That folder doesn't have notes in it.* | [Wrong folder chosen](#wrong-folder) |
-| *Use a name without \ / : * ? " < > \|.* · *There's already a folder with this name.* | [Choose another name](#name) |
+| *Use a name without \ / : * ? " < > \|.* · *There's already a folder with this name.* | [Choose another name](#folder-name) |
 | *… notes are missing from this folder* | [Notes were removed outside Focus Notes](#mass-delete) |
 | *Not connected to your notes on GitHub* · *Downloading your notes* | [The folder isn't linked to GitHub](#auto-sync) |
 | *“…” isn't in … any more. It may have been moved or deleted outside Focus Notes.* · *If that note was deleted* | [Your last note is gone](#missing-note) |
@@ -55,7 +55,7 @@ Choose **Sign in to GitHub again** on the card, or [connect your GitHub account]
 
 The folder you picked has no notes. Choose the folder your notes are in.
 
-<h2 id="name">Choose another name</h2>
+<h2 id="folder-name">Choose another name</h2>
 
 Folder names can't use `\ / : * ? " < > |`, and can't match a folder already there.
 
