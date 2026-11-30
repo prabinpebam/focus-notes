@@ -138,8 +138,13 @@ function PositionedBubble({ placement, children, open, triggerRef, tooltipProps,
   );
 }
 
-/** A menu item owns its focus/hover state rather than a TooltipTrigger pressable. */export function DescriptionTooltip({ label, anchor, focused, hovered, oneLine }: {
-  label: string; anchor: RefObject<HTMLElement | null>; focused: boolean; hovered: boolean; oneLine?: boolean;
+/**
+ * For a control that owns its focus and hover state rather than a TooltipTrigger pressable (a menu
+ * item, a Files row). In-page, never the native `title`: Windows draws no native tooltip over the
+ * transparent custom-frame window (vq-files-label).
+ */
+export function DescriptionTooltip({ label, anchor, focused, hovered, oneLine, placement = "bottom" }: {
+  label: string; anchor: RefObject<HTMLElement | null>; focused: boolean; hovered: boolean; oneLine?: boolean; placement?: TooltipSide;
 }) {
   const [delayed, setDelayed] = useState(false);
   useEffect(() => {
@@ -147,7 +152,7 @@ function PositionedBubble({ placement, children, open, triggerRef, tooltipProps,
     const timer = setTimeout(() => setDelayed(true), 500);
     return () => clearTimeout(timer);
   }, [hovered]);
-  return <PositionedBubble placement="bottom" open={focused || hovered && delayed} triggerRef={anchor} tooltipProps={{ role: "tooltip" }} oneLine={oneLine}>{label}</PositionedBubble>;
+  return <PositionedBubble placement={placement} open={focused || hovered && delayed} triggerRef={anchor} tooltipProps={{ role: "tooltip" }} oneLine={oneLine}>{label}</PositionedBubble>;
 }
 
 /** Name and shortcut after 500 ms of hovering, or at once on keyboard focus (Foundations → Words). */
