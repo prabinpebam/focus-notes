@@ -1785,7 +1785,7 @@ export function registerFiles(ctx: Ctx) {
           const found = findNode(s.workspace.tree, path);
           if (!found || (section === "recent" && found.node.kind !== "note")) return [];
           const label = labelOfNode(found.node, f.label);
-          if (f.filter && !label.toLocaleLowerCase().includes(f.filter.toLocaleLowerCase())) return [];
+          if (f.filter && ![label, hoverOfNode(found.node, f.label)].some((t) => t.toLocaleLowerCase().includes(f.filter.toLocaleLowerCase()))) return [];
           return [{ id: path, kind: found.node.kind, label, level: 2, parent: id, ...pinState(path, label), ...siteMarksOf(s, path, catalog),
             detail: dirOf(path).slice(found.root.path.length).replace(/^[\\/]+/, "") || catalog.format("files.location.root"), description: "", title: hoverOfNode(found.node, f.label) || path,
             selected: selected.has(path), current: path === s.note.path, expanded: false, hasChildren: false }];
@@ -1897,7 +1897,7 @@ export function registerFiles(ctx: Ctx) {
         if (found && found.node.kind !== "note") return [];
         if (!found && hasTree && path !== s.note.path) return [];
         const label = found ? labelOfNode(found.node, f.label) : path.split(/[\\/:]/).at(-1) ?? path;
-        if (query && !label.toLocaleLowerCase().includes(query)) return [];
+        if (query && ![label, found ? hoverOfNode(found.node, f.label) : ""].some((t) => t.toLocaleLowerCase().includes(query))) return [];
         return [{
           id: path, kind: "note", level: 1, label, title: (found && hoverOfNode(found.node, f.label)) || path,
           current: path === s.note.path,
