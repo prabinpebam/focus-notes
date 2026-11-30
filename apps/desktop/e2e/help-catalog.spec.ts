@@ -314,15 +314,6 @@ for (const theme of ["light", "dark"] as const) {
         await s.window("share-copied");
         await page.keyboard.press("Escape");
       });
-      await soft("feedback-problem", async () => {
-        await editor.focus();
-        await sendFeedback(page, "Problem");
-        const dialog = page.getByRole("dialog", { name: "Send feedback" });
-        await dialog.getByRole("textbox", { name: "Title" }).fill("The garden log picture shows twice after undo");
-        await dialog.getByRole("textbox", { name: /Details|What happened/ }).first().fill("I pasted a photo into Garden log, pressed Ctrl+Z, then Ctrl+Y. The picture appeared twice until I closed the note.");
-        await s.window("feedback-problem");
-        await page.keyboard.press("Escape");
-      });
     } finally {
       await s.close();
     }
@@ -415,6 +406,116 @@ for (const theme of ["light", "dark"] as const) {
         await page.keyboard.press("Enter");
         await page.waitForTimeout(800);
         await s.window("new-project-progress");
+      });
+    } finally {
+      await s.close();
+    }
+    expect(missed, missed.join("\n")).toEqual([]);
+  });
+
+  // Batch 2 and the rest of batch 1 that the showcase project reaches: a backup refused, a name taken, a project's
+  // setup stopped, sharing copied, and feedback sent.
+  t("batch two problems", async () => {
+    const s = await scene(theme);
+    const { page } = s;
+    const missed: string[] = [];
+    const soft = async (name: string, fn: () => Promise<void>) => {
+      try { await fn(); } catch (error) {
+        missed.push(`${name}: ${String(error).split("\n")[0]} @ ${(error as Error).stack?.split("\n").find((l) => l.includes("help-catalog.spec.ts"))?.trim()}`);
+        await captureWindow(s.l, join(OUT, "failed"), `${name}-${theme}`).catch(() => {});
+        for (let i = 0; i < 3; i++) await page.keyboard.press("Escape");
+      }
+    };
+    const editor = page.getByRole("textbox", { name: "Note" });
+    try {
+      await soft("problem-backup-auth", async () => {
+        // GitHub refused the sign-in on the last backup, with three changes waiting.
+        await s.l.app.evaluate(({ BrowserWindow }) => {
+          const win = BrowserWindow.getAllWindows().find((w) => w.webContents.getURL().includes("index.html"))!;
+          win.webContents.send("sync:status", { git: true, state: "problem", problem: "auth", waiting: 3, remote: true });
+        });
+        await expect(saveIcon(s)).not.toHaveAttribute("data-state", "synced");
+        await backupDetails(s, "problem-backup-auth");
+        await page.mouse.move(600, 300);
+      });
+      await soft("problem-name-taken", async () => {
+        await editor.focus();
+        await files(page);
+        await page.getByRole("treeitem", { name: "Recipes", exact: true }).click();
+        await page.keyboard.press("ArrowRight");
+        await page.getByRole("treeitem", { name: /^Flatbread\b/ }).click();
+        await page.keyboard.press("F2");
+        const name = page.getByRole("complementary", { name: "Files" }).getByRole("textbox").first();
+        await name.fill("Lentil soup");
+        await page.keyboard.press("Enter");
+        await expect(page.getByText(say("files.nameError.taken")).first()).toBeVisible({ timeout: 10_000 });
+        await s.region("problem-name-taken", [page.getByRole("complementary", { name: "Files" })]);
+        await page.keyboard.press("Escape");
+        await page.keyboard.press("Escape");
+      });
+      await soft("share-copied", async () => {
+        await editor.focus();
+        await page.keyboard.press(`${mod}+Shift+E`);
+        await page.getByRole("treeitem", { name: /^Recipes\b/ }).click({ button: "right" });
+        await page.getByRole("menuitem", { name: "Share…", exact: true }).click();
+        const share = page.getByRole("dialog", { name: /^Share “Recipes/ });
+        await share.getByText("Access code", { exact: true }).click();
+        await share.getByRole("button", { name: "Copy share information", exact: true }).click();
+        await expect(share.getByText(/copied/i).first()).toBeVisible({ timeout: 120_000 });
+        await s.window("share-copied");
+        await page.keyboard.press("Escape");
+      });
+      await soft("feedback", async () => {
+        await s.l.app.evaluate(({ ipcMain }) => {
+          ipcMain.removeHandler("feedback:send");
+          ipcMain.handle("feedback:send", () => ({ number: 128, url: "https://github.com/prabinpebam/focus-notes/issues/128" }));
+        });
+        await editor.focus();
+        await sendFeedback(page, "Problem");
+        const dialog = page.getByRole("dialog", { name: "Send feedback" });
+        await dialog.getByRole("textbox", { name: "Title" }).fill("The garden log picture shows twice after undo");
+        await dialog.getByRole("textbox", { name: "Details" }).fill("I pasted a photo into Garden log, pressed Ctrl+Z, then Ctrl+Y. The picture showed twice until I closed the note.");
+        const attach = dialog.getByRole("switch", { name: "Attach diagnostic report" });
+        if (!(await attach.isChecked())) await attach.click();
+        await expect(dialog.getByRole("textbox", { name: "Diagnostic report, as it will be posted" })).toBeVisible({ timeout: 15_000 });
+        await s.window("feedback-problem");
+        await dialog.getByRole("button", { name: "Send", exact: true }).click();
+        await expect(dialog.getByText("Issue #128")).toBeVisible({ timeout: 15_000 });
+        await s.window("feedback-sent");
+        await page.keyboard.press("Escape");
+      });
+      await soft("problem-setup-stopped", async () => {
+        await s.l.app.evaluate(({ ipcMain }, account) => {
+          ipcMain.removeHandler("firstRun:account");
+          ipcMain.handle("firstRun:account", () => ({ account, gcm: true, gh: false }));
+          ipcMain.removeHandler("projects:repoTaken");
+          ipcMain.handle("projects:repoTaken", () => false);
+          ipcMain.removeHandler("projects:create");
+          ipcMain.handle("projects:create", (event, input: { request?: string }) => {
+            const steps = ["check", "folder", "history", "profile", "repository", "push"];
+            for (const step of steps.slice(0, 2)) for (const done of [false, true]) event.sender.send("projects:createProgress", { steps, step, done, request: input.request });
+            event.sender.send("projects:createProgress", { steps, step: "history", done: false, request: input.request });
+            throw new Error("offline");
+          });
+        }, SHOWCASE_ACCOUNT);
+        await editor.focus();
+        await page.keyboard.press("Control+Alt+O");
+        await page.getByRole("dialog", { name: "Open", exact: true }).getByRole("button", { name: "New project…", exact: true }).click();
+        const wizard = page.getByRole("dialog", { name: "New project", exact: true });
+        await wizard.getByRole("textbox", { name: "Project name", exact: true }).fill("Garden journal");
+        await wizard.getByRole("button", { name: "Next", exact: true }).click();
+        await wizard.getByRole("radio", { name: "On GitHub", exact: true }).click();
+        await expect(wizard.getByRole("button", { name: "Next", exact: true })).toBeEnabled({ timeout: 15_000 });
+        await wizard.getByRole("button", { name: "Next", exact: true }).click();
+        await wizard.getByRole("button", { name: "Green", exact: true }).click();
+        await wizard.getByRole("button", { name: "Leaf", exact: true }).click();
+        await wizard.getByRole("button", { name: "Next", exact: true }).click();
+        const create = wizard.getByRole("button", { name: "Create project", exact: true }).last();
+        await create.focus();
+        await page.keyboard.press("Enter");
+        await expect(wizard.getByRole("button", { name: /Retry|Try again/ }).first()).toBeVisible({ timeout: 15_000 });
+        await s.window("problem-setup-stopped");
+        await page.keyboard.press("Escape");
       });
     } finally {
       await s.close();
