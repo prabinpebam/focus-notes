@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 What to do when connecting to GitHub stops, the code runs out of time, or Focus Notes says your sign-in stopped working.
 
-> **TL;DR.** Most sign-in problems clear by starting again: open **Settings → Account** and connect. A code that ran out of time just needs a new one. If Focus Notes says there's *nowhere safe to keep the sign-in*, Git's sign-in helper is missing or turned off. Your notes are always kept on this computer meanwhile.
+> **TL;DR.** Most sign-in problems clear by starting again: open **Settings → Account** and connect. A code that ran out of time needs a new one. If Focus Notes says there's *nowhere safe to keep the sign-in*, Git's sign-in helper is missing or turned off. Your notes are always kept on this computer meanwhile.
 
 **Applies to:** the desktop app on Windows.
 

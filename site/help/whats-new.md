@@ -42,6 +42,11 @@ What each Focus Notes release brings, in plain words.
 
 1.0.0 to 1.0.2 are listed on [GitHub Releases](https://github.com/prabinpebam/focus-notes/releases).
 
+## Related
+
+- [Install Focus Notes on Windows](../install-focus-notes/#updates)
+- [Get started](../get-started/)
+
 ---
 
 *Describes Focus Notes 1.1.0 on Windows. Last updated 30 November 2026.* [Was this helpful? Tell us on GitHub](https://github.com/prabinpebam/focus-notes/issues/new?title=Help%3A%20What's%20new)

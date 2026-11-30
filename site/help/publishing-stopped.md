@@ -51,7 +51,7 @@ Choose **View on GitHub** to see GitHub's build log, then **Retry publish**. Bui
 
 ## GitHub Pages is slow {#slow}
 
-Your change is saved on GitHub; the page just hasn't updated yet. Focus Notes keeps checking, even after a restart. Choose **Retry publish** if it's been over an hour.
+Your change is saved on GitHub; the page hasn't updated yet. Focus Notes keeps checking, even after a restart. Choose **Retry publish** if it's been over an hour.
 
 ## An image can't be published {#media}
 
