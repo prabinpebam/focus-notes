@@ -176,7 +176,7 @@ Every `help:` ID the app names, the article and anchor it opens, and the surface
 
 <h2 id="screenshots-and-the-showcase-data">Screenshots and the showcase data</h2>
 
-Every Help screenshot, the product site's scenes, the Store's screenshots and the capture-based tests use **one showcase dataset**: invented projects, notes, people, shares and states that make each scene read as real work and never show anyone's own notes (D-441). The dataset itself is specified by its own page, Showcase data (`documentations/architecture/showcase-data.md`, built in `apps/desktop/e2e/showcase.ts`); this section lists what Help needs from it.
+Every Help screenshot, the product site's scenes, the Store's screenshots and the capture-based tests use **one showcase dataset**: invented projects, notes, people, shares and states that make each scene read as real work and never show anyone's own notes (D-441). The dataset itself is specified by its own page, [Showcase data](../architecture/showcase-data.md) (built in `apps/desktop/e2e/showcase.ts`); this section lists what Help needs from it.
 
 Captures follow [Screenshots](site-and-help.md#screenshots): the app's own window (`capturePage`, never the screen), light and dark, 2× where the site uses it, cropped to the window or to one region of it with a consistent frame, at rest with no scrollbar, and at most one highlight. A scene name is `help-<scene>-<light|dark>`.
 
