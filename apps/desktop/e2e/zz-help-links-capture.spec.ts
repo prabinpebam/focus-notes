@@ -11,7 +11,6 @@ import type { Locator } from "@playwright/test";
 import { mod, settings } from "./surfaces.ts";
 import { quit } from "./helpers.ts";
 import { captureWindow, startDemo } from "./scene-capture.ts";
-import { quit } from "./helpers.ts";
 
 test.skip(process.env.FOCUS_NOTES_CAPTURE_HELP_LINKS !== "1", "Opt in with FOCUS_NOTES_CAPTURE_HELP_LINKS=1");
 
