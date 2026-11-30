@@ -5,7 +5,7 @@
 Focus Notes saves every note on your computer as you write. In a project on GitHub, it also backs your notes up there, and the status says where they are.
 
 > [!NOTE]
-> **TL;DR.** You never need to save. Every change is saved on this computer within a second. In a project on GitHub, your changes are also backed up to your private repository a few seconds later. The status in the corner says **Backed up**, **Backing up…**, **Saved here · not backed up yet** or **Offline · will back up when you're back**.
+> **TL;DR.** You never need to save. Every change is saved on this computer within a second. In a project on GitHub, your changes are also backed up to your private repository when you stop typing for a minute, switch or close a note, quit, or press <kbd>Ctrl</kbd>+<kbd>S</kbd>. The status in the corner says **Backed up**, **Backing up…**, **Saved here · not backed up yet** or **Offline · will back up when you're back**.
 
 **Applies to:** the desktop app on Windows.
 
@@ -39,7 +39,7 @@ A change to a note's line endings only (for example after another editor opened 
 
 <h2 id="details">See the backup details</h2>
 
-Choose the status in the corner to open the **Backup** card. It shows the **Last backup** time and how many changes are waiting, for your private and your public notes separately. **Backup to GitHub** backs up now instead of waiting.
+Choose the status in the corner to open the **Backup** card. It shows the **Last backup** time and how many changes are waiting, for your private and your public notes separately. **Backup to GitHub** backs up now instead of waiting. <kbd>Ctrl</kbd>+<kbd>S</kbd> (**Save**) and **Save to cloud** in **Actions** do the same.
 
 <figure class="slate-figure" data-scene="help-backup-details">
   <picture>
