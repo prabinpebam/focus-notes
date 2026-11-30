@@ -182,9 +182,11 @@ export interface HelpOutline { sections: { id: string; title: string; articles: 
 export const helpLinksIn = (markdown: string): string[] => [...markdown.matchAll(/\]\((?:\.\.\/)?([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:#[^)]*)?\)/g)].map((m) => m[1]!);
 /** One entry of Help's search index (HLP-09, D-443): built with the site, read by the site's script. */
 export interface HelpSearchEntry { id: string; title: string; section: string; href: string; headings: { anchor: string; text: string }[]; text: string }
+/** A page's words for the index: a space between blocks (list items, cells, paragraphs), none inside a run of text. */
+const indexText = (nodes: PMNode[]): string => nodes.map((n) => n.type === "text" ? n.text ?? "" : n.type === "hardBreak" ? " " : ` ${indexText(n.content ?? [])} `).join("");
 export function helpSearchEntry(id: string, sectionTitle: string, m: HelpPageModel): HelpSearchEntry {
   const headings = m.toc.map((h) => ({ anchor: h.href.slice(1), text: h.label }));
-  const text = [...m.summary, ...m.body].map((b) => plain(b.content ?? (b.text ? [b] : []))).join(" ").replace(/\s+/g, " ").trim().slice(0, 6000);
+  const text = indexText([...m.summary, ...m.body]).replace(/\s+/g, " ").trim().slice(0, 6000);
   return { id, title: plain(m.title[0]?.content).trim(), section: sectionTitle, href: helpPath(id), headings, text };
 }
 export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel {
