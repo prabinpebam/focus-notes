@@ -16,7 +16,7 @@ Tell us about a problem or an idea from inside Focus Notes, with a diagnostic re
 Use any of these:
 
 - **Settings:** **Send feedback**, at the bottom of the list of sections.
-- **⋯ menu:** **Send feedback…**, next to **Settings…**.
+- **The trigger, then ⋯:** **Send feedback…**, next to **Settings…**.
 - **Actions** (`Ctrl+/`): type *feedback*, *bug* or *idea*.
 - **Settings → About:** **Report a problem…** opens the form with **Problem** chosen.
 

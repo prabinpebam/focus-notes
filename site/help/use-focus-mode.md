@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 Keep the paragraph you're writing bright and soften everything else.
 
-> **TL;DR.** Press `Ctrl+Shift+D` or `F8`, or choose **Focus mode** on the toolbar. The whole paragraph you're in stays at full strength, and the rest of the note fades. Press it again to turn it off.
+> **TL;DR.** Press `Ctrl+Shift+D` or `F8`, or choose the trigger at the top of the window, then **Focus mode** on the toolbar. The whole paragraph you're in stays at full strength, and the rest of the note fades. Press it again to turn it off.
 
 **Applies to:** the desktop app on Windows.
 

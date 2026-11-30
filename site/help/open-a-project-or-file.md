@@ -13,7 +13,7 @@ Get back to a project, a note you had open recently, or any Markdown or text fil
 
 ## Open something from the list
 
-1. Press `Ctrl+Alt+O`, or choose **Open…** in the ⋯ menu.
+1. Press `Ctrl+Alt+O`, or choose the trigger at the top of the window, then **Open…** in ⋯.
 2. Type part of a name to narrow the list.
 3. Choose a project, a recent file or a Local note.
 

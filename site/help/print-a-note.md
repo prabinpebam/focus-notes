@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 Print the note you're writing, laid out for paper, or save it as a PDF.
 
-> **TL;DR.** Choose **⋯ → Print…**, or type *print* in **Actions** and choose **Print this note…**. Windows' print dialog opens: pick a printer, or **Microsoft Print to PDF** to save a PDF.
+> **TL;DR.** Choose the trigger at the top of the window, then **⋯ → Print…**, or type *print* in **Actions** and choose **Print this note…**. Windows' print dialog opens: pick a printer, or **Microsoft Print to PDF** to save a PDF.
 
 **Applies to:** the desktop app on Windows.
 
