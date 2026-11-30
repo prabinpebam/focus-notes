@@ -17,7 +17,7 @@ What to do when Focus Notes says it can't find or start Git, the tool that keeps
 | --- | --- |
 | *Focus Notes can't start Git* · *The Git that comes with Focus Notes didn't start.* | [Git that comes with Focus Notes didn't start](#bundled-broken) |
 | *Git isn't installed.* · *Git not found* · *Install the helper app* | [Git isn't installed](#not-installed) |
-| *Git {version} is too old: 2.31 or newer is needed.* · *Update the helper app* | [Git is too old](#too-old) |
+| *Git 2.25.1 is too old: 2.31 or newer is needed.* · *Update the helper app* | [Git is too old](#too-old) |
 | *Not on GitHub, and no history kept yet.* | [No history kept yet](#no-history) |
 
 ![Install the helper app: One free helper app, Focus Notes needs it to save your notes, with Install the helper app, Check again and Back.](media/help-problem-git-missing-light.png "Install the helper app, then check again.")

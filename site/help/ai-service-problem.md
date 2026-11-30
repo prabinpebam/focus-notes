@@ -16,13 +16,13 @@ What to do when a rewrite, a caption or **Test connection** fails, starting from
 | You see | Go to |
 | --- | --- |
 | *No Writer yet. Add a connection in Settings → AI.* · *That connection is gone.* | [No service chosen](#not-configured) |
-| *The service refused the key.* · *This service needs an API key.* · *Enter the key again for the new address.* · *That key can't be used.* · *The key couldn't be saved.* · *Couldn't use the system keychain on this computer.* | [The key](#key) |
-| *Couldn't reach the service.* · *Nothing is answering at that address.* · *Couldn't find the service's address.* | [Can't reach the service](#unreachable) |
-| *The server doesn't have that model.* · *The service doesn't know that model or address.* · *The service turned the request down.* · *Choose or type a model.* | [The model](#model) |
-| *The service is busy or out of quota.* · *The service took too long to answer.* · *The service had a problem.* · *The service couldn't answer.* · *The service stopped with an error.* | [The service is busy or failing](#busy) |
-| *Copilot CLI wasn't found on this computer.* · *Copilot's login isn't available to this integration.* | [GitHub Copilot](#copilot) |
-| *Use an https:// address…* · *The service's secure connection couldn't be verified…* · *The service tried to send the request somewhere else…* · *The service's answer couldn't be read.* | [The address](#address) |
-| *Enter the deployment name from Azure.* · *Enter your Cloudflare account ID.* · *You have the most connections allowed.* · *The connection couldn't be saved.* | [A connection field](#fields) |
+| *The service refused the key.* · *This service needs an API key.* · *Enter the key again for the new address.* · *That key can’t be used.* · *The key couldn’t be saved.* · *Couldn’t use the system keychain on this computer.* | [The key](#key) |
+| *Couldn’t reach the service.* · *Nothing is answering at that address.* · *Couldn’t find the service’s address.* | [Can't reach the service](#unreachable) |
+| *The server doesn’t have that model.* · *The service doesn’t know that model or address.* · *The service turned the request down.* · *Choose or type a model.* | [The model](#model) |
+| *The service is busy or out of quota.* · *The service took too long to answer.* · *The service had a problem.* · *The service couldn’t answer.* · *The service stopped with an error.* | [The service is busy or failing](#busy) |
+| *Copilot CLI wasn’t found on this computer.* · *Copilot’s login isn’t available to this integration.* | [GitHub Copilot](#copilot) |
+| *Use an https:// address…* · *The service’s secure connection couldn’t be verified…* · *The service tried to send the request somewhere else…* · *The service’s answer couldn’t be read.* | [The address](#address) |
+| *Enter the deployment name from Azure.* · *Enter your Cloudflare account ID.* · *You have the most connections allowed.* · *The connection couldn’t be saved.* | [A connection field](#fields) |
 | *The text is too long for this service.* · *The service sent back no text.* | [The text](#text) |
 | *Rewrite needs your OK before it sends text to this connection.* | [Your OK is needed](#consent) |
 | *The note changed after capture.* | [The note changed](#stale) |

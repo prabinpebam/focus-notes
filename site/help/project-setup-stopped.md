@@ -15,17 +15,17 @@ What to do when New project, Open, or downloading a project from GitHub stops pa
 
 | You see | Go to |
 | --- | --- |
-| *Can't reach GitHub.* · *…couldn't be listed. Check your connection…* · *…couldn't be downloaded. Check your connection…* | [Can't reach GitHub](#offline) |
+| *Can't reach GitHub.* · *…couldn’t be listed. Check your connection…* · *…couldn’t be downloaded. Check your connection…* | [Can't reach GitHub](#offline) |
 | *GitHub asked to slow down. Wait a minute, then retry.* | [GitHub asked to slow down](#rate-limited) |
 | *Your sign-in doesn't allow this.* · *Your sign-in can't add workflows.* · *Couldn't open this project. Check your GitHub access, then try again.* · *GitHub didn't let this account open those notes.* | [Your sign-in doesn't allow it](#permission) |
-| *Use at least one letter or number in the name.* · *“…” already exists.* · *This place is already inside a project.* · *Focus Notes can't write to “…”.* · *Use two different names…* | [Choose another name or place](#name-or-place) |
+| *Use at least one letter or number in the name.* · *“…” already exists.* · *This place is already inside a project.* · *Focus Notes can’t write to “…”.* · *Use two different names…* | [Choose another name or place](#name-or-place) |
 | *That's a template repository, not your notes.* · *A repository with that name already exists and isn't a Focus Notes project.* · *A public repository has that name.* | [That name is already used on GitHub](#name-taken-on-github) |
 | *Git doesn't know your name and email yet.* · *The commit couldn't be signed.* · *One of the repository's hooks refused the commit.* · *GitHub has changes that don't fit with these.* · *Another program is changing this project.* | [Git stopped a step](#git-step) |
 | *This copy of Focus Notes is missing its starter notes.* | [Starter notes are missing](#starter-missing) |
-| *The project was created but couldn't open.* | [Created but didn't open](#didnt-open) |
+| *The project was created but couldn’t open.* | [Created but didn't open](#didnt-open) |
 | *Project setup stopped. Your choices are kept…* · *GitHub couldn't find something this step needs.* · *That didn't work. Retry, or check GitHub.* · *An earlier step needs to finish first.* · *Creating your notes couldn't start.* | [Setup stopped for another reason](#other) |
 | *Couldn't reopen your last note.* · *Couldn't reopen the notes you had open.* · *Could not remember this note for next launch.* · *Couldn't read …'s recent notes.* | [Your last notes didn't reopen](#reopen) |
-| *The file couldn't be opened.* · *The folder couldn't be shown.* · *GitHub couldn't be opened.* · *Your projects couldn't be listed.* · *The pin couldn't be changed.* | [Something in Open didn't work](#open-failed) |
+| *The file couldn’t be opened.* · *The folder couldn’t be shown.* · *GitHub couldn’t be opened.* · *Your projects couldn’t be listed.* · *The pin couldn’t be changed.* | [Something in Open didn't work](#open-failed) |
 
 ![New project setup for Garden journal stopped at Check location, saying Project setup stopped. Your choices are kept; some setup may already exist. Check the folder or choose another location., with Change…, Back and Create project.](media/help-problem-setup-stopped-light.png "Your choices are kept; Change… picks another place.")
 

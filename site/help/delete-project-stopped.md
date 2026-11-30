@@ -24,7 +24,7 @@ What to do when **Delete project** can't finish on GitHub or on this computer.
 | *The folder didn't go to the Recycle Bin: the project, the copy of your notes or your GitHub account changed.* | [Something changed](#local-refused) |
 | *Deleted on GitHub, but private Git history could not be kept safely.* | [Private history](#private-history) |
 | *Couldn't save the copy. Your notes haven't changed.* | [The copy didn't save](#export) |
-| *Couldn't clear the project's local traces.* · *Couldn't finish local cleanup. Retry from Settings.* · *Couldn't update the project. Nothing changed.* | [Cleanup didn't finish](#cleanup) |
+| *Couldn’t clear the project’s local traces.* · *Couldn’t finish local cleanup. Retry from Settings.* · *Couldn't update the project. Nothing changed.* | [Cleanup didn't finish](#cleanup) |
 | *GitHub has already deleted it. Finishing on this computer.* | [It can't be stopped now](#cant-stop) |
 
 ![The Delete Notebook? dialog saying Deleting this repository needs admin access. Ask its owner, or remove the project from this computer only, with Remove from this computer… in the message.](media/help-problem-delete-not-admin-light.png "Nothing is deleted on this computer before GitHub.")

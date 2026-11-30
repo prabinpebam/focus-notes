@@ -1,5 +1,5 @@
 ---
-status: draft
+status: done
 section: fix-a-problem
 updated: 2026-11-30
 ---

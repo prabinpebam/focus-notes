@@ -15,18 +15,18 @@ What to do when publishing a note, unpublishing it, or changing your website's l
 
 | You see | Go to |
 | --- | --- |
-| *Not live yet · you're offline* · *You're offline. Nothing was published.* · *Can't reach GitHub. Reconnect, then retry.* · *You're offline, so your published note's old page is still live.* | [You're offline](#offline) |
+| *Not live yet · you're offline* · *You’re offline. Nothing was published.* · *Can’t reach GitHub. Reconnect, then retry.* · *You’re offline, so your published note’s old page is still live.* | [You're offline](#offline) |
 | *Not live yet · you're signed out of GitHub* · *Sign in to GitHub again, then try again. Nothing was published.* | [Signed out](#signed-out) |
-| *Not live yet · GitHub didn't allow the update* · *GitHub didn't allow the change to your site.* · *GitHub refused to update your website's repository.* | [GitHub didn't allow it](#refused) |
+| *Not live yet · GitHub didn't allow the update* · *GitHub didn’t allow the change to your site.* · *GitHub refused to update your website’s repository.* | [GitHub didn't allow it](#refused) |
 | *Not live yet · it quotes a private note* · *Publishing stopped: the site would include text from your private notes.* | [It quotes a private note](#leak) |
-| *Not live yet · GitHub Pages couldn't build your site* · *…failed twice, so it isn't published yet.* · *GitHub's build of your website failed twice. Your website keeps its old look…* | [GitHub Pages couldn't build it](#pages) |
-| *Not live yet · GitHub Pages didn't show the change within 10 minutes* · *GitHub didn't finish updating your site.* · *GitHub still hasn't updated your site after an hour.* | [GitHub Pages is slow](#slow) |
-| *An image in this note can't be published.* | [An image can't be published](#media) |
-| *What's in this folder changed.* | [The folder changed](#scope) |
-| *Your site is already being updated.* · *GitHub asked us to wait.* · *Your website's repository kept changing on GitHub…* | [Wait, then try again](#busy) |
-| *Sharing isn't set up for this project.* · *Publishing to your site isn't available here.* | [Sharing isn't on](#unconfigured) |
-| *Couldn't move your published note to its new address.* | [A renamed note's page didn't move](#follow) |
-| *Couldn't publish …* · *Couldn't unpublish …* · *Couldn't update your site.* · *Your website's look couldn't be changed.* · *Not live yet · the website couldn't be updated* · *Couldn't export your drafts.* | [Something else stopped it](#other) |
+| *Not live yet · GitHub Pages couldn't build your site* · *…failed twice, so it isn’t published yet.* · *GitHub’s build of your website failed twice. Your website keeps its old look…* | [GitHub Pages couldn't build it](#pages) |
+| *Not live yet · GitHub Pages didn't show the change within 10 minutes* · *GitHub didn’t finish updating your site.* · *GitHub still hasn’t updated your site after an hour.* | [GitHub Pages is slow](#slow) |
+| *An image in this note can’t be published.* | [An image can't be published](#media) |
+| *What’s in this folder changed.* | [The folder changed](#scope) |
+| *Your site is already being updated.* · *GitHub asked us to wait.* · *Your website’s repository kept changing on GitHub…* | [Wait, then try again](#busy) |
+| *Sharing isn’t set up for this project.* · *Publishing to your site isn’t available here.* | [Sharing isn't on](#unconfigured) |
+| *Couldn’t move your published note to its new address.* | [A renamed note's page didn't move](#follow) |
+| *Couldn't publish …* · *Couldn't unpublish …* · *Couldn’t update your site.* · *Your website’s look couldn’t be changed.* · *Not live yet · the website couldn't be updated* · *Couldn't export your drafts.* | [Something else stopped it](#other) |
 
 
 ## You're offline {#offline}

@@ -15,18 +15,18 @@ What to do when turning on sharing, making or updating a share, or inviting a pe
 
 | You see | Go to |
 | --- | --- |
-| *Can't reach GitHub. Your notes stay private.* · *You're offline. Your share will publish when you're back online.* · *Can't reach GitHub. Reconnect, then retry…* | [You're offline](#offline) |
+| *Can’t reach GitHub. Your notes stay private.* · *You're offline. Your share will publish when you're back online.* · *Can’t reach GitHub. Reconnect, then retry…* | [You're offline](#offline) |
 | *Sign in to GitHub in Settings → Account, then retry.* · *Sign in to GitHub again to publish this share.* | [Signed out](#signed-out) |
 | *GitHub asked us to wait.* | [GitHub asked to wait](#rate-limited) |
 | *GitHub refused to set up the site.* | [GitHub refused](#refused) |
-| *A repository with that name already exists and isn't a Focus Notes site.* | [The site's name is taken](#taken) |
-| *GitHub's build of your website failed twice…* · *GitHub hasn't put your website up yet.* · *Your website's repository kept changing on GitHub…* | [Your website didn't go up](#website) |
-| *GitHub hasn't confirmed the invitation.* | [The invitation isn't confirmed](#invitation) |
-| *Couldn't update your share with your latest changes.* | [A share didn't update](#share-update) |
-| *Stopped at “…”. The steps before it are done and kept.* · *Sharing couldn't finish. Your draft is kept.* · *Sharing couldn't be turned on.* · *Couldn't save that. Try again.* | [A step stopped](#step-stopped) |
+| *A repository with that name already exists and isn’t a Focus Notes site.* | [The site's name is taken](#taken) |
+| *GitHub’s build of your website failed twice…* · *GitHub hasn’t put your website up yet.* · *Your website’s repository kept changing on GitHub…* | [Your website didn't go up](#website) |
+| *GitHub hasn’t confirmed the invitation.* | [The invitation isn't confirmed](#invitation) |
+| *Couldn’t update your share with your latest changes.* | [A share didn't update](#share-update) |
+| *Stopped at “…”. The steps before it are done and kept.* · *Sharing couldn’t finish. Your draft is kept.* · *Sharing couldn’t be turned on.* · *Couldn't save that. Try again.* | [A step stopped](#step-stopped) |
 | *Choose a link, a passcode, or both.* · *Use 16 or more characters…* · *That passcode is too easy to guess.* · *Pick at least one note or folder.* · *Choose how long it works.* · *Choose a day within a year.* · *An access code couldn't be prepared.* · *Contents couldn't be counted.* | [Something in the form needs changing](#form) |
 | *Write a message.* · *Keep it to 2,000 characters and 20 lines.* · *…isn't a placeholder.* · *Add {link}… so people can open the share.* · *Remove hidden or control characters…* | [The share message needs changing](#message) |
-| *Couldn't list shared items.* · *Couldn't read who has access.* · *Couldn't prepare this preview.* · *Couldn't save these site choices.* | [A list or preview couldn't be read](#list) |
+| *Couldn't list shared items.* · *Couldn't read who has access.* · *Couldn’t prepare this preview.* · *Couldn’t save these site choices.* | [A list or preview couldn't be read](#list) |
 
 ![Turn on sharing for “Notebook” with Make your notes site ticked and Upload your notes site stopped, saying Stopped at “Upload your notes site”. The steps before it are done and kept. GitHub asked us to wait. Your notes stay private. Retry in a few minutes., with Retry.](media/help-problem-sharing-setup-light.png "Done steps stay done; Retry carries on.")
 

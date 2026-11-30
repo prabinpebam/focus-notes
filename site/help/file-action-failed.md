@@ -24,9 +24,9 @@ Messages like *Couldn't move …*, *Couldn't rename …*, *Couldn't delete …* 
 | *a folder can't go inside itself* | [A folder can't go inside itself](#into-itself) |
 | *a note it changes was changed outside Focus Notes, so nothing was changed* · *a note changed during recovery…* | [Changed outside Focus Notes](#changed) |
 | *the system trash refused it* · *the file system refused it, and nothing was changed* | [Windows refused it](#refused) |
-| *an image is missing…* · *This image couldn't be read.* · *This image can't be added. Use a PNG, JPEG or WebP under 20 MB.* · *3 of 5 images couldn't be read.* · *Couldn't copy / save / replace this image.* · *The image couldn't be saved.* | [Images](#images) |
-| *Couldn't finish creating the note. Check Files before trying again.* · *Couldn't set the file name.* | [A new note didn't finish](#new-note) |
-| *Couldn't confirm this copy.* · *Projects couldn't be listed.* · *That file isn't a Focus Notes export.* · *Couldn't export your notes.* | [Import and export](#import-export) |
+| *an image is missing…* · *This image couldn't be read.* · *This image can't be added. Use a PNG, JPEG or WebP under 20 MB.* · *3 of 5 images couldn't be read.* · *Couldn't copy this image.* · *Couldn't save this image.* · *Couldn't replace this image.* · *The image couldn't be saved.* | [Images](#images) |
+| *Couldn’t finish creating the note. Check Files before trying again.* · *Couldn’t set the file name.* | [A new note didn't finish](#new-note) |
+| *Couldn’t confirm this copy.* · *Projects couldn’t be listed.* · *That file isn't a Focus Notes export.* · *Couldn't export your notes.* | [Import and export](#import-export) |
 | *Couldn't restore …* · *Couldn't undo …* · *Couldn't duplicate …* · *Couldn't list your notes.* · *Couldn't open the notes folder.* · *Couldn't copy that.* · *Couldn't copy the link.* · *Couldn't copy to the clipboard.* · *The note isn't deleted yet. Nothing is lost.* | [Something else](#other) |
 
 
