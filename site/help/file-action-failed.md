@@ -29,7 +29,6 @@ Messages like *Couldn't move …*, *Couldn't rename …*, *Couldn't delete …* 
 | *Couldn't confirm this copy.* · *Projects couldn't be listed.* · *That file isn't a Focus Notes export.* · *Couldn't export your notes.* | [Import and export](#import-export) |
 | *Couldn't restore …* · *Couldn't undo …* · *Couldn't duplicate …* · *Couldn't list your notes.* · *Couldn't open the notes folder.* · *Couldn't copy that.* · *Couldn't copy the link.* · *Couldn't copy to the clipboard.* · *The note isn't deleted yet. Nothing is lost.* | [Something else](#other) |
 
-![Files renaming a note to Tomatoes, with That name is taken here under the name field.](media/help-problem-name-taken-light.png "The reason is in the last words.")
 
 ## The name is taken {#name-taken}
 

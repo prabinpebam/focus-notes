@@ -28,7 +28,6 @@ What to do when publishing a note, unpublishing it, or changing your website's l
 | *Couldn't move your published note to its new address.* | [A renamed note's page didn't move](#follow) |
 | *Couldn't publish …* · *Couldn't unpublish …* · *Couldn't update your site.* · *Your website's look couldn't be changed.* · *Not live yet · the website couldn't be updated* · *Couldn't export your drafts.* | [Something else stopped it](#other) |
 
-![Files with a red globe on the essay On slow mornings, and its tooltip saying Not live yet, GitHub Pages couldn't build your site, with Retry publish and View on GitHub in its menu.](media/help-problem-publish-refused-light.png "The globe says why the page isn't live.")
 
 ## You're offline {#offline}
 

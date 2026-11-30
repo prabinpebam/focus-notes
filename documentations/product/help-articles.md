@@ -178,6 +178,8 @@ Every `help:` ID the app names, the article and anchor it opens, and the surface
 
 Every Help screenshot, the product site's scenes, the Store's screenshots and the capture-based tests use **one showcase dataset**: invented projects, notes, people, shares and states that make each scene read as real work and never show anyone's own notes (D-441). The dataset itself is specified by its own page, [Showcase data](../architecture/showcase-data.md) (built in `apps/desktop/e2e/showcase.ts`); this section lists what Help needs from it.
 
+**Waiting for the Files recapture:** *A note or folder couldn't be moved, renamed or opened* (`help-problem-name-taken`) and *A published page isn't live* (`help-problem-publish-refused`) show no screenshot until the Files panel change is approved and those scenes are captured; their figures return then.
+
 Captures follow [Screenshots](site-and-help.md#screenshots): the app's own window (`capturePage`, never the screen), light and dark, 2× where the site uses it, cropped to the window or to one region of it with a consistent frame, at rest with no scrollbar, and at most one highlight. A scene name is `help-<scene>-<light|dark>`, saved as `site/help/media/help-<scene>-<light|dark>.png` (D-442).
 
 <h3 id="showcase-needs">What the showcase data must provide</h3>
