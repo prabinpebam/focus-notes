@@ -116,11 +116,11 @@ Each article starts from the message's exact words, gives the causes in order of
 | `keyboard-shortcuts` | Keyboard shortcuts | reference | Draft (waits on in-app link, WP-10.7) | UC-KEY-01, UC-KEY-02, UC-KEY-03 | `keyboard.*` (conflicts, edit failed) | `settings-keyboard`, `keyboard-conflict` |
 | `settings-explained` | Settings explained | reference | Draft (waits on in-app link, WP-10.7) | UC-THEME-02, UC-PROJ-04, UC-SHARE-10 | `toast.settingsFailed`, `toast.previewCarryOverFailed` | one per section: `settings-account`, `settings-project`, `settings-sharing`, `settings-ai-list`, `settings-agents`, `settings-file`, `settings-appearance`, `settings-keyboard`, `settings-about` |
 | `where-files-are-kept` | Where Focus Notes keeps your files | reference | Draft (waits on in-app link, WP-10.7) | UC-OWN-01, UC-OWN-02, UC-OWN-03 | — | `files-in-explorer` |
-| `whats-new` | What's new | what's new | Draft | UC-HELP-03 | — | the release's own scenes |
+| `whats-new` | What's new | what's new | Done | UC-HELP-03 | — | the release's own scenes |
 
 **Moved to the team docs (D-442):** *Use the command-line tool* and *Open notes with focus-notes:// links* are developer material, now only in [Agents and automation](../architecture/agents.md#command-line-tool); Help doesn't link to them, and `agents.cli.failed` is fixed in place by Settings → Agents.
 
-**Totals:** Get started 5, Write 12, Organize 7, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4: **56 articles**, of which 10 are *Done* (they meet the [Help article DoD](../plan/definition-of-done.md#help-article-definition-of-done)) and 46 *Draft*, most waiting only on their in-app link (WP-10.7), and 0 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 12, Organize 7, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4: **56 articles**, of which 11 are *Done* (they meet the [Help article DoD](../plan/definition-of-done.md#help-article-definition-of-done)) and 45 *Draft*, most waiting only on their in-app link (WP-10.7), and 0 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 

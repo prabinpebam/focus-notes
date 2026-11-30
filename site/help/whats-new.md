@@ -1,5 +1,5 @@
 ---
-status: draft
+status: done
 section: reference
 updated: 2026-11-30
 ---
@@ -17,7 +17,7 @@ What each Focus Notes release brings, in plain words.
 
 - **Projects:** each is its own folder and window, with its own colour and optional logo. Make one on this computer or on GitHub, or open one from GitHub. See [Start a project](../start-a-project/).
 - **You always land in writing:** a project opens on the note you had open last, or an empty one, ready to type.
-- **Files:** opened notes as tabs at the top, **New note in…**, **Rename file…**, Local notes, and badges on shared and published notes.
+- **Files:** **Opened files** at the top, **New note in…**, **Rename file…**, Local notes, and badges on shared and published notes.
 - **Delete a project**, with a copy of anything not yet backed up. See [Change, remove or delete a project](../manage-projects/).
 
 ### Sharing and your website {#sharing}
