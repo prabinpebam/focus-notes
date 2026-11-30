@@ -28,6 +28,7 @@
     "vm.about",
     "vm.files",
     "vm.opened",
+    "vm.switcher",
     "vm.findAll",
     "vm.move",
     "vm.confirm",
@@ -37,6 +38,7 @@
     "vm.conflict",
     "vm.held",
     "vm.deleted",
+    "vm.deletedNote",
     "vm.recovered",
     "vm.window",
     "vm.textMenu",
@@ -5715,26 +5717,35 @@
                   "get": "vm.deleted.loading"
                 },
                 "props": {
-                  "gap": "stackItem"
+                  "gap": "stackGroup"
                 },
                 "children": [
                   {
-                    "type": "Skeleton",
-                    "props": {
-                      "width": "full"
-                    }
+                    "type": "Stack",
+                    "props": { "gap": "stackPair" },
+                    "children": [
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "medium" } },
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "full" } },
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "long" } }
+                    ]
                   },
                   {
-                    "type": "Skeleton",
-                    "props": {
-                      "width": "long"
-                    }
+                    "type": "Stack",
+                    "props": { "gap": "stackPair" },
+                    "children": [
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "long" } },
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "full" } },
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "medium" } }
+                    ]
                   },
                   {
-                    "type": "Skeleton",
-                    "props": {
-                      "width": "medium"
-                    }
+                    "type": "Stack",
+                    "props": { "gap": "stackPair" },
+                    "children": [
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "medium" } },
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "full" } },
+                      { "type": "Skeleton", "props": { "shape": "text", "width": "long" } }
+                    ]
                   }
                 ]
               },
@@ -5779,89 +5790,21 @@
                       "as": "note",
                       "key": "note.id",
                       "render": {
-                        "type": "Stack",
+                        "type": "NotePreviewRow",
                         "props": {
-                          "gap": "stackPair"
+                          "title": { "get": "note.title" },
+                          "excerpt": { "get": "note.excerpt" },
+                          "excerptMuted": { "get": "note.excerptMuted" },
+                          "meta": { "get": "note.description" },
+                          "preview": { "get": "note.preview" },
+                          "previewLabel": { "get": "note.previewLabel" },
+                          "menuLabel": { "get": "note.menuLabel" },
+                          "sections": { "get": "vm.deleted.menu" }
                         },
-                        "children": [
-                          {
-                            "type": "Stack",
-                            "props": {
-                              "gap": "none"
-                            },
-                            "children": [
-                              {
-                                "type": "Text",
-                                "props": {
-                                  "value": {
-                                    "get": "note.title"
-                                  },
-                                  "role": "label",
-                                  "lines": "two"
-                                }
-                              },
-                              {
-                                "type": "Text",
-                                "props": {
-                                  "value": {
-                                    "get": "note.description"
-                                  },
-                                  "role": "caption",
-                                  "tone": "muted"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "Inline",
-                            "props": {
-                              "gap": "inlinePair",
-                              "wrap": true
-                            },
-                            "children": [
-                              {
-                                "type": "Button",
-                                "props": {
-                                  "label": {
-                                    "t": "deleted.restore"
-                                  },
-                                  "size": "s"
-                                },
-                                "on": {
-                                  "press": {
-                                    "run": "files.restore",
-                                    "args": {
-                                      "id": {
-                                        "get": "note.id"
-                                      }
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "type": "Button",
-                                "props": {
-                                  "label": {
-                                    "t": "deleted.restoreTo"
-                                  },
-                                  "size": "s",
-                                  "variant": "subtle",
-                                  "icon": "folder"
-                                },
-                                "on": {
-                                  "press": {
-                                    "run": "files.restoreTo",
-                                    "args": {
-                                      "id": {
-                                        "get": "note.id"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            ]
-                          }
-                        ]
+                        "on": {
+                          "press": { "run": "files.openDeleted", "args": { "id": { "get": "note.id" } } },
+                          "action": { "run": "files.deletedAction", "args": { "action": { "get": "event.id" }, "id": { "get": "note.id" } } }
+                        }
                       },
                       "empty": {
                         "type": "StatusRow",
@@ -10527,6 +10470,59 @@
       }
     ]
   }]
+},
+      {
+        "type": "Layer",
+        "id": "deletedNoteBanner",
+        "when": { "expr": { "and": [{ "get": "vm.deletedNote.open" }, { "!": { "get": "vm.find.open" } }] } },
+        "props": { "layer": "panel", "position": "belowTopBand", "landmark": "region", "label": { "t": "deletedNote.label" } },
+        "children": [
+          {
+            "type": "Surface",
+            "props": { "variant": "frost", "shape": "popover", "elevation": "1", "padding": "insetSm" },
+            "children": [
+              {
+                "type": "Inline",
+                "props": { "gap": "inlinePair", "align": "center" },
+                "children": [
+                  { "type": "Icon", "props": { "name": "history", "size": "s" } },
+                  { "type": "Text", "props": { "value": { "t": "deletedNote.banner" }, "role": "secondary", "announce": true } },
+                  {
+                    "type": "Button",
+                    "when": { "get": "vm.deletedNote.canRestore" },
+                    "props": { "label": { "t": "deleted.restore" }, "size": "s" },
+                    "on": { "press": { "run": "files.restore", "args": { "id": { "get": "vm.deletedNote.id" } } } }
+                  },
+                  {
+                    "type": "MenuButton",
+                    "when": { "get": "vm.deletedNote.canRestore" },
+                    "props": { "icon": "more", "label": { "t": "deletedNote.more" }, "sections": { "get": "vm.deletedNote.menu" } },
+                    "on": { "action": { "run": "files.restoreTo", "args": { "id": { "get": "vm.deletedNote.id" } } } }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+{
+  "type": "TabSwitcher",
+  "id": "tabSwitcher",
+  "props": {
+    "label": { "t": "tabs.switcher.label" }, "items": { "get": "vm.switcher.items" }, "activeId": { "get": "vm.switcher.activeId" }, "keyboard": { "get": "vm.switcher.open" },
+    "rail": { "get": "vm.switcher.rail" }, "railShown": { "get": "vm.switcher.railShown" }, "pinLabel": { "t": "files.pin" },
+    "closeLabel": { "t": "files.opened.close" }, "tabMenu": { "get": "vm.switcher.menu" }, "tabMenuLabel": { "get": "vm.switcher.menuLabel" }, "tabMenuFor": { "get": "vm.switcher.menuFor" }, "closeTabLabel": { "t": "files.opened.closeTab" }
+  },
+  "on": {
+    "choose": { "run": "tabs.switchCommit", "args": { "id": { "get": "event.id" } } },
+    "open": { "run": "files.activateOpened", "args": { "id": { "get": "event.id" } } },
+    "activeChange": { "run": "tabs.switchSetActive", "args": { "id": { "get": "event.id" } } },
+    "dismiss": { "run": "tabs.switchCancel" },
+    "pin": { "run": "files.togglePin", "args": { "value": true } },
+    "close": { "run": "files.closeOpened", "args": { "id": { "get": "event.id" } } },
+    "tabMenu": { "run": "files.selectForMenu", "args": { "id": { "get": "event.id" } } },
+    "tabMenuAction": { "run": "command.run", "args": { "id": { "get": "event.id" } } }
+  }
 }
 ]
 }

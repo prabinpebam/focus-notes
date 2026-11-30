@@ -1131,6 +1131,156 @@
       ]
     },
     {
+      "type": "NotePreviewRow",
+      "tier": "primitive",
+      "description": "A note shown by its words, to open (owner, 29 November; D-440): its title, the first two lines of its text and a quiet meta line. The whole row opens it; its ⋯ menu shows only on hover or focus, and right-click opens the same menu. On hover, or keyboard focus after a short delay, a larger preview of its first words shows beside the list in the popover panel's frosted card. Used by Recently deleted.",
+      "props": {
+        "title": {
+          "kind": "message",
+          "required": true,
+          "description": "The note's title: the person's own words."
+        },
+        "excerpt": {
+          "kind": "message",
+          "description": "The first lines of its text, as plain text, clamped to two lines."
+        },
+        "excerptMuted": {
+          "kind": "boolean",
+          "default": false,
+          "description": "The excerpt says something about the note (Empty note), in muted text."
+        },
+        "excerptBusy": {
+          "kind": "boolean",
+          "default": false,
+          "description": "The excerpt is on its way: two shimmer lines hold its place."
+        },
+        "meta": {
+          "kind": "message",
+          "description": "Where and when, small and muted."
+        },
+        "preview": {
+          "kind": "message",
+          "description": "The hover and focus preview's text; empty, no preview."
+        },
+        "previewLabel": {
+          "kind": "message",
+          "description": "The preview's accessible name."
+        },
+        "menuLabel": {
+          "kind": "message",
+          "required": true,
+          "description": "The ⋯ menu's name: Actions for “Ideas”."
+        },
+        "sections": {
+          "kind": "list",
+          "of": "menuSections",
+          "required": true
+        },
+        "label": {
+          "kind": "message",
+          "description": "The open action's accessible name, when the title alone doesn't say it."
+        }
+      },
+      "events": {
+        "press": {},
+        "action": {
+          "payload": {
+            "id": "text"
+          }
+        }
+      },
+      "slots": {},
+      "states": [
+        "rest",
+        "hover",
+        "focusVisible",
+        "menuOpen",
+        "previewOpen",
+        "loading"
+      ],
+      "tokens": "cmp.notePreviewRow.*",
+      "a11y": {
+        "pattern": "button with a menu button",
+        "name": "title"
+      },
+      "uncovered": {
+        "hover": "Pointer hover: a static fixture can't show it, and no journey checks it yet.",
+        "focusVisible": "Keyboard focus: a static fixture can't show it, and no journey checks it yet.",
+        "menuOpen": "Opened by interaction: the gallery shows it closed, and no journey checks it open yet.",
+        "previewOpen": "Opened by interaction: the gallery shows it closed, and no journey checks it open yet."
+      },
+      "fixtures": [
+        {
+          "name": "excerpt",
+          "covers": [
+            "rest"
+          ],
+          "props": {
+            "title": {
+              "t": "gallery.sample"
+            },
+            "excerpt": {
+              "t": "gallery.long"
+            },
+            "meta": {
+              "t": "gallery.sample"
+            },
+            "preview": {
+              "t": "gallery.long"
+            },
+            "menuLabel": {
+              "t": "gallery.action"
+            },
+            "sections": {
+              "get": "vm.gallery.menu"
+            }
+          }
+        },
+        {
+          "name": "empty note",
+          "props": {
+            "title": {
+              "t": "gallery.sample"
+            },
+            "excerpt": {
+              "t": "deleted.emptyNote"
+            },
+            "excerptMuted": true,
+            "meta": {
+              "t": "gallery.sample"
+            },
+            "menuLabel": {
+              "t": "gallery.action"
+            },
+            "sections": {
+              "get": "vm.gallery.menu"
+            }
+          }
+        },
+        {
+          "name": "loading",
+          "covers": [
+            "loading"
+          ],
+          "props": {
+            "title": {
+              "t": "gallery.sample"
+            },
+            "excerptBusy": true,
+            "meta": {
+              "t": "gallery.sample"
+            },
+            "menuLabel": {
+              "t": "gallery.action"
+            },
+            "sections": {
+              "get": "vm.gallery.menu"
+            }
+          }
+        }
+      ]
+    },
+    {
       "type": "ImageCrop",
       "tier": "primitive",
       "description": "Image-only direct crop stage (D-372, strict design). Eight native edge/corner buttons surround the source; dragging its transparent interior moves the box without a centre mark. Arrow moves one oriented source pixel, Shift+Arrow ten. Optional exact px fields and ratio lock share one wrapping bottom toolbar with slotted icon actions. Out-of-range dimensions clamp with an inline message. The same component renders the exact clipped, rotated and flipped result without handles. Draft-only; never writes assets. Not an inline image menu.",
@@ -11448,6 +11598,189 @@
             },
             "closeLabel": {
               "t": "files.opened.close"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "TabSwitcher",
+      "tier": "primitive",
+      "requiresId": true,
+      "description": "The opened files on the window's left edge (owner, 29 November; D-439): the document minimap's rail mirrored, one mark per opened file, the open note's current. Hover or Enter opens a card of the Opened files rows in panel order (a row opens its file); Ctrl+Tab opens the same card in the same panel order with the next file highlighted, the app moving the highlight and opening it as Ctrl is released. The card's pin docks the Files panel; the rail hides while it's docked, with fewer than two files, or without room beside the text.",
+      "props": {
+        "label": {
+          "kind": "message",
+          "required": true
+        },
+        "items": {
+          "kind": "list",
+          "of": "treeItems",
+          "required": true,
+          "description": "Ctrl+Tab's list, in panel order like the rail; `current` marks the open note, `activeId` the highlighted one."
+        },
+        "activeId": {
+          "kind": "text"
+        },
+        "keyboard": {
+          "kind": "boolean",
+          "default": false,
+          "description": "Ctrl+Tab is held: the card shows `items`."
+        },
+        "rail": {
+          "kind": "list",
+          "of": "treeItems",
+          "description": "The opened files in panel order, the open note current: the marks and the hover card."
+        },
+        "railShown": {
+          "kind": "boolean",
+          "default": false,
+          "description": "Two or more opened files, and Files not docked."
+        },
+        "pinLabel": {
+          "kind": "message",
+          "description": "The card's pin, on its Opened files title row, which docks the Files panel: Dock Files."
+        },
+        "closeLabel": {
+          "kind": "message",
+          "description": "A row's ×, the Opened files tab's own: its tooltip and the start of its name, Close."
+        },
+        "tabMenu": {
+          "kind": "list",
+          "of": "menuSections",
+          "description": "A row's right-click: the Files row menu of the same file; Close tab follows it."
+        },
+        "tabMenuLabel": {
+          "kind": "text"
+        },
+        "tabMenuFor": {
+          "kind": "text",
+          "description": "The file the row menu is for: another row's menu shows only Close tab."
+        },
+        "closeTabLabel": {
+          "kind": "message"
+        }
+      },
+      "events": {
+        "choose": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "open": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "activeChange": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "dismiss": {},
+        "pin": {},
+        "close": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "tabMenu": {
+          "payload": {
+            "id": "text"
+          }
+        },
+        "tabMenuAction": {
+          "payload": {
+            "id": "text"
+          }
+        }
+      },
+      "slots": {},
+      "states": [
+        "rest",
+        "open",
+        "active",
+        "truncated",
+        "siteMarked",
+        "hover",
+        "menuOpen",
+        "noRoom",
+        "hidden"
+      ],
+      "tokens": "cmp.tabSwitcher.*",
+      "a11y": {
+        "pattern": "rail button (aria-expanded) and a listbox with aria-activedescendant",
+        "name": "label"
+      },
+      "uncovered": {
+        "hover": "Pointer hover: a static fixture can't show it, and no journey checks it yet.",
+        "menuOpen": "Opened by interaction: the gallery shows it closed, and no journey checks it open yet.",
+        "noRoom": "Measured against the note's text in the running window."
+      },
+      "fixtures": [
+        {
+          "name": "the rail, four opened files",
+          "covers": [
+            "rest"
+          ],
+          "props": {
+            "label": {
+              "t": "tabs.switcher.label"
+            },
+            "items": {
+              "get": "vm.gallery.openedFilesNone"
+            },
+            "rail": {
+              "get": "vm.gallery.openedFilesRail"
+            },
+            "railShown": true,
+            "pinLabel": {
+              "t": "files.pin"
+            }
+          }
+        },
+        {
+          "name": "Ctrl+Tab, the second highlighted",
+          "covers": [
+            "open",
+            "active",
+            "truncated",
+            "siteMarked"
+          ],
+          "props": {
+            "label": {
+              "t": "tabs.switcher.label"
+            },
+            "items": {
+              "get": "vm.gallery.openedFilesSwitch"
+            },
+            "activeId": {
+              "get": "vm.gallery.openedFilesSwitchActive"
+            },
+            "keyboard": true,
+            "rail": {
+              "get": "vm.gallery.openedFilesRail"
+            },
+            "railShown": true,
+            "pinLabel": {
+              "t": "files.pin"
+            }
+          }
+        },
+        {
+          "name": "one file: nothing",
+          "covers": [
+            "hidden"
+          ],
+          "props": {
+            "label": {
+              "t": "tabs.switcher.label"
+            },
+            "items": {
+              "get": "vm.gallery.openedFilesNone"
+            },
+            "rail": {
+              "get": "vm.gallery.openedFilesNone"
             }
           }
         }

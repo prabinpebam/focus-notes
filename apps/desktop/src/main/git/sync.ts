@@ -9,7 +9,7 @@
 import { existsSync, realpathSync } from "node:fs";
 import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { conflictCopy, deletedId, DELETED_LOG_ARGS, parseDeletedId, parseDeletedLog, isVersionFile, parseVersionLog, recentDeletions, RECENTLY_DELETED_DAYS, titleOrName, VERSION_LOG_ARGS, type DeletedNote, type NoteVersion } from "@focus-notes/core/history";
+import { conflictCopy, deletedId, DELETED_LOG_ARGS, excerptOf, parseDeletedId, parseDeletedLog, isVersionFile, parseVersionLog, recentDeletions, RECENTLY_DELETED_DAYS, titleOrName, VERSION_LOG_ARGS, type DeletedNote, type NoteVersion } from "@focus-notes/core/history";
 import { StatusCache, filesKey, gitFiles } from "./cache.ts";
 import { Cadence, FETCH_EVERY_MS, type BackupPolicy, POINTER_GAP_MS, pointerDelay, retryDelay, systemClock, type Clock, type SyncReason } from "./cadence.ts";
 import { releaseLock, takeLock } from "./lock.ts";
@@ -730,7 +730,7 @@ export class GitSync {
         const texts = await readBlobs(exec, entries.map((e) => `${e.commit}^:${e.path}`)).catch(() => entries.map(() => undefined));
         for (const [i, e] of entries.entries()) {
           const folder = e.path.split("/").slice(1, -1).join("/");
-          out.push({ id: deletedId(root, e), root, path: join(repo.dir, ...e.path.split("/")), title: titleOrName(texts[i], e.path), folder, deletedAt: e.at });
+          out.push({ id: deletedId(root, e), root, path: join(repo.dir, ...e.path.split("/")), title: titleOrName(texts[i], e.path), folder, deletedAt: e.at, ...(texts[i] === undefined ? {} : { excerpt: excerptOf(texts[i]!) }) });
         }
       }
       return out.sort((a, b) => b.deletedAt - a.deletedAt);

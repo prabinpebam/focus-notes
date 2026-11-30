@@ -533,7 +533,8 @@ import(${JSON.stringify(main)});
     const body = await files.locator("[data-sheet-body]").elementHandle();
     if (!body) throw new Error("Files content wrapper is unavailable");
     const shapes = files.locator("[data-shimmer]");
-    await expect(shapes).toHaveCount(3);
+    // Three row skeletons, each a title line and a two-line excerpt (D-440).
+    await expect(shapes).toHaveCount(9);
     await expect(files.getByText("No notes yet", { exact: true })).toHaveCount(0);
     expect(await shapes.first().evaluate(el => getComputedStyle(el, "::after").animationIterationCount)).toBe("3");
     await l.page.emulateMedia({ reducedMotion: "reduce" });
@@ -602,7 +603,8 @@ test("Recently deleted never calls failed history empty, retains rows through Re
     if (!body) throw new Error("Files content wrapper is unavailable");
     await files.getByRole("button", { name: /^Recently deleted/ }).click();
     const shapes = files.locator("[data-shimmer]");
-    await expect(shapes).toHaveCount(3);
+    // Three row skeletons, each a title line and a two-line excerpt (D-440).
+    await expect(shapes).toHaveCount(9);
     await expect(files.getByText("Nothing deleted in the last 30 days.", { exact: true })).toHaveCount(0);
     const error = files.locator("[data-status-row=danger]");
     await expect(error).toContainText("Recently deleted couldn't be read.");

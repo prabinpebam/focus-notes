@@ -10,7 +10,7 @@ import type { MessageCatalog } from "./messages.ts";
 import type { Store } from "./store.ts";
 import type { ViewModelRegistry } from "./view-models.ts";
 import type { TaskTracker } from "./tasks.ts";
-import { sourceOf } from "./notes.ts";
+import { deletedIdOf, deletedPath, sourceOf } from "./notes.ts";
 import { atOrUnder } from "./journal.ts";
 import { blocksOf, groupByDay, type DeletedNote } from "./history.ts";
 import { followImages, planLinkWrites, rewriteLinks, sameRootOf, type LinkWrite, type PathMove } from "./links.ts";
@@ -48,6 +48,8 @@ export interface FilesState {
   visits: readonly string[];
   /** Notes currently open as tabs in this window (D-410, FIL-20). */
   opened: readonly string[];
+  /** Ctrl+Tab's switcher (owner, 29 November): the opened tabs most recently used first, and the highlighted one. */
+  switcher: { open: boolean; order: readonly string[]; active: number };
   /** Bumped to move focus into the tree, to the focused row. */
   focusRequest: number;
   /** The inline name field: renaming a row, or naming a new folder in `parent`. */
@@ -82,7 +84,7 @@ export interface FilesState {
   newNote: { open: boolean; query: string; activeId: string; expanded: readonly string[]; focus: number; busy: boolean; error: string };
 }
 export const FILES_CLOSED: FilesState = {
-  open: false, pinned: false, fits: true, expanded: [], collapsed: [], selection: NO_SELECTION, filter: "", sort: "name", pins: [], visits: [], opened: [], focusRequest: 0, pending: [], unsaved: [],
+  open: false, pinned: false, fits: true, expanded: [], collapsed: [], selection: NO_SELECTION, filter: "", sort: "name", pins: [], visits: [], opened: [], switcher: { open: false, order: [], active: 0 }, focusRequest: 0, pending: [], unsaved: [],
   move: { open: false, query: "", activeId: "", paths: [], focus: 0 },
   recent: { open: false, loading: false, focus: 0 },
   recovered: { open: false, loading: false },
@@ -171,6 +173,8 @@ export function registerFiles(ctx: Ctx) {
     const path = store.state.note.path;
     if (!path || path === lastVisited || store.state.note.status !== "ready") return;
     lastVisited = path;
+    // A deleted note opened read-only isn't an opened file or a recent one (D-440).
+    if (deletedIdOf(path) !== undefined) return;
     const opened = files().opened.includes(path) ? files().opened : [...files().opened, path];
     if (!cacheEnabled || filteredRoots.some(root => atOrUnder(path, root))) {
       if (opened !== files().opened) setFiles(() => ({ opened }));
@@ -380,6 +384,65 @@ export function registerFiles(ctx: Ctx) {
     if (store.state.note.path !== row.path) await ctx.load(row.path);
   };
   commands.register<{ id: string }>({ id: "files.activate", title: "command.files.openItem", run: ({ id }) => activate(String(id)) });
+  // Ctrl+Tab (owner, 29 November): a centred list of the opened tabs, most recently used first, the
+  // previous one highlighted. Tab moves on while Ctrl is held; releasing Ctrl opens the highlighted tab.
+  const tabShown = (s: AppState, path: string) => {
+    const found = findNode(s.workspace.tree, path);
+    if (found) return found.node.kind === "note";
+    return s.workspace.tree.roots.length === 0 || path === s.note.path;
+  };
+  // Panel order, never recency (the owner, 29 November 14:03: "that spatial memory should be preserved").
+  const switchOrder = (): string[] => {
+    const s = store.state;
+    return s.ui.files.opened.filter((p) => tabShown(s, p));
+  };
+  const switchStep = (step: 1 | -1) => {
+    const sw = files().switcher;
+    if (sw.open) {
+      const n = sw.order.length;
+      setFiles(() => ({ switcher: { ...sw, active: (sw.active + step + n) % n } }));
+      return;
+    }
+    const order = switchOrder();
+    if (order.length < 2) return;
+    // The next file after the open one (Ctrl+Tab) or the one before it (Ctrl+Shift+Tab), wrapping.
+    const at = Math.max(0, order.indexOf(store.state.note.path ?? ""));
+    setFiles(() => ({ switcher: { open: true, order, active: (at + step + order.length) % order.length } }));
+  };
+  const switchClose = () => setFiles((f) => ({ switcher: { ...f.switcher, open: false } }));
+  commands.register({
+    id: "tabs.switchNext", title: "command.tabs.switchNext", group: "files", layer: "writer",
+    shortcut: { default: "Ctrl+Tab", web: null, whenEnabled: true },
+    enabled: (s) => s.ui.files.switcher.open || s.ui.files.opened.length > 1,
+    run: () => switchStep(1),
+  });
+  commands.register({
+    id: "tabs.switchPrevious", title: "command.tabs.switchPrevious", group: "files", layer: "writer",
+    shortcut: { default: "Ctrl+Shift+Tab", web: null, whenEnabled: true },
+    enabled: (s) => s.ui.files.switcher.open || s.ui.files.opened.length > 1,
+    run: () => switchStep(-1),
+  });
+  commands.register<{ id: string }>({
+    id: "tabs.switchSetActive", title: "command.tabs.switchNext",
+    run: ({ id }) => {
+      const sw = files().switcher;
+      const i = sw.order.indexOf(String(id));
+      if (sw.open && i >= 0 && i !== sw.active) setFiles(() => ({ switcher: { ...sw, active: i } }));
+    },
+  });
+  commands.register({ id: "tabs.switchCancel", title: "command.tabs.switchCancel", run: switchClose });
+  commands.register<{ id?: string }>({
+    id: "tabs.switchCommit", title: "command.tabs.switchNext",
+    run: async ({ id } = {}) => {
+      const sw = files().switcher;
+      if (!sw.open) return;
+      const path = id ? String(id) : sw.order[sw.active];
+      switchClose();
+      if (!path || !files().opened.includes(path)) return;
+      if (store.state.note.path !== path) await ctx.load(path);
+      else ctx.editorAction("edit.focus");
+    },
+  });
   commands.register<{ id: string }>({
     id: "files.activateOpened", title: "command.files.openItem", group: "files",
     run: async ({ id }) => {
@@ -409,6 +472,14 @@ export function registerFiles(ctx: Ctx) {
         }
       }
       setFiles((f) => ({ opened: f.opened.filter((p) => p !== path) }));
+      // Closed from Ctrl+Tab's card: the cycle goes on without it.
+      const sw = files().switcher;
+      if (sw.open && sw.order.includes(path)) {
+        const order = sw.order.filter((p) => p !== path);
+        const removed = sw.order.indexOf(path);
+        if (order.length < 2) setFiles(() => ({ switcher: { open: false, order: [], active: 0 } }));
+        else setFiles(() => ({ switcher: { open: true, order, active: Math.min(removed < sw.active ? sw.active - 1 : sw.active, order.length - 1) } }));
+      }
     },
   });
   commands.register({
@@ -424,6 +495,16 @@ export function registerFiles(ctx: Ctx) {
   commands.register<{ id: string }>({
     id: "files.selectShortcut", title: "command.files.select",
     run: ({ id }) => { if (!id.startsWith("root:")) reveal(id, false); },
+  });
+  // The opened-files card's right-click (D-439): the file becomes the selection, so its Files row menu is built for it, without opening the panel.
+  commands.register<{ id: string }>({
+    id: "files.selectForMenu", title: "command.files.select",
+    run: ({ id }) => {
+      const path = String(id);
+      if (!findNode(tree(), path)) return;
+      const add = ancestorsOf(tree(), path);
+      setFiles((f) => ({ expanded: [...new Set([...f.expanded, ...add])], selection: { selected: [path], anchor: path, focus: path } }));
+    },
   });
   commands.register<{ id: string }>({
     id: "files.activateShortcut", title: "command.files.openItem",
@@ -1231,7 +1312,32 @@ export function registerFiles(ctx: Ctx) {
   } });
   // The footer's button shows the list and goes back to the tree, so focus stays on it.
   commands.register({ id: "files.toggleDeleted", title: "command.files.showDeleted", enabled: canRestore, run: (_a, c) => c.run(recent().open ? "files.hideDeleted" : "files.showDeleted") });
-  const deletedNote = (id: string) => recent().notes?.find((n) => n.id === id);
+  const deletedNote = (id: string) => recent().notes?.find((n) => n.id === id) ?? openedDeleted.get(id);
+  /** Deleted notes opened read-only (D-440), so the banner's Restore works after the list is gone. */
+  const openedDeleted = new Map<string, DeletedNote>();
+  let openFailedId: string | undefined;
+  /** Opens a deleted note's last text read-only in the writing window (D-440): never written, never at its old path. */
+  async function openDeleted(id: string): Promise<void> {
+    const n = deletedNote(id);
+    if (!n || !ws?.readDeleted) return;
+    openedDeleted.set(id, n);
+    try {
+      await ws.readDeleted(id);
+    } catch (e) {
+      console.warn("history.readDeleted", opErrorCode(e));
+      openFailedId = id;
+      return void toast(catalog.format("deleted.openFailed", { title: n.title }), { tone: "error", action: { command: "files.retryOpenDeleted", label: catalog.format("commit.retry") } });
+    }
+    dismiss();
+    if (store.state.note.path !== deletedPath(id)) await ctx.load(deletedPath(id));
+  }
+  commands.register<{ id: string }>({ id: "files.openDeleted", title: "command.files.openDeleted", run: ({ id }) => openDeleted(String(id)) });
+  commands.register({ id: "files.retryOpenDeleted", title: "commit.retry", run: () => (openFailedId ? openDeleted(openFailedId) : undefined) });
+  // A row's ⋯ menu (D-440): its item names the command, the row names the note.
+  commands.register<{ action: string; id: string }>({
+    id: "files.deletedAction", title: "command.files.openDeleted",
+    run: ({ action, id }, c) => (["files.openDeleted", "files.restore", "files.restoreTo"].includes(String(action)) ? c.run(String(action), { id: String(id) }) : undefined),
+  });
   /** Puts deleted notes back, in place or in a chosen folder of their section, in one commit (FIL-10). */
   async function doRestore(ids: string[], folder?: string): Promise<void> {
     const notes = ids.map(deletedNote).filter((n): n is DeletedNote => Boolean(n));
@@ -1251,6 +1357,9 @@ export function registerFiles(ctx: Ctx) {
       const done = catalog.format("files.restoredTo", { what, where: catalog.format("files.quoted", { name: where }) });
       toast(done);
       announce(done);
+      // The deleted note open read-only is now the restored note: it opens there, editable (D-440).
+      const shown = ids.findIndex((id) => store.state.note.path === deletedPath(id));
+      if (shown >= 0 && back[shown]) await ctx.load(back[shown]!.path);
     } catch (e) {
       refused("files.restoreFailed", { what }, opErrorCode(e));
     }
@@ -1900,6 +2009,40 @@ export function registerFiles(ctx: Ctx) {
     },
   });
   viewModels.register({
+    id: "vm.switcher",
+    schema: {
+      type: "object",
+      properties: { open: { type: "boolean" }, items: { type: "array", items: TREE_ITEM }, activeId: { type: "string" }, rail: { type: "array", items: TREE_ITEM }, railShown: { type: "boolean" }, menu: { type: "array", items: { type: "object", properties: { id: { type: "string" }, items: { type: "array", items: ctx.itemSchema } } } }, menuLabel: { type: "string" }, menuFor: { type: "string" } },
+    },
+    reads: ["ui.files.switcher", "ui.files.opened", "ui.files.open", "ui.files.pinned", "ui.files.fits", "ui.files.selection", "ui.files.pins", "ui.files.expanded", "ui.files.collapsed", "commits", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
+    select: (s) => {
+      const sw = s.ui.files.switcher;
+      const itemOf = (path: string, current: boolean) => {
+        const found = findNode(s.workspace.tree, path);
+        const label = found ? titleOfNode(found.node) : stemOf(path.split(/[\\/:]/).at(-1) ?? path);
+        return {
+          id: path, kind: "note", level: 1, label, title: path,
+          current,
+          description: "", detail: "", parent: "",
+          expanded: false, hasChildren: false, selected: false,
+          pending: false, readOnly: false, draggable: false, droppable: false, editing: false, pinned: false,
+          ...(found ? siteMarksOf(s, path, catalog) : {}),
+        };
+      };
+      // The rail and the hover card: the tabs in panel order, the open note current. Hidden while Files is docked (pinned).
+      const f = s.ui.files;
+      const rail = f.opened.filter((p) => tabShown(s, p)).map((p) => itemOf(p, p === s.note.path));
+      const railShown = rail.length >= 2 && !(f.pinned && f.fits && f.open);
+      // A row's right-click: the Files row menu of the selected file (vm.files.menu's, built the same way).
+      const focus = f.selection.focus;
+      const rowMenu = railShown || sw.open ? menuOf(s, rowsOf(s)) : { menu: [], menuLabel: "" };
+      const menus = { ...rowMenu, menuFor: rowMenu.menu.length ? focus : "" };
+      if (!sw.open) return { open: false, items: [], activeId: "", rail, railShown, ...menus };
+      const items = sw.order.map((path) => itemOf(path, path === s.note.path));
+      return { open: true, items, activeId: sw.order[sw.active] ?? "", rail, railShown, ...menus };
+    },
+  });
+  viewModels.register({
     id: "vm.move",
     schema: {
       type: "object",
@@ -1977,7 +2120,12 @@ export function registerFiles(ctx: Ctx) {
   });
 
   // Recently deleted in the Files sheet: its footer, and the list that opens in place (Files → Deleting and restoring).
-  const DELETED_NOTE = { type: "object" as const, properties: { id: { type: "string" as const }, title: { type: "string" as const }, description: { type: "string" as const } } };
+  const DELETED_NOTE = { type: "object" as const, properties: {
+    id: { type: "string" as const }, title: { type: "string" as const }, description: { type: "string" as const },
+    excerpt: { type: "string" as const }, excerptMuted: { type: "boolean" as const }, preview: { type: "string" as const },
+    menuLabel: { type: "string" as const }, previewLabel: { type: "string" as const },
+  } };
+  const MENU_SECTIONS = { type: "array" as const, items: { type: "object" as const, properties: { id: { type: "string" as const }, items: { type: "array" as const, items: ctx.itemSchema } } } };
   const dayLabel = (at: number, today: Date) => {
     const d = new Date(at);
     const days = Math.round((new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 86_400_000);
@@ -1992,6 +2140,7 @@ export function registerFiles(ctx: Ctx) {
         closed: { type: "boolean" },
         groups: { type: "array", items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, notes: { type: "array", items: DELETED_NOTE } } } },
         empty: { type: "boolean" }, failed: { type: "boolean" }, retrying: { type: "boolean" }, status: { type: "string" },
+        menu: MENU_SECTIONS,
       },
     },
     reads: ["ui.files.recent", "ui.files.recovered", "ui.files.open", "sync.git", "workspace.access", "workspace.tree", "tasks"],
@@ -2002,15 +2151,25 @@ export function registerFiles(ctx: Ctx) {
       const footer = available ? catalog.format(count === undefined ? "deleted.footer" : "deleted.footerCount", { count: count ?? 0 }) : "";
       // `closed`: the tree shows, neither Recently deleted nor Recovered in its place.
       const tree = !s.ui.files.recovered.open;
-      if (!available || !r.open) return { available, open: false, closed: tree, loading: false, failed: false, retrying: false, footer, footerIcon: "history", focus: r.focus, groups: [], empty: false, status: "" };
+      if (!available || !r.open) return { available, open: false, closed: tree, loading: false, failed: false, retrying: false, footer, footerIcon: "history", focus: r.focus, groups: [], empty: false, status: "", menu: [] };
       const now = new Date();
+      // Each row's ⋯ menu, and its right-click (D-440): Open, Restore, Restore to….
+      const menu = [{ id: "deleted", items: ["files.openDeleted", "files.restore", "files.restoreTo"].map((id) => ({ ...ctx.describeItem(id), shortcut: "" })) }];
       const groups = groupByDay(r.notes ?? []).map((g) => ({
         id: g.day, label: dayLabel(g.at, now),
-        notes: g.notes.map((n) => ({
-          id: n.id, title: n.title,
-          description: n.folder ? catalog.format("deleted.where", { root: catalog.format(`files.root.${n.root}`), folder: n.folder, at: n.deletedAt })
-            : catalog.format("deleted.whereRoot", { root: catalog.format(`files.root.${n.root}`), at: n.deletedAt }),
-        })),
+        notes: g.notes.map((n) => {
+          const empty = n.excerpt === "";
+          return {
+            id: n.id, title: n.title,
+            description: n.folder ? catalog.format("deleted.where", { root: catalog.format(`files.root.${n.root}`), folder: n.folder, at: n.deletedAt })
+              : catalog.format("deleted.whereRoot", { root: catalog.format(`files.root.${n.root}`), at: n.deletedAt }),
+            excerpt: empty ? catalog.format("deleted.emptyNote") : n.excerpt ?? "",
+            excerptMuted: empty,
+            preview: empty ? catalog.format("deleted.emptyNote") : n.excerpt ?? "",
+            menuLabel: catalog.format("deleted.actions", { title: n.title }),
+            previewLabel: catalog.format("deleted.preview", { title: n.title }),
+          };
+        }),
       }));
       return {
         // Back to the tree from the list (D-189): the footer says where it goes.
@@ -2020,6 +2179,22 @@ export function registerFiles(ctx: Ctx) {
         footer: catalog.format("deleted.browseFiles"), footerIcon: "folder", focus: r.focus, groups,
         empty: r.notes !== undefined && !r.loading && !r.failed && !groups.length,
         status: r.failed ? "" : r.loading ? catalog.format("deleted.loading") : count ? catalog.format("deleted.count", { count }) : "",
+        menu,
+      };
+    },
+  });
+
+  // A deleted note open read-only in the writing window (D-440): its one banner, with Restore and, in its menu, Restore to….
+  viewModels.register({
+    id: "vm.deletedNote",
+    schema: { type: "object", properties: { open: { type: "boolean" }, id: { type: "string" }, canRestore: { type: "boolean" }, menu: MENU_SECTIONS } },
+    reads: ["note.path", "note.status", "sync.git", "workspace.access"],
+    select: (s) => {
+      const id = deletedIdOf(s.note.path);
+      const open = id !== undefined && s.note.status === "ready";
+      return {
+        open, id: id ?? "", canRestore: open && canRestore(s),
+        menu: open ? [{ id: "deletedNote", items: [{ ...ctx.describeItem("files.restoreTo"), shortcut: "" }] }] : [],
       };
     },
   });

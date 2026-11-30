@@ -6,6 +6,7 @@
  */
 import { fileStemForTitle } from "./text.ts";
 import { parseCommitHead } from "./scan.ts";
+import { extractNote } from "./search/extract.ts";
 import { dirOf, joinPath, retitle, stemOf, titleOfMarkdown, uniqueName } from "./workspace.ts";
 
 /** How long Recently deleted looks back (Files → Deleting and restoring). */
@@ -76,6 +77,27 @@ export interface DeletedNote {
   /** The folder it was in, relative to its root, with forward slashes ("" for the root). */
   folder: string;
   deletedAt: number;
+  /** Its first words as plain text ({@link excerptOf}), from the same read as its title (D-440); "" for an empty note, absent when unread. */
+  excerpt?: string;
+}
+
+/** How much of a deleted note's text its preview shows (D-440). */
+export const EXCERPT_CHARS = 250;
+
+/**
+ * A note's first words as plain text (D-440): no front matter, no title (its first H1), no Markdown
+ * marks, one line per block, cut at a whole word near `max` characters with an ellipsis.
+ */
+export function excerptOf(markdown: string, max = EXCERPT_CHARS): string {
+  const fields = extractNote(markdown);
+  const lines = fields.text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const first = fields.headings[0];
+  if (first && first.level === 1 && first.text === fields.title && lines[0] === first.text) lines.shift();
+  const text = lines.join("\n");
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max + 1);
+  const space = cut.search(/\s\S*$/);
+  return `${(space > max / 2 ? cut.slice(0, space) : text.slice(0, max)).trimEnd()}…`;
 }
 
 export const deletedId = (root: DeletedNote["root"], e: Pick<DeletedEntry, "commit" | "path">) => `${root}:${e.commit}:${e.path}`;

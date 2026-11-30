@@ -3117,6 +3117,13 @@ function registerIpc(win: () => BrowserWindow | undefined): void {
   });
   handle("history:deleted", async () => (isWorkspace() ? (await gitOpening)?.deleted() ?? [] : []));
   handle("history:restore", (ids, folder) => restoreNotes(ids, folder));
+  // D-440: a deleted note opened read-only; only its text from history, nothing touches its old path.
+  handle("history:readDeleted", async (id) => {
+    const g = isWorkspace() ? await gitOpening : undefined;
+    const d = g && typeof id === "string" && id.length < 2048 ? await g.readDeleted(id) : undefined;
+    if (!d) throw refuse("notFound");
+    return d.text;
+  });
   // Note history (FIL-13, D-175): a note in the workspace, its versions read from Git by the main process.
   handle("history:versions", async (p, page) => {
     const o = page && typeof page === "object" ? page as { from?: unknown; limit?: unknown } : {};
@@ -3291,7 +3298,14 @@ function createWindow(frame: AppWindowFrame, extra: { note?: string; open?: bool
     process.stdout.write(`[focus-notes] window-shown on=${on}\n`);
     if (win === mainWindow) launchLog("shown");
     if (journey) win.showInactive();
-    else win.show();
+    else {
+      win.show();
+      // The owner's review launch (vq-review only): its own window comes to the front once, as asked; nothing else is touched.
+      if (win === mainWindow && process.env.FOCUS_NOTES_REVIEW_FRONT === "1") {
+        win.moveTop();
+        win.focus();
+      }
+    }
   };
   const onFirstFrame = (e: IpcMainEvent) => {
     if (e.sender !== win.webContents || !fromApp(e) || painting) return;

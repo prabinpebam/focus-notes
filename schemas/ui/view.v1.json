@@ -209,6 +209,9 @@
           "$ref": "#/$defs/c_OpenItem"
         },
         {
+          "$ref": "#/$defs/c_NotePreviewRow"
+        },
+        {
           "$ref": "#/$defs/c_ImageCrop"
         },
         {
@@ -363,6 +366,9 @@
         },
         {
           "$ref": "#/$defs/c_OpenedFiles"
+        },
+        {
+          "$ref": "#/$defs/c_TabSwitcher"
         },
         {
           "$ref": "#/$defs/c_SiteLink"
@@ -1532,6 +1538,180 @@
               "$ref": "#/$defs/actions"
             },
             "openRepo": {
+              "$ref": "#/$defs/actions"
+            }
+          }
+        }
+      }
+    },
+    "c_NotePreviewRow": {
+      "type": "object",
+      "description": "A note shown by its words, to open (owner, 29 November; D-440): its title, the first two lines of its text and a quiet meta line. The whole row opens it; its ⋯ menu shows only on hover or focus, and right-click opens the same menu. On hover, or keyboard focus after a short delay, a larger preview of its first words shows beside the list in the popover panel's frosted card. Used by Recently deleted.",
+      "required": [
+        "type",
+        "props"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "NotePreviewRow"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9-]*$"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expr"
+            },
+            {
+              "$ref": "#/$defs/read"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "excerpt": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "excerptMuted": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "excerptBusy": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "meta": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "preview": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "previewLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "menuLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "sections": {
+              "$ref": "#/$defs/read"
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "menuLabel",
+            "sections"
+          ]
+        },
+        "on": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "press": {
+              "$ref": "#/$defs/actions"
+            },
+            "action": {
               "$ref": "#/$defs/actions"
             }
           }
@@ -10271,6 +10451,185 @@
               "$ref": "#/$defs/actions"
             },
             "menuAction": {
+              "$ref": "#/$defs/actions"
+            },
+            "tabMenu": {
+              "$ref": "#/$defs/actions"
+            },
+            "tabMenuAction": {
+              "$ref": "#/$defs/actions"
+            }
+          }
+        }
+      }
+    },
+    "c_TabSwitcher": {
+      "type": "object",
+      "description": "The opened files on the window's left edge (owner, 29 November; D-439): the document minimap's rail mirrored, one mark per opened file, the open note's current. Hover or Enter opens a card of the Opened files rows in panel order (a row opens its file); Ctrl+Tab opens the same card in the same panel order with the next file highlighted, the app moving the highlight and opening it as Ctrl is released. The card's pin docks the Files panel; the rail hides while it's docked, with fewer than two files, or without room beside the text.",
+      "required": [
+        "type",
+        "props"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "TabSwitcher"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9-]*$"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expr"
+            },
+            {
+              "$ref": "#/$defs/read"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "items": {
+              "$ref": "#/$defs/read"
+            },
+            "activeId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/read"
+                }
+              ]
+            },
+            "keyboard": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "rail": {
+              "$ref": "#/$defs/read"
+            },
+            "railShown": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "pinLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "closeLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "tabMenu": {
+              "$ref": "#/$defs/read"
+            },
+            "tabMenuLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/read"
+                }
+              ]
+            },
+            "tabMenuFor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/read"
+                }
+              ]
+            },
+            "closeTabLabel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            }
+          },
+          "required": [
+            "label",
+            "items"
+          ]
+        },
+        "on": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "choose": {
+              "$ref": "#/$defs/actions"
+            },
+            "open": {
+              "$ref": "#/$defs/actions"
+            },
+            "activeChange": {
+              "$ref": "#/$defs/actions"
+            },
+            "dismiss": {
+              "$ref": "#/$defs/actions"
+            },
+            "pin": {
+              "$ref": "#/$defs/actions"
+            },
+            "close": {
               "$ref": "#/$defs/actions"
             },
             "tabMenu": {

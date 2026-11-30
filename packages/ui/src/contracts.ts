@@ -33,6 +33,7 @@ import { contract as Dialog } from "./compounds/Dialog/contract.ts";
 import { contract as Spinner } from "./primitives/Spinner/contract.ts";
 import { contract as ScanRadar } from "./primitives/ScanRadar/contract.ts";
 import { contract as OpenedFiles } from "./primitives/OpenedFiles/contract.ts";
+import { contract as TabSwitcher } from "./primitives/TabSwitcher/contract.ts";
 import { contract as ToolbarComposer } from "./primitives/ToolbarComposer/contract.ts";
 import { contract as CommitMark } from "./primitives/CommitMark/contract.ts";
 import { contract as EmptyState } from "./primitives/EmptyState/contract.ts";
@@ -87,6 +88,7 @@ import { contract as ImageCrop } from "./primitives/ImageCrop/contract.ts";
 import { contract as FontChoice } from "./primitives/FontChoice/contract.ts";
 import { contract as ProjectPill } from "./primitives/ProjectPill/contract.ts";
 import { contract as OpenItem } from "./primitives/OpenItem/contract.ts";
+import { contract as NotePreviewRow } from "./primitives/NotePreviewRow/contract.ts";
 import { contract as PickerButton } from "./primitives/PickerButton/contract.ts";
 import { contract as ProjectScope } from "./layouts/ProjectScope/contract.ts";
 
@@ -94,9 +96,9 @@ import { contract as ProjectScope } from "./layouts/ProjectScope/contract.ts";
 export const contractsByType = {
   EmptyState, NotificationRegion,
   SecureKeyField,
-  OpenItem, ImageCrop,
+  OpenItem, NotePreviewRow, ImageCrop,
   ToolbarComposer,
-  Text, Heading, Icon, Button, IconButton, Tooltip, SignalDot, TriggerButton, Divider, PopoverPanel, MenuButton, Shortcut, SearchField, SegmentedControl, DialogPanel, Spinner, CommitMark, Skeleton, LiveRegion, Toast, ResultList, Tabs, MorphPanel, TextField, PillButton, FileTree, VersionPane, WindowControls, ThemeGallery, Slider, ColorField, AppMark, StepMark, ItemCard, SaveState, StepDots, StatusRow, CodeBlock, VersionCompare, StrengthMeter, Switch, ProgressBar, DatePicker, ProjectMark, ImageFrame, FontChoice, ProjectPill, PickerButton, ScanRadar, OpenedFiles, SiteLink, SiteText, SiteFigure, SiteThemeShowcase,
+  Text, Heading, Icon, Button, IconButton, Tooltip, SignalDot, TriggerButton, Divider, PopoverPanel, MenuButton, Shortcut, SearchField, SegmentedControl, DialogPanel, Spinner, CommitMark, Skeleton, LiveRegion, Toast, ResultList, Tabs, MorphPanel, TextField, PillButton, FileTree, VersionPane, WindowControls, ThemeGallery, Slider, ColorField, AppMark, StepMark, ItemCard, SaveState, StepDots, StatusRow, CodeBlock, VersionCompare, StrengthMeter, Switch, ProgressBar, DatePicker, ProjectMark, ImageFrame, FontChoice, ProjectPill, PickerButton, ScanRadar, OpenedFiles, TabSwitcher, SiteLink, SiteText, SiteFigure, SiteThemeShowcase,
   Stack, Section, IconLayout, Inline, Columns, Surface, Layer, Center, AppRoot, ToolbarRow, Field, Positioner, Sheet, ProjectScope, ReaderPage, PrintPage, SitePage, SiteSection, SiteGrid,
   EditorSurface, TableControls, BlockHandle, WindowFrame, TextMenu,
   Trigger, Toolbar, Dialog,
