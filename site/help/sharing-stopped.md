@@ -28,7 +28,7 @@ What to do when turning on sharing, making or updating a share, or inviting a pe
 | *Write a message.* · *Keep it to 2,000 characters and 20 lines.* · *…isn't a placeholder.* · *Add {link}… so people can open the share.* · *Remove hidden or control characters…* | [The share message needs changing](#message) |
 | *Couldn't list shared items.* · *Couldn't read who has access.* · *Couldn't prepare this preview.* · *Couldn't save these site choices.* | [A list or preview couldn't be read](#list) |
 
-![Turn on sharing with two steps ticked and Upload your site stopped, saying GitHub asked us to wait. Your notes stay private. Retry in a few minutes.](media/help-problem-sharing-setup-light.png "Done steps stay done; Retry carries on.")
+![Turn on sharing for “Notebook” with Make your notes site ticked and Upload your notes site stopped, saying Stopped at “Upload your notes site”. The steps before it are done and kept. GitHub asked us to wait. Your notes stay private. Retry in a few minutes., with Retry.](media/help-problem-sharing-setup-light.png "Done steps stay done; Retry carries on.")
 
 ## You're offline {#offline}
 

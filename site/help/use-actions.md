@@ -42,7 +42,9 @@ If an action can't run yet, it says why and how to fix it.
 
 ## Narrow your search {#narrow}
 
-Type `?` to see these in Actions.
+Press `Ctrl+/`, then type `?` to see these in Actions.
+
+![Actions after typing a question mark, listing the prefixes and filters, each with what it finds.](media/help-actions-help-mode-light.png "Type ? in Actions for this list.")
 
 | Type | To find |
 | --- | --- |

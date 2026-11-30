@@ -26,7 +26,7 @@ Make headings, lists, bold text, links, quotes and code while you type, with the
 
 Changed your mind? Press `Ctrl+Z` straight after, and the symbols come back as you typed them.
 
-![A project plan note with a heading, a bulleted list with one task ticked, a quote and bold text, all formatted.](media/help-toolbar-format-light.png "Formatting shows as you type; the file stays Markdown.")
+![The note Reading room with a numbered plan, a link to Kitchen shelves, a to-do list with two tasks ticked and a costs table, all formatted.](media/help-toolbar-format-light.png "Formatting shows as you type; the file stays Markdown.")
 
 ## Format with keys {#keys}
 
@@ -54,13 +54,13 @@ Every shortcut is in [Keyboard shortcuts](../keyboard-shortcuts/).
 
 The menu shows only the blocks that fit where the caret is.
 
-![The slash menu open on an empty line, listing Heading, List, Task, Quote, Code, Table and Image.](media/help-slash-menu-light.png "Type / at the start of a line.")
+![The slash menu open on an empty line, listing Text, Heading 1, Heading 2, Heading 3 and Quote, then Bulleted list under Lists.](media/help-slash-menu-light.png "Type / at the start of a line.")
 
 ## Add a link {#links}
 
 Select words and paste a web address over them, or press `Ctrl+K` and type the address. To link to another note, type its title after `Ctrl+K`. Point to a link to open, edit or remove it.
 
-![A link to the note Seed list, with its card open showing Open, Edit and Remove.](media/help-link-card-light.png "Links to other notes keep working when you rename them.")
+![A link to the note Spring planting, with its card showing the linked file, Open, Copy, Edit and Remove.](media/help-link-card-light.png "Links to other notes keep working when you rename them.")
 
 ## Paste from other apps {#paste}
 

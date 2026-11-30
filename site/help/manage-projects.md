@@ -27,11 +27,11 @@ Changes apply as you make them. The colour outlines the project's window and mar
 
 ## Remove it from this computer {#remove}
 
-Choose **Remove from this computer…**. Your copy of the folder goes, after checking that everything is on GitHub. The repository on GitHub stays, and you can [open it again](../use-another-computer/) later.
+Open **Settings → Project** and choose **Remove from this computer…**. Your copy of the folder goes, after checking that everything is on GitHub. The repository on GitHub stays, and you can [open it again](../use-another-computer/) later.
 
 ## Delete it for good {#delete}
 
-1. Choose **Delete project…**.
+1. Open **Settings → Project** and choose **Delete project…**.
 2. Read what goes: the repository on GitHub, then the folder and its history on this computer, which go to the Recycle Bin.
 3. If some notes aren't on GitHub yet, choose **Save a copy…** to keep them, or carry on without.
 4. Type the project's name to confirm, and choose **Delete project**.

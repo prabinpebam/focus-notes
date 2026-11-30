@@ -16,7 +16,7 @@ Keep the paragraph you're writing bright and soften everything else.
 Use any of these:
 
 - Press `Ctrl+Shift+D` or `F8`.
-- Choose **Focus mode** on the toolbar. It looks pressed while it's on.
+- Choose the trigger, the small dot at the top of the window, then **Focus mode** on the toolbar. It looks pressed while it's on.
 - Type *focus* in **Actions** (`Ctrl+/`).
 
 ![An essay in focus mode: the paragraph with the caret is at full strength and the paragraphs above and below are faded.](media/help-focus-mode-on-light.png "Only the paragraph you're in stays bright.")

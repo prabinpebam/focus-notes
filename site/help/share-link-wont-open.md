@@ -21,12 +21,12 @@ What to do when a note someone shared with you won't open in the browser.
 | *You're offline. Try again when you're back online.* | [You're offline](#offline) |
 | *The private notes on this site couldn't be opened right now.* | [Try again in a moment](#unavailable) |
 
-![The share page in a browser asking for an access code, with That didn't open anything. Check the access code or link and try again under the field.](media/help-problem-reader-wrong-code-light.png "The page asks for the one access code you were sent.")
+![The share page This note is private in a browser, with That didn't open anything. Check the access code or link and try again. If it still doesn't work, ask the person who shared it with you. under the Access code field, and Open and Open and remember.](media/help-problem-reader-wrong-code-light.png "The page asks for the one access code you were sent.")
 
 ## It didn't open {#didnt-open}
 
 1. Open the link again, copied in full. Some email apps break long links; copy it from the message instead of selecting it on screen.
-2. Type the access code exactly as sent, including the dashes between its words.
+2. The field empties after a code that didn't open: type it again, exactly as sent, including the dashes between its words.
 3. If it still doesn't open, the share expired, was withdrawn, or the link is wrong. Ask the person who shared it to send it again.
 
 ## Something is missing {#empty}

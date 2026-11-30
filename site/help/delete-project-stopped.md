@@ -27,7 +27,7 @@ What to do when **Delete project** can't finish on GitHub or on this computer.
 | *Couldn't clear the project's local traces.* · *Couldn't finish local cleanup. Retry from Settings.* · *Couldn't update the project. Nothing changed.* | [Cleanup didn't finish](#cleanup) |
 | *GitHub has already deleted it. Finishing on this computer.* | [It can't be stopped now](#cant-stop) |
 
-![The Delete project wizard saying Deleting this repository needs admin access. Ask its owner, or remove the project from this computer only.](media/help-problem-delete-not-admin-light.png "Nothing is deleted on this computer before GitHub.")
+![The Delete Notebook? dialog saying Deleting this repository needs admin access. Ask its owner, or remove the project from this computer only, with Remove from this computer… in the message.](media/help-problem-delete-not-admin-light.png "Nothing is deleted on this computer before GitHub.")
 
 ## Offline {#offline}
 
@@ -39,7 +39,7 @@ Choose **Sign in again**, [connect](../connect-github/#sign-in), and carry on. N
 
 ## You can't delete it on GitHub {#not-admin}
 
-Only the repository's owner, or an admin, can delete it, and some organisations don't let members delete repositories at all. Ask its owner, or remove the project from this computer only: your copy goes, the repository stays on GitHub.
+Only the repository's owner, or an admin, can delete it, and some organisations don't let members delete repositories at all. Ask its owner, or choose **Remove from this computer…** in the message (also in **Settings → Project**): your copy goes, the repository stays on GitHub.
 
 ## GitHub asked to wait {#rate-limited}
 

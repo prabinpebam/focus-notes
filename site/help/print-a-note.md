@@ -14,7 +14,7 @@ Print the note you're writing, laid out for paper, or save it as a PDF.
 ## Print {#print}
 
 1. Open the note.
-2. Choose **⋯ → Print…**. Or press `Ctrl+/`, type *print* and choose **Print this note…**.
+2. Choose the trigger, the small dot at the top of the window, then **⋯ → Print…**. Or press `Ctrl+/`, type *print* and choose **Print this note…**.
 3. In the print dialog, choose a printer, or **Microsoft Print to PDF** to save a PDF.
 4. Choose **Print**.
 

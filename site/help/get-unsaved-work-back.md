@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 What happens to your words if Focus Notes or Windows stops suddenly, and how to keep them.
 
-> **TL;DR.** Every change is saved within a second, so a crash loses almost nothing. If Focus Notes kept words it hadn't saved into a note, it shows them under **Recovered** when it starts again: **Save as a new note…**, **Copy text** or **Discard**.
+> **TL;DR.** Every change is saved within a second, so a crash loses almost nothing. If Focus Notes kept words it hadn't saved into a note, it says so when it starts again and keeps them under **Recovered**: **Save as a new note…**, **Copy text** or **Discard**.
 
 **Applies to:** the desktop app on Windows.
 
@@ -17,7 +17,7 @@ Open Focus Notes again. It opens your notes as you left them. Notes you were wri
 
 ## Recovered words {#recovered}
 
-If Focus Notes kept words that weren't saved into a note yet, it lists them under **Recovered**. For each one:
+If Focus Notes kept words it couldn't put back in their notes, it says *Kept N drafts that couldn't go back in their notes.* after it starts. Open them from **Recovered · N** at the bottom of **Files** (it shows only when there are drafts), or type *recovered* in **Actions** and choose **Recovered drafts**. For each one:
 
 - **Save as a new note…** saves it as a note where you choose.
 - **Copy text** copies it, so you can paste it into any note.

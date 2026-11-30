@@ -22,7 +22,7 @@ Pin the six actions you use most to the toolbar; everything else stays in ⋯.
 
 ## Show or hide the toolbar {#show}
 
-Press `Ctrl+.` or `F10` to show the toolbar.
+Choose the trigger, the small dot at the top of the window, or press `Ctrl+.` or `F10`, to show the toolbar.
 
 ## If something goes wrong
 

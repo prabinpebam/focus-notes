@@ -29,7 +29,7 @@ What to do when a rewrite, a caption or **Test connection** fails, starting from
 | *Couldn't write this caption.* | [A caption failed](#caption) |
 | *Some apps could not be checked.* · *The scan could not be stopped.* | [Find on this PC didn't finish](#scan) |
 
-![Settings, AI, with an online service's card saying Test failed: The service refused the key. Check it in Settings → AI, and The service said: invalid API key.](media/help-problem-ai-test-failed-light.png "Test connection shows the service's own words.")
+![Settings, AI connections, with the OpenAI card saying Test failed: The service refused the key. Check it in Settings → AI. The service said: “Incorrect API key provided.”, with Test connection, Change and Remove.](media/help-problem-ai-test-failed-light.png "Test connection shows the service's own words.")
 
 ## No service chosen {#not-configured}
 

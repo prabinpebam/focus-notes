@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 What to do when New project, Open, or downloading a project from GitHub stops part way.
 
-> **TL;DR.** When setup stops, your choices and anything already made are kept, and nothing is deleted. The step that stopped says why. Fix that (often: reconnect, sign in again, or choose another name or place), then choose **Retry**. It carries on from that step.
+> **TL;DR.** When setup stops, your choices and anything already made are kept, and nothing is deleted. The step that stopped says why. Fix that (often: reconnect, sign in again, or choose another name or place), then use the button it offers: **Change…** picks another place when nothing was made yet, **Retry** opens a project that was made but didn't open, and **Continue setup** carries on when GitHub setup stopped. **Back** returns to your choices.
 
 **Applies to:** the desktop app on Windows.
 
@@ -27,15 +27,15 @@ What to do when New project, Open, or downloading a project from GitHub stops pa
 | *Couldn't reopen your last note.* · *Couldn't reopen the notes you had open.* · *Could not remember this note for next launch.* · *Couldn't read …'s recent notes.* | [Your last notes didn't reopen](#reopen) |
 | *The file couldn't be opened.* · *The folder couldn't be shown.* · *GitHub couldn't be opened.* · *Your projects couldn't be listed.* · *The pin couldn't be changed.* | [Something in Open didn't work](#open-failed) |
 
-![New project setup with two steps ticked and the third stopped, saying Can't reach GitHub. Check your connection, then retry, with Retry and Back.](media/help-problem-setup-stopped-light.png "The stopped step says why; Retry carries on from it.")
+![New project setup for Garden journal stopped at Check location, saying Project setup stopped. Your choices are kept; some setup may already exist. Check the folder or choose another location., with Change…, Back and Create project.](media/help-problem-setup-stopped-light.png "Your choices are kept; Change… picks another place.")
 
 ## Can't reach GitHub {#offline}
 
-Check you're online and can open [github.com](https://github.com), then choose **Retry**. To start writing now, choose **Back** and make the project **On this computer only**; link it to GitHub later.
+Check you're online and can open [github.com](https://github.com), then choose **Create project** again, or **Continue setup** if GitHub setup stopped. To start writing now, choose **Back** and make the project **On this computer only**; link it to GitHub later.
 
 ## GitHub asked to slow down {#rate-limited}
 
-GitHub limits how many requests an account makes in a short time. Wait a minute, then choose **Retry**.
+GitHub limits how many requests an account makes in a short time. Wait a minute, then choose **Create project** again, or **Continue setup**.
 
 ## Your sign-in doesn't allow it {#permission}
 
@@ -63,7 +63,7 @@ The project exists. Choose **Retry**: it opens that project without making it ag
 
 ## Setup stopped for another reason {#other}
 
-Choose **Retry**. If it stops again, check the project's folder and its repository on GitHub, or choose another location. Anything already made is kept.
+Choose **Change…** to pick another place, or **Back** to change your choices, then **Create project** again. Anything already made is kept.
 
 ## Your last notes didn't reopen {#reopen}
 

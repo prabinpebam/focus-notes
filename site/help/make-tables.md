@@ -18,7 +18,7 @@ Insert a table, move through it with the keyboard, add rows and columns, and sor
 
 You can also paste cells copied from a spreadsheet: they become a new table, or fill the cells you're in.
 
-![A sowing plan table with columns Crop, Sow and Harvest, the caret in a cell of the second row.](media/help-table-edit-light.png "A table in a garden plan.")
+![The Spring planting table with columns Bed, Plant and When, the caret in the Tomatoes cell.](media/help-table-edit-light.png "A table in a garden plan.")
 
 ## Move around
 
@@ -30,19 +30,15 @@ You can also paste cells copied from a spreadsheet: they become a new table, or 
 
 ## Add, remove and move rows and columns {#rows-and-columns}
 
-Right-click a cell, or use its row or column handle:
-
-- **Insert row above** / **Insert row below**, **Insert column left** / **Insert column right**.
-- **Delete row**, **Delete column**.
-- Drag a row's or column's handle to move it.
+Right-click a cell for **Insert row above** / **Insert row below**, **Insert column left** / **Insert column right**, **Move row up** / **Move row down**, and **Copy**, **Cut** or **Clear cells**. Each row and column also has a handle: drag it to move the row or column, or open its menu to delete it.
 
 Point between two rows or columns for a **+** to insert one right there.
 
-![A table cell's right-click menu with Insert row above, Insert row below, Insert column left, Insert column right, Delete row, Delete column, Sort column A to Z and Sort column Z to A.](media/help-table-menu-light.png "Everything for rows and columns is in the cell's menu.")
+![A table cell's right-click menu with Copy, Cut, Clear cells, Insert row above, Insert row below, Insert column left, Insert column right, Move row up and Move row down.](media/help-table-menu-light.png "Everything for rows and columns is in the cell's menu.")
 
 ## Sort a table {#sort}
 
-Right-click a cell in the column to sort by, then choose **Sort column A to Z** or **Sort column Z to A**. It sorts once; one `Ctrl+Z` puts the rows back.
+Open the menu on the handle of the column to sort by, and choose **Sort column A to Z** or **Sort column Z to A**. It sorts once; one `Ctrl+Z` puts the rows back.
 
 ## Align a column {#align}
 

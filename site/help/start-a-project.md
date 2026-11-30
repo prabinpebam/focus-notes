@@ -52,8 +52,10 @@ Pick a colour and a logo for the project's window, so you can tell your projects
 
 Your choices and anything already made are kept, and nothing is deleted. The step that stopped says why, in plain words.
 
-- **Retry** carries on from that step. If the project was made but didn't open, **Retry** opens it without making it again.
-- **Signed out of GitHub?** Sign in again in **Settings → Account**, then choose **Retry**. See [Connect your GitHub account](../connect-github/).
+- **Change…** picks another place when nothing was made yet.
+- **Retry** opens a project that was made but didn't open, without making it again.
+- **Continue setup** carries on when GitHub setup stopped.
+- **Signed out of GitHub?** Sign in again in **Settings → Account**, then try again. See [Connect your GitHub account](../connect-github/).
 - **Offline?** Choose **Back** and pick **On this computer only**. You can link it to GitHub later.
 
 For other messages, see *Making or opening a project stopped* in [Fix a problem](../fix-a-problem/).

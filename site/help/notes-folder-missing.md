@@ -25,7 +25,7 @@ What to do when Focus Notes can't find a project's folder, or notes went missing
 | *“…” isn't in … any more. It may have been moved or deleted outside Focus Notes.* · *If that note was deleted* | [Your last note is gone](#missing-note) |
 | *That didn't work. Try again.* | [Try again](#other) |
 
-![Your notes folder is missing, for Garden journal, backed up yesterday, with Find the folder, Download your notes again and Start with an empty folder.](media/help-problem-folder-missing-light.png "Each way back says what it does first.")
+![Your notes folder is missing, for the folder Garden journal on GitHub as garden-journal, backed up yesterday, with Download your notes again, Choose other notes… and Find the folder…](media/help-problem-folder-missing-light.png "Each way back says what it does first.")
 
 ## The folder is missing {#missing}
 
