@@ -51,7 +51,7 @@ The journey shards in today's CI runs took 17–27 min, against the 5–8 min AG
   | `ui-states.spec.ts:155` (a crashed native panel) | 46408825466, shard 1 | `electronApplication.evaluate: Resulting promise was garbage collected` at line 199 | The Electron inspector dropping a call's answer. `quit()` in `helpers.ts` already retries around this, but a bare `l.app.evaluate` doesn't |
 
   All three passed on attempt 2.
-- **Proposed fixes, not yet made:**
+- **Proposed fixes, made below:**
   1. CI time:
      - Raise the journey matrix from 4 to 8 shards. Wall time roughly halves; the runner minutes stay the same.
      - Shard by file weight rather than count, to even out shard 1.
@@ -59,6 +59,15 @@ The journey shards in today's CI runs took 17–27 min, against the 5–8 min AG
   2. QLT-03: give the loss budget a margin measured as a proportion of the save cadence, or count lost characters instead of wall-clock milliseconds.
   3. FIL-12: wait as long for *Browse files* as for the listing it follows (15 s).
   4. The crashed native panel: route `l.app.evaluate` in that spec through the same retry `quit()` uses for "promise was collected".
+
+- **The fixes, on `fix-ci-shards-30nov` (`3abafafe`).** Exact-head CI [46415990344](https://github.com/prabinpebam/focus-notes/actions/runs/46415990344) was green on attempt 1.
+  1. **Eight shards.** The journey matrix runs 8 shards instead of 4, still one worker each. The existing file-weight packing (`tools/ci/run-journey-shard.mjs`) now reads durations refreshed from run 46398670593: each spec file's log time, launches included, 136 files and none unknown (39 were unknown before, at a guessed 60 s). The preview publisher's gate now expects at least 9 Windows jobs.
+     - Shards took 10.4–15.0 min (the tests themselves 8.9–12.9 min), against 19–27 min on four shards.
+     - The whole run took about 15 min of wall time instead of 25–27, for the same total runner minutes plus four more setups of about 2 min each.
+     - AGENTS.md's usual figure is now 10–15 min.
+  2. **QLT-03.** Each character's loss clock starts once its key has been delivered to the editor, not before the harness sends it. The 1000 ms budget, and what it protects, are unchanged: it no longer counts the harness's own input round trip on a busy runner as lost typing. This applies to every `typeTimed` user (crash-recovery, m2-recovery, m2-demo, fault-injection). Locally: worst 126 ms, p50 90 ms.
+  3. **FIL-12.** *Browse files* gets the 15 s of the listing it opens with.
+  4. **The crashed native panel.** Its window count goes through `retryCollected()`, the inspector retry `launch()` already used for the main process's PID, now one helper in `helpers.ts`. `quit()` keeps its own handling, since closing has an effect.
 
 ## 1.1.0 release candidate `15de3928`, 28 November
 
