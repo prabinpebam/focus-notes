@@ -6122,7 +6122,7 @@
     {
       "type": "SiteSection",
       "tier": "layout",
-      "description": "A section of a product site page (WP-10.1, D-174), with a stable anchor other pages link to. plain and band hold words; hero and feature are the landing page's big, centred showcases (a headline, a line, a screenshot); tile is one small tile of a grid.",
+      "description": "A section of a product site page (WP-10.1, D-174), with a stable anchor other pages link to. plain and band hold words; hero and feature are the landing page's big, centred showcases (a headline, a line, a screenshot); tile is one small tile of a grid; tileEmphasis, a tile on a warm tint, the one a reader most often needs (Help's Fix a problem, D-443).",
       "props": {
         "anchor": {
           "kind": "text",
@@ -6135,7 +6135,8 @@
             "band",
             "hero",
             "feature",
-            "tile"
+            "tile",
+            "tileEmphasis"
           ],
           "default": "plain"
         }
@@ -6159,7 +6160,8 @@
         "tone band",
         "tone hero",
         "tone feature",
-        "tone tile"
+        "tone tile",
+        "tone tileEmphasis"
       ]
     },
     {
@@ -6357,6 +6359,15 @@
           "kind": "message",
           "required": true,
           "description": "The results list's accessible name."
+        },
+        "size": {
+          "kind": "enum",
+          "values": [
+            "m",
+            "l"
+          ],
+          "default": "m",
+          "description": "m: the header's field. l: Help home's search, the column's full width and larger (D-443)."
         }
       },
       "events": {},
@@ -6371,7 +6382,8 @@
         "name": "label; results are a listbox; their count is announced politely"
       },
       "fixtures": [
-        "field"
+        "field",
+        "home"
       ]
     },
     {
@@ -7389,6 +7401,15 @@
           "kind": "boolean",
           "default": false,
           "description": "Keep the selected reading block clear and dim the rest. Choose a block with the pointer, or focus the document and use Up/Down."
+        },
+        "typeface": {
+          "kind": "enum",
+          "values": [
+            "note",
+            "help"
+          ],
+          "default": "note",
+          "description": "note: the note's content font. help: Support Help's articles in the interface's proportional face; code, keys and paths stay monospaced (D-443)."
         }
       },
       "events": {},
@@ -7403,7 +7424,8 @@
       },
       "fixtures": [
         "paragraph focus",
-        "every block"
+        "every block",
+        "help typeface"
       ]
     }
   ],

@@ -122,7 +122,7 @@ A declared state is covered by a fixture, reached by a named journey, or listed 
 | SiteThemeShowcase | primitive | `light`, `dark`, `focus` | 1 | `dark`, `focus` |
 | HelpNav | primitive | `rest`, `hover`, `focus`, `current` | 1 | `hover`, `focus` |
 | HelpToc | primitive | `rest`, `hover`, `focus` | 1 | `hover`, `focus` |
-| HelpSearch | primitive | `rest`, `focus` | 1 | `focus` |
+| HelpSearch | primitive | `rest`, `focus` | 2 | `focus` |
 | HelpLightbox | primitive | `rest`, `open` | 1 | `open` |
 | EditorSurface | host component | `empty`, `editing`, `readOnly` | 1 | `readOnly` |
 | TableControls | host component | `hidden`, `hover`, `handleHover`, `menuOpen`, `insertPoint`, `dragging`, `resizing`, `rangeSelected` | 0 | `hidden`, `handleHover` |
@@ -147,10 +147,10 @@ A declared state is covered by a fixture, reached by a named journey, or listed 
 | ReaderPage | layout | `rest` | 1 | None |
 | PrintPage | layout | `rest` | 2 | None |
 | SitePage | layout | `rest` | 3 | None |
-| SiteSection | layout | `rest` | 5 | None |
+| SiteSection | layout | `rest` | 6 | None |
 | SiteGrid | layout | `rest` | 1 | None |
 | HelpLayout | layout | `rest` | 1 | None |
-| NoteContent | block component | `rest` | 2 | None |
+| NoteContent | block component | `rest` | 3 | None |
 | SecureKeyField | compound component | `empty`, `pending`, `confirmed`, `failed` | 4 | None |
 | Trigger | compound component | `rest`, `hover`, `pressed`, `focusVisible`, `open`, `problem` | 2 | `pressed`, `focusVisible` |
 | Toolbar | compound component | `rest` | 1 | None |

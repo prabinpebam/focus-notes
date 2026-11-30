@@ -26,6 +26,10 @@ export const prose = style({
   minWidth: 0,
 });
 
+// Support Help's articles (D-443): the interface's proportional face; code keeps codeFont through its own rule.
+export const helpFace = style({ fontFamily: t.helpFont });
+globalStyle(`${helpFace} :is(h1, h2, h3, h4, h5, h6)`, { fontFamily: t.helpHeadingFont });
+
 const p = (sel: string) => `${prose} ${sel}`;
 // The paragraph gap: whole lines of the note's text, at least one (D-183).
 const blockGap = `calc(${t.blockGapLines} * ${t.lineHeight} * 1em)`;

@@ -13153,7 +13153,7 @@
     },
     "c_SiteSection": {
       "type": "object",
-      "description": "A section of a product site page (WP-10.1, D-174), with a stable anchor other pages link to. plain and band hold words; hero and feature are the landing page's big, centred showcases (a headline, a line, a screenshot); tile is one small tile of a grid.",
+      "description": "A section of a product site page (WP-10.1, D-174), with a stable anchor other pages link to. plain and band hold words; hero and feature are the landing page's big, centred showcases (a headline, a line, a screenshot); tile is one small tile of a grid; tileEmphasis, a tile on a warm tint, the one a reader most often needs (Help's Fix a problem, D-443).",
       "required": [
         "type"
       ],
@@ -13198,7 +13198,8 @@
                     "band",
                     "hero",
                     "feature",
-                    "tile"
+                    "tile",
+                    "tileEmphasis"
                   ]
                 },
                 {
@@ -13620,6 +13621,22 @@
               "anyOf": [
                 {
                   "$ref": "#/$defs/message"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "m",
+                    "l"
+                  ]
                 },
                 {
                   "$ref": "#/$defs/read"
@@ -15364,6 +15381,22 @@
               "anyOf": [
                 {
                   "type": "boolean"
+                },
+                {
+                  "$ref": "#/$defs/read"
+                },
+                {
+                  "$ref": "#/$defs/expr"
+                }
+              ]
+            },
+            "typeface": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "note",
+                    "help"
+                  ]
                 },
                 {
                   "$ref": "#/$defs/read"

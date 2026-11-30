@@ -11,6 +11,7 @@ export const contract = defineContract({
     root: { kind: "text", required: true, description: "The site's root, relative to the page, for the results' links." },
     empty: { kind: "message", required: true, description: "Said when nothing matches." },
     resultsLabel: { kind: "message", required: true, description: "The results list's accessible name." },
+    size: { kind: "enum", values: ["m", "l"], default: "m", description: "m: the header's field. l: Help home's search, the column's full width and larger (D-443)." },
   },
   events: {},
   slots: {},
@@ -18,5 +19,5 @@ export const contract = defineContract({
   tokens: "cmp.helpSearch.*",
   a11y: { pattern: "combobox", name: "label; results are a listbox; their count is announced politely" },
   uncovered: { focus: GAP.focusVisible },
-  fixtures: [{ name: "field", covers: ["rest"], props: { label: { t: "site.help.search" }, placeholder: { t: "site.help.searchPlaceholder" }, index: { get: "vm.gallery.href" }, root: { get: "vm.gallery.href" }, empty: { t: "site.help.searchEmpty" }, resultsLabel: { t: "site.help.searchResults" } } }],
+  fixtures: [{ name: "field", covers: ["rest"], props: { label: { t: "site.help.search" }, placeholder: { t: "site.help.searchPlaceholder" }, index: { get: "vm.gallery.href" }, root: { get: "vm.gallery.href" }, empty: { t: "site.help.searchEmpty" }, resultsLabel: { t: "site.help.searchResults" } } }, { name: "home", covers: ["rest"], props: { label: { t: "site.help.search" }, placeholder: { t: "site.help.searchPlaceholder" }, index: { get: "vm.gallery.href" }, root: { get: "vm.gallery.href" }, empty: { t: "site.help.searchEmpty" }, resultsLabel: { t: "site.help.searchResults" }, size: "l" } }],
 });

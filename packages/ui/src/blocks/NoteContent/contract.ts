@@ -7,6 +7,7 @@ export const contract = defineContract({
   props: {
     blocks: { kind: "list", of: "noteBlocks", required: true, description: "The note as the Markdown bridge parses it." },
     focusMode: { kind: "boolean", default: false, description: "Keep the selected reading block clear and dim the rest. Choose a block with the pointer, or focus the document and use Up/Down." },
+    typeface: { kind: "enum", values: ["note", "help"], default: "note", description: "note: the note's content font. help: Support Help's articles in the interface's proportional face; code, keys and paths stay monospaced (D-443)." },
   },
   events: {},
   slots: {},
@@ -16,5 +17,6 @@ export const contract = defineContract({
   fixtures: [
     { name: "paragraph focus", props: { blocks: { get: "vm.gallery.noteBlocks" }, focusMode: true } },
     { name: "every block", props: { blocks: { get: "vm.gallery.noteBlocks" } } },
+    { name: "help typeface", props: { blocks: { get: "vm.gallery.noteBlocks" }, typeface: "help" } },
   ],
 });

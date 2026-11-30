@@ -80,6 +80,7 @@ export function renderSite(src: SiteSource, o: SiteOptions): SiteFile[] {
     review: { planned: en.format("site.help.review.planned"), draft: en.format("site.help.review.draft"), done: en.format("site.help.review.done") },
     anchor: en.format("site.help.anchor"), copy: en.format("site.help.copy"), copied: en.format("site.help.copied"), copyFailed: en.format("site.help.copyFailed"),
     openImage: en.format("site.help.openImage"), previous: en.format("site.help.previousArticle"), next: en.format("site.help.nextArticle"),
+    allArticles: (count: number) => en.format("site.help.allArticles", { count }),
   };
   const shown = new Set(help.filter((h) => o.review || h.content.data.status !== "planned").map((h) => h.id));
   // The navigation's order (D-443): sections as the home lists them, articles as each section page lists them.

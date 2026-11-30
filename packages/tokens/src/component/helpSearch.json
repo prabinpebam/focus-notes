@@ -90,6 +90,15 @@
         "$type": "dimension",
         "$value": "{space.scale.xl}"
       },
+      "largePadding": {
+        "$type": "dimension",
+        "$value": "{space.insetMd}",
+        "$description": "The home's search (D-443): a bigger field, the page's first action."
+      },
+      "largeSize": {
+        "$type": "dimension",
+        "$value": "{font.uiLead}"
+      },
       "edge": {
         "$type": "dimension",
         "$value": "{border.hairline}"

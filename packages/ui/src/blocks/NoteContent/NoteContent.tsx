@@ -14,6 +14,8 @@ export interface NoteContentProps {
   blocks: readonly BlockNode[];
   id?: string;
   focusMode?: boolean;
+  /** note: the note's own content font. help: Support Help's proportional face (D-443). */
+  typeface?: "note" | "help";
 }
 
 /**
@@ -21,10 +23,10 @@ export interface NoteContentProps {
  * rules, inline marks, and unknown syntax kept verbatim (EXT-05), read-only. Text is always text: a
  * note's HTML is never parsed, and a link without a safe address (the publisher checks it) is plain text.
  */
-export function NoteContent({ blocks, id, focusMode = false }: NoteContentProps) {
+export function NoteContent({ blocks, id, focusMode = false, typeface = "note" }: NoteContentProps) {
   const base = useId();
   const [active, setActive] = useState(0);
-  return <div id={id} className={s.prose} tabIndex={focusMode ? 0 : undefined}
+  return <div id={id} className={typeface === "help" ? `${s.prose} ${s.helpFace}` : s.prose} tabIndex={focusMode ? 0 : undefined}
     onPointerDown={focusMode ? event => {
       let target = event.target instanceof HTMLElement ? event.target : undefined;
       while (target && target.parentElement !== event.currentTarget) target = target.parentElement ?? undefined;

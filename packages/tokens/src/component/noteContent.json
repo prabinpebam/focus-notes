@@ -13,6 +13,8 @@
   "helpFocusRing": {"$type":"color","$value":"{color.focusRing}"},
   "helpFocusWidth": {"$type":"dimension","$value":"{border.focus}"},
   "helpShown": { "$type": "number", "$value": "{opacity.full}", "$description": "Support Help's heading link and Copy (D-443): fully shown on focus or hover." },
+  "helpFont": { "$type": "fontFamily", "$value": "{font.ui}", "$description": "Support Help's articles (D-443): body, lists and tables in the interface's proportional face; code, keys and paths stay in codeFont." },
+  "helpHeadingFont": { "$type": "fontFamily", "$value": "{font.ui}", "$description": "Support Help's article headings, in the same face as its body and navigation (D-443)." },
   "helpEdge": { "$type": "dimension", "$value": "{border.hairline}" },
   "focusDim": { "$type": "number", "$value": "{focus.dimOpacity}" },
   "$description": "The block components (WP-5.1): note content on published pages, aliasing the same semantic tokens as the editor surface so a note reads the same in both (DD-CMP-04).",

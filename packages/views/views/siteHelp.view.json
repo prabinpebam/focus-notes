@@ -62,25 +62,32 @@
       ],
       "search": [
         {
-          "type": "HelpSearch",
-          "props": {
-            "label": {
-              "t": "site.help.search"
-            },
-            "placeholder": {
-              "t": "site.help.searchPlaceholder"
-            },
-            "index": {
-              "get": "vm.siteHelp.searchIndex"
-            },
-            "root": {
-              "get": "vm.siteHelp.root"
-            },
-            "empty": {
-              "t": "site.help.searchEmpty"
-            },
-            "resultsLabel": {
-              "t": "site.help.searchResults"
+          "switch": {
+            "get": "vm.siteHelp.isHome"
+          },
+          "cases": {
+            "false": {
+              "type": "HelpSearch",
+              "props": {
+                "label": {
+                  "t": "site.help.search"
+                },
+                "placeholder": {
+                  "t": "site.help.searchPlaceholder"
+                },
+                "index": {
+                  "get": "vm.siteHelp.searchIndex"
+                },
+                "root": {
+                  "get": "vm.siteHelp.root"
+                },
+                "empty": {
+                  "t": "site.help.searchEmpty"
+                },
+                "resultsLabel": {
+                  "t": "site.help.searchResults"
+                }
+              }
             }
           }
         }
@@ -212,41 +219,182 @@
     },
     "children": [
       {
-        "type": "NoteContent",
-        "props": {
-          "blocks": {
-            "get": "vm.siteHelp.title"
-          }
-        }
-      },
-      {
-        "type": "NoteContent",
-        "props": {
-          "blocks": {
-            "get": "vm.siteHelp.crumbs"
-          }
-        }
-      },
-      {
         "switch": {
           "get": "vm.siteHelp.hasReview"
         },
         "cases": {
           "true": {
-            "type": "SiteSection",
+            "type": "Text",
             "props": {
-              "tone": "band"
+              "value": {
+                "get": "vm.siteHelp.review"
+              },
+              "role": "caption",
+              "tone": "muted",
+              "lines": "one"
+            }
+          }
+        }
+      },
+      {
+        "type": "NoteContent",
+        "props": {
+          "blocks": {
+            "get": "vm.siteHelp.title"
+          },
+          "typeface": "help"
+        }
+      },
+      {
+        "switch": {
+          "get": "vm.siteHelp.isHome"
+        },
+        "cases": {
+          "true": {
+            "type": "Stack",
+            "props": {
+              "gap": "stackGroup"
             },
             "children": [
               {
                 "type": "NoteContent",
                 "props": {
                   "blocks": {
-                    "get": "vm.siteHelp.review"
-                  }
+                    "get": "vm.siteHelp.intro"
+                  },
+                  "typeface": "help"
                 }
+              },
+              {
+                "type": "HelpSearch",
+                "props": {
+                  "label": {
+                    "t": "site.help.search"
+                  },
+                  "placeholder": {
+                    "t": "site.help.searchPlaceholder"
+                  },
+                  "index": {
+                    "get": "vm.siteHelp.searchIndex"
+                  },
+                  "root": {
+                    "get": "vm.siteHelp.root"
+                  },
+                  "empty": {
+                    "t": "site.help.searchEmpty"
+                  },
+                  "resultsLabel": {
+                    "t": "site.help.searchResults"
+                  },
+                  "size": "l"
+                }
+              },
+              {
+                "type": "SiteGrid",
+                "children": [
+                  {
+                    "each": {
+                      "get": "vm.siteHelp.cards"
+                    },
+                    "as": "card",
+                    "key": "card.id",
+                    "empty": {
+                      "type": "Text",
+                      "props": {
+                        "value": {
+                          "t": "site.help.noArticles"
+                        },
+                        "tone": "muted"
+                      }
+                    },
+                    "render": {
+                      "type": "SiteSection",
+                      "props": {
+                        "tone": {
+                          "get": "card.tone"
+                        }
+                      },
+                      "children": [
+                        {
+                          "type": "SiteText",
+                          "props": {
+                            "value": {
+                              "get": "card.title"
+                            },
+                            "as": "h2",
+                            "look": "tile"
+                          }
+                        },
+                        {
+                          "type": "Text",
+                          "props": {
+                            "value": {
+                              "get": "card.line"
+                            },
+                            "tone": "muted"
+                          }
+                        },
+                        {
+                          "type": "Stack",
+                          "props": {
+                            "gap": "stackItem"
+                          },
+                          "children": [
+                            {
+                              "each": {
+                                "get": "card.articles"
+                              },
+                              "as": "article",
+                              "key": "article.id",
+                              "empty": {
+                                "type": "Text",
+                                "props": {
+                                  "value": {
+                                    "t": "site.help.noArticles"
+                                  },
+                                  "tone": "muted"
+                                }
+                              },
+                              "render": {
+                                "type": "SiteLink",
+                                "props": {
+                                  "label": {
+                                    "get": "article.label"
+                                  },
+                                  "href": {
+                                    "get": "article.href"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "SiteLink",
+                              "props": {
+                                "label": {
+                                  "get": "card.all"
+                                },
+                                "href": {
+                                  "get": "card.href"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
+          },
+          "false": {
+            "type": "NoteContent",
+            "props": {
+              "blocks": {
+                "get": "vm.siteHelp.crumbs"
+              },
+              "typeface": "help"
+            }
           }
         }
       },
@@ -266,7 +414,8 @@
                 "props": {
                   "blocks": {
                     "get": "vm.siteHelp.summary"
-                  }
+                  },
+                  "typeface": "help"
                 }
               }
             ]
@@ -278,7 +427,8 @@
         "props": {
           "blocks": {
             "get": "vm.siteHelp.body"
-          }
+          },
+          "typeface": "help"
         }
       },
       {
@@ -286,7 +436,8 @@
         "props": {
           "blocks": {
             "get": "vm.siteHelp.pager"
-          }
+          },
+          "typeface": "help"
         }
       }
     ]

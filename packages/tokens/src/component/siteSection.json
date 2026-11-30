@@ -10,5 +10,6 @@
   "tileRadius": { "$type": "dimension", "$value": "{radius.sheet}" },
   "tilePadding": { "$type": "dimension", "$value": "{space.insetMd}" },
   "tileGap": { "$type": "dimension", "$value": "{space.inlineItem}" },
-  "tile": { "$type": "color", "$value": "{color.surface}" }
+  "tile": { "$type": "color", "$value": "{color.surface}" },
+  "tileEmphasis": { "$type": "color", "$value": "{color.warningMuted}", "$description": "The one tile a reader most often needs, Help's Fix a problem, on the warm tint problems use (D-443): a fill, never a stripe. The accent's tint fails 4.5:1 for links on it." }
 } } }

@@ -148,6 +148,8 @@ export interface HelpPageOptions {
     help: string; separator: string; review: Record<"planned" | "draft" | "done", string>;
     /** D-443: a heading's link to itself, a code block's Copy and its states, a screenshot's full-size viewer, and previous/next. */
     anchor?: string; copy?: string; copied?: string; copyFailed?: string; openImage?: string; previous?: string; next?: string;
+    /** The home's cards (D-443): the link to a whole section, by its number of articles. */
+    allArticles?: (count: number) => string;
   };
   /** Whether a help page is on the site: a link to one that isn't (an article not written yet) keeps its words, unlinked. */
   exists?: (id: string) => boolean;
@@ -161,12 +163,18 @@ export interface HelpPageOptions {
  */
 /** A help page (`vm.siteHelp`, D-442): its title, breadcrumbs, the review banner and TL;DR as filled bands (never a one-sided rule), and the body. */
 export interface HelpPageModel extends Record<string, unknown> {
-  title: PMNode[]; crumbs: PMNode[]; hasReview: boolean; review: PMNode[]; hasSummary: boolean; summary: PMNode[]; body: PMNode[]; pager: PMNode[];
+  title: PMNode[]; crumbs: PMNode[]; hasReview: boolean; review: string; hasSummary: boolean; summary: PMNode[]; body: PMNode[]; pager: PMNode[];
   /** The navigation (sections at level 0, their articles at 1) and On this page (headings at 2 and 3), D-443. */
   nav: HelpLinkModel[]; toc: HelpLinkModel[];
   /** The search index and the site's root, relative to the page. */
   searchIndex: string; root: string;
+  /** Help home (D-443): the search as the page's first action, then a card per section instead of the home's table. */
+  isHome: boolean; intro: PMNode[]; cards: HelpCardModel[];
 }
+/** A section's card on Help home: its title, its one line (the home table's second column), its first three articles, and a link to all of them. */
+export interface HelpCardModel { id: string; title: string; line: string; href: string; tone: "tile" | "tileEmphasis"; articles: { id: string; label: string; href: string }[]; all: string }
+/** The section a reader most often comes for, emphasised on Help home. */
+const HELP_EMPHASIS = "fix-a-problem";
 export interface HelpLinkModel { id: string; label: string; href: string; level: number; current?: boolean; open?: boolean }
 /** Help's sections in order, each with its articles in order (D-443): from the home's and the section pages' links. */
 export interface HelpOutline { sections: { id: string; title: string; articles: { id: string; title: string }[] }[] }
@@ -213,11 +221,27 @@ export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel
     type: "paragraph",
     content: [text(o.labels.help, up), ...(o.section ? [text(o.labels.separator), text(o.section.title, `${up}${o.section.id}/`)] : [])],
   }];
-  const review: PMNode[] = o.review && o.review !== "section" ? [paragraph(o.labels.review[o.review])] : [];
+  const review = o.review && o.review !== "section" ? o.labels.review[o.review] : "";
   // The TL;DR: the first quote that starts with it, shown in its own band.
   const body = c.body.map(fix);
   const at = body.findIndex((b) => b.type === "blockquote" && /^TL;DR\./.test(plain(b.content?.[0]?.content).trim()));
   const summary = at >= 0 ? body.splice(at, 1)[0]!.content ?? [] : [];
+  // Help home (D-443): its table of sections becomes the cards; each row's second cell is its card's line.
+  const isHome = o.id === "index" && (o.outline?.sections.length ?? 0) > 0;
+  const lines = new Map<string, string>();
+  let intro: PMNode[] = [];
+  if (isHome) {
+    const t = body.findIndex((b) => b.type === "table");
+    if (t >= 0) {
+      intro = body.splice(0, t);
+      for (const row of body[0]!.content ?? []) {
+        const [first, second] = row.content ?? [];
+        const href = JSON.stringify(first ?? {}).match(/"href":"(?:\.\.\/)?([a-z0-9]+(?:-[a-z0-9]+)*)\//)?.[1];
+        if (href && second) lines.set(href, plain(second.content?.flatMap((p) => p.content ?? []) ?? []).trim());
+      }
+      body.splice(0, 1);
+    }
+  }
   const rel = (id: string) => `${up}${id === "index" ? "" : `${id}/`}`;
   const nav: HelpLinkModel[] = (o.outline?.sections ?? []).flatMap((sec) => {
     const open = sec.id === o.id || sec.articles.some((a) => a.id === o.id);
@@ -235,7 +259,18 @@ export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel
     ...(here > 0 && o.labels.previous ? [{ type: "paragraph", content: [text(`${o.labels.previous}: `), text(order[here - 1]!.label, order[here - 1]!.href)] }] : []),
     ...(here < order.length - 1 && o.labels.next ? [{ type: "paragraph", content: [text(`${o.labels.next}: `), text(order[here + 1]!.label, order[here + 1]!.href)] }] : []),
   ];
-  return { title: c.title, crumbs, hasReview: review.length > 0, review, hasSummary: summary.length > 0, summary, body, pager, nav, toc, searchIndex: `${up}search-index.json`, root: `${up}../` };
+  const cards: HelpCardModel[] = isHome ? o.outline!.sections.map((sec) => {
+    const articles = sec.articles.filter((a) => !o.exists || o.exists(a.id));
+    return {
+      id: sec.id, title: sec.title, line: lines.get(sec.id) ?? "", href: rel(sec.id), tone: sec.id === HELP_EMPHASIS ? "tileEmphasis" : "tile",
+      articles: articles.slice(0, 3).map((a) => ({ id: a.id, label: a.title, href: rel(a.id) })),
+      all: o.labels.allArticles?.(articles.length) ?? String(articles.length),
+    };
+  }) : [];
+  return {
+    title: c.title, crumbs, hasReview: review.length > 0, review, hasSummary: summary.length > 0 && !isHome, summary, body, pager, nav, toc,
+    searchIndex: `${up}search-index.json`, root: `${up}../`, isHome, intro, cards,
+  };
 }
 
 /**
@@ -327,8 +362,12 @@ export const SITE_VIEW_MODELS = [
     .concat([["currentDemo", { type: "boolean" }]]))),
   vm("vm.sitePage", { title: BLOCKS, body: BLOCKS }),
   vm("vm.siteHelp", {
-    title: BLOCKS, crumbs: BLOCKS, hasReview: { type: "boolean" }, review: BLOCKS, hasSummary: { type: "boolean" }, summary: BLOCKS, body: BLOCKS, pager: BLOCKS,
-    nav: HELP_LINKS, toc: HELP_LINKS, searchIndex: { type: "string" }, root: { type: "string" },
+    title: BLOCKS, crumbs: BLOCKS, hasReview: { type: "boolean" }, review: { type: "string" }, hasSummary: { type: "boolean" }, summary: BLOCKS, body: BLOCKS, pager: BLOCKS,
+    nav: HELP_LINKS, toc: HELP_LINKS, searchIndex: { type: "string" }, root: { type: "string" }, isHome: { type: "boolean" }, intro: BLOCKS,
+    cards: { type: "array", items: { type: "object", properties: {
+      id: { type: "string" }, title: { type: "string" }, line: { type: "string" }, href: { type: "string" }, tone: { type: "string", enum: ["tile", "tileEmphasis"] }, all: { type: "string" },
+      articles: { type: "array", items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, href: { type: "string" } } } },
+    } } },
   }),
   vm("vm.siteLanding", {
     heroAnchor: { type: "string" },

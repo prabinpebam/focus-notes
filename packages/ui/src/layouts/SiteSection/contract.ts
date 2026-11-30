@@ -1,11 +1,11 @@
 import { defineContract } from "../../contract.ts";
 
-export const TONES = ["plain", "band", "hero", "feature", "tile"] as const;
+export const TONES = ["plain", "band", "hero", "feature", "tile", "tileEmphasis"] as const;
 
 export const contract = defineContract({
   type: "SiteSection",
   tier: "layout",
-  description: "A section of a product site page (WP-10.1, D-174), with a stable anchor other pages link to. plain and band hold words; hero and feature are the landing page's big, centred showcases (a headline, a line, a screenshot); tile is one small tile of a grid.",
+  description: "A section of a product site page (WP-10.1, D-174), with a stable anchor other pages link to. plain and band hold words; hero and feature are the landing page's big, centred showcases (a headline, a line, a screenshot); tile is one small tile of a grid; tileEmphasis, a tile on a warm tint, the one a reader most often needs (Help's Fix a problem, D-443).",
   props: {
     anchor: { kind: "text", description: "The section's stable anchor (its element ID); a tile has none." },
     tone: { kind: "enum", values: TONES, default: "plain" },

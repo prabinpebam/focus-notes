@@ -9,15 +9,17 @@ export interface HelpSearchProps {
   root: string;
   empty: string;
   resultsLabel: string;
+  /** m: in the header. l: the home's search, the page's first action. */
+  size?: "m" | "l";
 }
 
 /**
  * Support Help's search (D-443, HLP-09): a combobox whose results the site's own script lists as you
  * type, from an index built with the site; no other site is asked. "/" moves to it.
  */
-export function HelpSearch({ label, placeholder, index, root, empty, resultsLabel }: HelpSearchProps) {
+export function HelpSearch({ label, placeholder, index, root, empty, resultsLabel, size = "m" }: HelpSearchProps) {
   return (
-    <div className={s.root} role="search" data-help-search="" data-index={index} data-root={root} data-empty={empty}>
+    <div className={`${s.root} ${s.size[size]}`} role="search" data-help-search="" data-index={index} data-root={root} data-empty={empty}>
       <input
         id="help-search" className={s.field} type="search" role="combobox" aria-label={label} placeholder={placeholder}
         aria-autocomplete="list" aria-expanded="false" aria-controls="help-search-results" autoComplete="off" spellCheck={false}

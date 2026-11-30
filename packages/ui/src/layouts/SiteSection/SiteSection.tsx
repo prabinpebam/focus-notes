@@ -3,7 +3,7 @@ import * as s from "./SiteSection.css.ts";
 
 export interface SiteSectionProps {
   anchor?: string;
-  tone?: "plain" | "band" | "hero" | "feature" | "tile";
+  tone?: "plain" | "band" | "hero" | "feature" | "tile" | "tileEmphasis";
   children?: ReactNode;
 }
 
