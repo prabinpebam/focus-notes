@@ -19,10 +19,10 @@ What to do when a note someone shared with you won't open in the browser.
 | *You're offline. Try again when you're back online.* | [You're offline](#offline) |
 | *The private notes on this site couldn't be opened right now.* | [Try again in a moment](#unavailable) |
 
-<figure class="slate-figure" data-scene="help-reader-wrong-code">
+<figure class="slate-figure" data-scene="help-problem-reader-wrong-code">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/help-reader-wrong-code-dark.png">
-    <img src="media/help-reader-wrong-code-light.png" alt="The share page in a browser asking for an access code, with That didn't open anything. Check the access code or link and try again under the field.">
+    <source media="(prefers-color-scheme: dark)" srcset="media/help-problem-reader-wrong-code-dark.png">
+    <img src="media/help-problem-reader-wrong-code-light.png" alt="The share page in a browser asking for an access code, with That didn't open anything. Check the access code or link and try again under the field.">
   </picture>
   <figcaption>The page asks for the one access code you were sent.</figcaption>
 </figure>

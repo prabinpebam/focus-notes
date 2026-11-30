@@ -905,6 +905,132 @@
       "group": "Help"
     },
     {
+      "path": "help/download-warning.md",
+      "title": "Windows warns about the download",
+      "order": 56.20,
+      "icon": "gpp_maybe",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/git-missing.md",
+      "title": "Git isn't installed or is too old",
+      "order": 56.21,
+      "icon": "terminal",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/cant-sign-in.md",
+      "title": "Can't sign in to GitHub",
+      "order": 56.22,
+      "icon": "login",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/project-setup-stopped.md",
+      "title": "Making or opening a project stopped",
+      "order": 56.23,
+      "icon": "error",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/folder-already-in-use.md",
+      "title": "That folder already has other files",
+      "order": 56.24,
+      "icon": "folder_off",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/couldnt-save.md",
+      "title": "A note couldn't be saved",
+      "order": 56.25,
+      "icon": "save",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/couldnt-back-up.md",
+      "title": "Couldn't back up to GitHub",
+      "order": 56.26,
+      "icon": "cloud_off",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/notes-folder-missing.md",
+      "title": "My notes folder is missing or moved",
+      "order": 56.27,
+      "icon": "folder_off",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/file-action-failed.md",
+      "title": "A note or folder couldn't be moved",
+      "order": 56.28,
+      "icon": "drive_file_move",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/sharing-stopped.md",
+      "title": "Sharing or an invitation didn't work",
+      "order": 56.29,
+      "icon": "share",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/publishing-stopped.md",
+      "title": "A published page isn't live",
+      "order": 56.30,
+      "icon": "public_off",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/share-link-wont-open.md",
+      "title": "A share link or code won't open",
+      "order": 56.31,
+      "icon": "link_off",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/ai-service-problem.md",
+      "title": "The AI service isn't working",
+      "order": 56.32,
+      "icon": "smart_toy",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/delete-project-stopped.md",
+      "title": "Deleting a project stopped",
+      "order": 56.33,
+      "icon": "delete_forever",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
       "path": "help/reference.md",
       "title": "Reference",
       "order": 57,

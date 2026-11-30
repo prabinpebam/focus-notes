@@ -46,11 +46,28 @@ Use any of these:
   <figcaption>The issue's number links to it on GitHub.</figcaption>
 </figure>
 
-## If something goes wrong
+<h2 id="if-sending-fails">If sending fails</h2>
 
-- **GitHub says your sign-in can't open issues there:** some sign-ins only cover your own repositories. Choose **Continue on GitHub** instead.
-- **You're offline:** your title and details are kept. Send it when you're back online.
-- **GitHub asks you to wait:** you've sent several in a short time. Wait a few minutes, then send again.
+Your title and details are always kept.
+
+| You see | Do this |
+| --- | --- |
+| *Couldn't reach GitHub. Your feedback is still here.* | Reconnect, then choose **Send** again. |
+| *Your GitHub sign-in has expired.* · *You're signed out of GitHub. Continue there instead.* | Choose **Continue on GitHub**, or [sign in again](connect-github.md#sign-in) and send. |
+| *GitHub didn't accept it from this sign-in.* | Some sign-ins only cover your own repositories. Choose **Continue on GitHub**. |
+| *Something in it can't be sent. Check the title and details.* | Shorten the title, and remove unusual characters. |
+| *It's already sending. Wait a moment.* · *Wait a few seconds, then try again.* | Wait, then send again. |
+| *That's 5 sent this hour. Continue on GitHub instead.* | Choose **Continue on GitHub**. |
+| *Couldn't make the diagnostic report* | Turn off **Attach diagnostic report** and send, or describe what you saw in the details. |
+
+<h2 id="something-didnt-finish">A panel or an action didn't finish</h2>
+
+| You see | Do this |
+| --- | --- |
+| *This panel couldn't load. Your notes are kept. Reload this panel or report the problem.* | Choose **Reload this panel**. If it happens again, report it from here. |
+| *Couldn't complete this action. Review the result, then try again.* · *Didn't finish* | Check what changed, then run the action again. |
+
+Your notes are kept in every case.
 
 ## Related
 

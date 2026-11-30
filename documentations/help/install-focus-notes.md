@@ -57,6 +57,8 @@ Microsoft Defender SmartScreen warns about apps that aren't signed or that few p
 - **To install anyway:** choose **More info**, then **Run anyway**.
 - **If your organisation blocks it:** ask whoever manages your computer. Focus Notes can't change that.
 
+More, including browser warnings: [Windows warns about the download](download-warning.md).
+
 ## Updates
 
 To update, download the newer installer from the [latest release](https://github.com/prabinpebam/focus-notes/releases/latest) and run it. Your notes and projects are kept: they live in their own folders, not in the app.

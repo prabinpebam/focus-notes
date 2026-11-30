@@ -63,6 +63,7 @@ Point to a project or a file in **Open…** and choose its pin. Pinned items sta
 
 - **The note you had open last can't be read:** Focus Notes opens your most recent note, or an empty one, and says so once. Your notes are not changed.
 - **A project in the list says its folder is missing:** see *My notes folder is missing or moved* in [Fix a problem](fix-a-problem.md).
+- **The Markdown copy couldn't be saved. Your text is kept.** Check the folder you chose, then **Save as Markdown…** again.
 - **A project or file won't open:** see *Making or opening a project stopped* in [Fix a problem](fix-a-problem.md).
 
 ## Related

@@ -31,8 +31,8 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 | --- | --- | --- | --- | --- | --- | --- |
 | `install-focus-notes` | Install Focus Notes on Windows | how-to | Draft | UC-HELP-01, UC-SAFE-04 | — | `store-listing` (the GitHub release page, a browser capture), `first-launch` |
 | `start-a-project` | Start a project on this computer or on GitHub | getting started | Draft | UC-PROJ-01, UC-SETUP-05, UC-CANVAS-01 | `project.new.problem.*` (via `project-setup-stopped`) | `new-project-name`, `new-project-where`, `new-project-look`, `new-project-review`, `new-project-progress`, `project-first-note` |
-| `connect-github` | Connect your GitHub account | how-to | Draft | UC-SETUP-01, UC-SETUP-03 | — | `settings-account-signed-out`, `sign-in-device-code`, `settings-account-signed-in` |
-| `open-a-project-or-file` | Open a project, a recent file or a file on its own | how-to | Draft | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | — | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
+| `connect-github` | Connect your GitHub account | how-to | Draft | UC-SETUP-01, UC-SETUP-03 | `toast.signOutFailed` | `settings-account-signed-out`, `sign-in-device-code`, `settings-account-signed-in` |
+| `open-a-project-or-file` | Open a project, a recent file or a file on its own | how-to | Draft | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | `file.settings.copyFailed` | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
 | `is-focus-notes-right-for-me` | Is Focus Notes right for me? | FAQ | Draft | UC-HELP-01, UC-OWN-01 | — | `hero-note` |
 
 <h3 id="plan-write">Write</h3>
@@ -44,7 +44,7 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 | `make-tables` | Make and edit tables | how-to | Planned | UC-TABLE-01, UC-TABLE-03, UC-TABLE-05, UC-TABLE-06, UC-TABLE-08 | `table.*` | `table-edit`, `table-menu` |
 | `add-images` | Add, edit and describe images | how-to | Draft | UC-IMG-01, UC-IMG-02, UC-IMG-03, UC-IMG-05, UC-BLOCK-04 | `image.*` | `image-in-note`, `image-menu`, `image-edit`, `image-caption-ai` |
 | `find-and-replace` | Find and replace, in one note or all notes | how-to | Draft | UC-FIND-02, UC-FIND-04, UC-FIND-05, UC-FIND-06 | `findAll.*` | `find-in-note`, `find-all-notes` |
-| `use-actions` | Find anything and run any action with Actions | how-to | Draft | UC-ACT-01, UC-ACT-02, UC-ACT-07, UC-FIND-01, UC-FIND-03 | `actions.contentMissing` | `actions-search`, `actions-help-mode` |
+| `use-actions` | Find anything and run any action with Actions | how-to | Draft | UC-ACT-01, UC-ACT-02, UC-ACT-07, UC-FIND-01, UC-FIND-03 | `actions.contentMissing`, `spotlight.reason.*`, `actions.reason.*`, `spotlight.copyFailed` | `actions-search`, `actions-help-mode` |
 | `change-the-look` | Change the theme, font and text size | how-to | Planned | UC-THEME-01, UC-THEME-02, UC-THEME-03, UC-THEME-06, UC-THEME-08 | `colors.failing` | `theme-gallery`, `settings-appearance`, `themes-light`, `themes-dark` |
 | `customize-the-toolbar` | Choose the actions on your toolbar | how-to | Planned | UC-CANVAS-05 | `toolbar.customize.*` | `toolbar-customize` |
 | `rewrite-with-ai` | Rewrite selected text with AI | how-to | Draft | UC-RWR-01, UC-RWR-02, UC-RWR-07, UC-RWR-10, UC-RWR-12, HLP-10 | `rewrite.error.*` | `rewrite-prompt`, `rewrite-result` |
@@ -60,7 +60,7 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 | `restore-a-deleted-note` | Get a deleted note back | how-to | Planned | UC-FILE-09 | `deleted.failed`, `files.restoreFailed` | `recently-deleted` |
 | `see-earlier-versions` | See and restore an earlier version of a note | how-to | Planned | UC-SAFE-05 | `history.*` | `history-list`, `history-compare` |
 | `import-notes` | Bring files from other apps into a project | how-to | Planned | UC-FILE-11 | `files.importFailed`, `quick.import.*` | `import-picker` |
-| `manage-projects` | Change, remove or delete a project | how-to | Planned | UC-PROJ-04, UC-PROJ-06, UC-PROJ-12, UC-PROJ-13 | `project.delete.problem.*` (via `delete-project-stopped`) | `settings-project`, `delete-project-review`, `delete-project-done` |
+| `manage-projects` | Change, remove or delete a project | how-to | Planned | UC-PROJ-04, UC-PROJ-06, UC-PROJ-12, UC-PROJ-13 | `project.delete.problem.*` (via `delete-project-stopped`), `project.settings.upload*` | `settings-project`, `delete-project-review`, `delete-project-done` |
 
 <h3 id="plan-save">Save and back up</h3>
 
@@ -91,28 +91,28 @@ Each article starts from the message's exact words, gives the causes in order of
 
 | ID | Article | Status | Traces | Fixes (message families) | Scenes |
 | --- | --- | --- | --- | --- | --- |
-| `git-missing` | Git isn't installed or is too old | Planned | UC-HELP-05, UC-SETUP-02 | `firstRun.git.missing`, `diagnostics.git.*`, `project.home.offline.noGit` | `problem-git-missing` |
-| `cant-sign-in` | Can't sign in to GitHub, or the code doesn't appear | Planned | UC-HELP-05, UC-SETUP-01 | `firstRun.signIn.problem.*`, `firstRun.signIn.tokenProblem.*`, `firstRun.connect.*`, `account.loginProblem`, `setup.problem.signedOut`, `setup.problem.auth` | `problem-sign-in-expired`, `problem-helper-off` |
-| `couldnt-back-up` | Couldn't back up to GitHub | Planned | UC-HELP-05, UC-SAFE-03, UC-SAFE-10 | `sync.problem.*`, `trigger.syncProblem`, `account.syncProblem`, `commit.*` | `problem-backup-auth`, `problem-backup-locked` |
-| `couldnt-save` | A note couldn't be saved | Planned | UC-HELP-05, UC-SAFE-01 | `toast.saveFailed`, `trigger.saveProblem`, `save.state.error`, `quick.saveFailed`, `held.failed` | `problem-save-failed` |
-| `project-setup-stopped` | Making or opening a project stopped | Planned | UC-HELP-05, UC-PROJ-01 | `setup.problem.*` (except the folder and sign-in ones), `project.new.*`, `project.open.*`, `project.github.*`, `project.launch.*`, `firstRun.workspace.*` | `problem-setup-stopped` |
-| `folder-already-in-use` | That folder already has other files | Planned | UC-HELP-05, UC-OWN-02 | `setup.problem.folderTaken`, `setup.problem.linkedElsewhere`, `firstRun.workspace.problem.folderTaken`, `firstRun.workspace.problem.notGit`, `firstRun.workspace.problem.notWorkspace` | `problem-folder-taken` |
-| `notes-folder-missing` | My notes folder is missing or moved | Planned | UC-HELP-05, UC-SAFE-08, UC-SAFE-09 | `recover.*`, `project.launch.missing`, `project.launch.missingNote` | `recover-folder-missing` |
-| `sharing-stopped` | Sharing or an invitation didn't work | Planned | UC-HELP-05, UC-SHARE-08, UC-SHARE-09 | `sharing.setup.problem.*`, `sharing.invite.*`, `sharing.sharesUpdate.failed`, `share.progress.*` | `problem-sharing-setup` |
-| `publishing-stopped` | A published page isn't live | Planned | UC-HELP-05, UC-SHARE-02 | `sharing.publish.problem.*`, `sharing.publish.follow*`, `site.problem.*`, `files.makePublicFailed`, `files.makePrivateFailed`, `webExport.failed` | `problem-publish-refused`, `files-live-failed` |
-| `share-link-wont-open` | A share link or code won't open | Planned | UC-HELP-05, UC-READ-02 | `share.reader.error*`, `unlock.error.*` | `reader-wrong-code` |
-| `ai-service-problem` | The AI service isn't working | Planned (WP-AI.9) | UC-HELP-05, UC-RWR-05, HLP-10 | `ai.error.*`, `ai.test.*`, `ai.key.error`, `ai.scan.*`, `image.ai.failed` | `settings-ai-test-failed`, `rewrite-error` |
-| `delete-project-stopped` | Deleting a project stopped | Planned | UC-HELP-05, UC-PROJ-13 | `project.delete.problem.*`, `project.delete.step.*`, `project.delete.exportFailed`, `remove.failed` | `problem-delete-not-admin` |
-| `file-action-failed` | A note or folder couldn't be moved, renamed or opened | Planned | UC-HELP-05, UC-FILE-06, UC-FILE-07 | `files.*Failed`, `files.nameError.*`, `files.deleting.*`, `files.live.*`, `image.*` save and copy failures, `toast.*Failed` for files | `problem-name-taken` |
-| `download-warning` | Windows warns about the download | Planned | UC-HELP-05, UC-HELP-01 | — (before the app runs) | — (a Windows dialog; never captured from the screen) |
-| `report-a-problem` | Report a problem or suggest an idea | Draft | UC-SAFE-07 | `feedback.problem.*`, `diagnostics.failed` | `feedback-problem`, `feedback-sent` |
+| `git-missing` | Git isn't installed or is too old | Draft | UC-HELP-05, UC-SETUP-02 | `firstRun.git.missing`, `diagnostics.git.*`, `project.home.offline.noGit` | `problem-git-missing` |
+| `cant-sign-in` | Can't sign in to GitHub, or the code doesn't appear | Draft | UC-HELP-05, UC-SETUP-01 | `firstRun.signIn.problem.*`, `firstRun.signIn.tokenProblem.*`, `firstRun.connect.*`, `account.loginProblem`, `setup.problem.signedOut`, `setup.problem.auth` | `problem-sign-in-expired`, `problem-helper-off` |
+| `couldnt-back-up` | Couldn't back up to GitHub | Draft | UC-HELP-05, UC-SAFE-03, UC-SAFE-10 | `sync.problem.*`, `trigger.syncProblem`, `account.syncProblem`, `commit.*` | `problem-backup-auth` |
+| `couldnt-save` | A note couldn't be saved | Draft | UC-HELP-05, UC-SAFE-01 | `toast.saveFailed`, `trigger.saveProblem`, `save.state.error`, `quick.saveFailed`, `held.failed` | `problem-save-failed` |
+| `project-setup-stopped` | Making or opening a project stopped | Draft | UC-HELP-05, UC-PROJ-01 | `setup.problem.*` (except the folder and sign-in ones), `project.new.*`, `project.open.*`, `project.github.*`, `project.launch.*`, `firstRun.workspace.*` | `problem-setup-stopped` |
+| `folder-already-in-use` | That folder already has other files | Draft | UC-HELP-05, UC-OWN-02 | `setup.problem.folderTaken`, `setup.problem.linkedElsewhere`, `firstRun.workspace.problem.folderTaken`, `firstRun.workspace.problem.notGit`, `firstRun.workspace.problem.notWorkspace` | `problem-folder-taken` |
+| `notes-folder-missing` | My notes folder is missing or moved | Draft | UC-HELP-05, UC-SAFE-08, UC-SAFE-09 | `recover.*`, `project.launch.missing`, `project.launch.missingNote` | `problem-folder-missing` |
+| `sharing-stopped` | Sharing or an invitation didn't work | Draft | UC-HELP-05, UC-SHARE-08, UC-SHARE-09 | `sharing.setup.problem.*`, `sharing.invite.*`, `sharing.sharesUpdate.failed`, `share.progress.*` | `problem-sharing-setup` |
+| `publishing-stopped` | A published page isn't live | Draft | UC-HELP-05, UC-SHARE-02 | `sharing.publish.problem.*`, `sharing.publish.follow*`, `site.problem.*`, `files.makePublicFailed`, `files.makePrivateFailed`, `webExport.failed` | `problem-publish-refused` |
+| `share-link-wont-open` | A share link or code won't open | Draft | UC-HELP-05, UC-READ-02 | `share.reader.error*`, `unlock.error.*` | `problem-reader-wrong-code` |
+| `ai-service-problem` | The AI service isn't working | Draft (WP-AI.9) | UC-HELP-05, UC-RWR-05, HLP-10 | `ai.error.*`, `ai.test.*`, `ai.key.error`, `ai.scan.*`, `image.ai.failed` | `problem-ai-test-failed` |
+| `delete-project-stopped` | Deleting a project stopped | Draft | UC-HELP-05, UC-PROJ-13 | `project.delete.problem.*`, `project.delete.step.*`, `project.delete.exportFailed`, `remove.failed`, `toast.cleanupFailed`, `toast.workspaceUpdateFailed` | `problem-delete-not-admin` |
+| `file-action-failed` | A note or folder couldn't be moved, renamed or opened | Draft | UC-HELP-05, UC-FILE-06, UC-FILE-07 | `files.*Failed`, `files.nameError.*`, `files.reason.*`, `files.deleting.*`, `image.*` read, save, copy and edit failures, `toast.reveal*`, `toast.copy*`, `toast.exportFailed`, `toast.importFailed`, `format.link.copyFailed` | `problem-name-taken` |
+| `download-warning` | Windows warns about the download | Draft | UC-HELP-05, UC-HELP-01 | — (before the app runs) | — (a Windows dialog; never captured from the screen) |
+| `report-a-problem` | Report a problem or suggest an idea | Draft | UC-SAFE-07 | `feedback.problem.*`, `diagnostics.failed`, `app.viewFailed`, `task.failed`, `toast.actionFailed` | `feedback-problem`, `feedback-sent` |
 
 <h3 id="plan-reference">Reference</h3>
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
 | `keyboard-shortcuts` | Keyboard shortcuts | reference | Planned | UC-KEY-01, UC-KEY-02, UC-KEY-03 | `keyboard.*` (conflicts, edit failed) | `settings-keyboard`, `keyboard-conflict` |
-| `settings-explained` | Settings explained | reference | Draft | UC-THEME-02, UC-PROJ-04, UC-SHARE-10 | `toast.settingsFailed` | one per section: `settings-account`, `settings-project`, `settings-sharing`, `settings-ai-list`, `settings-agents`, `settings-file`, `settings-appearance`, `settings-keyboard`, `settings-about` |
+| `settings-explained` | Settings explained | reference | Draft | UC-THEME-02, UC-PROJ-04, UC-SHARE-10 | `toast.settingsFailed`, `toast.previewCarryOverFailed` | one per section: `settings-account`, `settings-project`, `settings-sharing`, `settings-ai-list`, `settings-agents`, `settings-file`, `settings-appearance`, `settings-keyboard`, `settings-about` |
 | `where-files-are-kept` | Where Focus Notes keeps your files | reference | Planned | UC-OWN-01, UC-OWN-02, UC-OWN-03 | — | `files-in-explorer` |
 | `whats-new` | What's new | what's new | Planned | UC-HELP-03 | — | the release's own scenes |
 
@@ -125,7 +125,7 @@ Each article starts from the message's exact words, gives the causes in order of
 | `focus-notes-links` | Open notes with focus-notes:// links | reference | Planned | UC-AGENT-05 | — | — |
 | `edit-with-other-tools` | Edit your notes with other tools | how-to | Planned | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 16 are *Draft* (2 kept from before, 14 in the first batch) and 42 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 30 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second) and 28 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 

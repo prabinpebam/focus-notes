@@ -66,6 +66,7 @@ Open **Settings → Account** and choose **Sign out…**. Signing out removes th
 - **Install the sign-in helper** or **Turn on the sign-in helper** appears: Git's sign-in helper is missing or turned off. Follow the steps on that screen, then choose **Check for the helper app again**.
 - **The code doesn't appear, or it expired:** start again from step 1; each try gets a new code.
 - **You're offline:** connect to the internet, then try again. You can keep writing meanwhile.
+- **Couldn't sign out of GitHub. Try again.** Choose **Sign out…** again. Your notes aren't affected.
 
 For every sign-in message, see *Can't sign in to GitHub, or the code doesn't appear* in [Fix a problem](fix-a-problem.md).
 

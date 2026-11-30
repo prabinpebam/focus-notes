@@ -59,7 +59,8 @@ The version you're running, its licence, **Report a problem…** and **Send feed
 
 ## If something goes wrong
 
-- **A setting couldn't be saved:** the previous choice stays. Try again; if it keeps failing, [report a problem](report-a-problem.md).
+- **A setting couldn't be saved** (for example *Couldn't change where appearance is kept*): the previous choice stays. Try again; if it keeps failing, [report a problem](report-a-problem.md).
+- **Couldn't bring over your Preview settings:** Focus Notes tries again next time. Nothing you set is lost.
 
 ## Related
 
