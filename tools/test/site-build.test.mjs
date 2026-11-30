@@ -38,8 +38,8 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     expect(ids).toEqual(expect.arrayContaining(["index", "get-started", "fix-a-problem", "start-a-project", "couldnt-back-up", "ai-service-problem"]));
     for (const id of ids) {
       const html = await read(out, id === "index" ? "help/index.html" : `help/${id}/index.html`);
-      // A help page never links into the team's docs, not even from the footer (D-442).
-      expect(html, id).not.toMatch(/http-equiv="refresh"|<script|documentations\//);
+      // A help page never links into the team's docs, not even from the footer (D-442). Its script is D-443's, tested below.
+      expect(html, id).not.toMatch(/http-equiv="refresh"|documentations\//);
       // The TL;DR is a filled band, never a quote with a one-sided rule (the owner's rule).
       expect(html, id).not.toMatch(/<blockquote><p dir="auto"><strong>TL;DR/);
       expect(html.match(/<h1[\s>]/g), id).toHaveLength(1);
@@ -47,7 +47,7 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     const article = await read(out, "help/start-a-project/index.html");
     // Breadcrumbs to the home and the article's section, a stable anchor, and each screenshot's light and dark pair.
     expect(article).toMatch(/<a href="\.\.\/">Help<\/a> › <a href="\.\.\/get-started\/">Get started<\/a>/);
-    expect(article).toMatch(/<h2 dir="auto" id="where">Choose where to keep it<\/h2>/);
+    expect(article).toMatch(/<h2 dir="auto" id="where">Choose where to keep it<a [^>]*href="#where" aria-label="Link to this section"[^>]*>#<\/a><\/h2>/);
     expect(article).toMatch(/<section class="[^"]*"><div class="[^"]*"><p dir="auto"><strong>TL;DR\.<\/strong>/);
     expect(article).toMatch(/<picture><source media="\(prefers-color-scheme: dark\)" srcSet="\.\.\/media\/help-new-project-where-dark\.png"\/><img src="\.\.\/media\/help-new-project-where-light\.png" alt="[^"]+" width="1440" height="900"\/><\/picture>/i);
     // A production build never shows a review status or a planned stub (D-442).
@@ -68,6 +68,41 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     const files = render({ ...(await readContent(content, { review: true, plan })), help: [...(await readContent(content)).help, ...stubs] }, { assets: { css: [], fonts: [] }, review: true });
     expect(files.find((f) => f.file === "help/not-written-yet/index.html").html).toMatch(/Review build only · Planned/);
     expect(render({ ...(await readContent(content)), help: [...(await readContent(content)).help, ...stubs] }, { assets: { css: [], fonts: [] } }).some((f) => f.file === "help/not-written-yet/index.html")).toBe(false);
+  });
+
+  it("D-443: Help pages carry Help's script under a policy scoped to it; the site's other pages carry none; production has no review banner or stubs", async () => {
+    const siteUrl = "https://prabinpebam.github.io/focus-notes/";
+    const src = await readContent(content);
+    const files = renderSite(src, { assets: { css: ["site.css"], fonts: [], js: ["help.js"] }, siteUrl });
+    const pages = files.filter((f) => f.file.endsWith(".html"));
+    const helpPages = pages.filter((f) => f.file.startsWith("help/"));
+    expect(helpPages.length).toBe(help.length);
+    for (const { file, html } of helpPages) {
+      const up = "../".repeat(file.split("/").length - 1);
+      expect(html, file).toContain(`<script type="module" src="${up}assets/help.js"></script>`);
+      // On GitHub Pages 'self' is the whole account's origin: the policy names exactly the script and the index.
+      expect(html, file).toContain(`script-src ${siteUrl}assets/help.js; connect-src ${siteUrl}help/search-index.json"`);
+      expect(html, file).not.toMatch(/Review build only|'unsafe-inline'|<script(?! type="module" src="[./]*assets\/help\.js")/);
+    }
+    for (const { file, html } of pages.filter((f) => !f.file.startsWith("help/"))) {
+      expect(html, file).not.toMatch(/<script|script-src|connect-src/);
+    }
+    // The search index: every page that isn't planned, at Help's own addresses, with no review words.
+    const index = JSON.parse(files.find((f) => f.file === "help/search-index.json").html);
+    expect(index.length).toBe(help.length);
+    for (const e of index) expect(e.href, e.id).toMatch(/^help\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?$/);
+    expect(JSON.stringify(index)).not.toMatch(/Review build only/);
+    // Help home: the search first, a card per section with Fix a problem emphasised, and no table (D-443).
+    const home = helpPages.find((f) => f.file === "help/index.html").html;
+    expect(home.match(/id="help-search"/g)).toHaveLength(1);
+    expect(home).not.toMatch(/<table/);
+    expect(home).toMatch(/<h2 class="[^"]*">Fix a problem<\/h2>/);
+    expect(home).toMatch(/href="fix-a-problem\/"[^>]*>All \d+ articles</);
+    // Without the site's address (the review server), the policy falls back to 'self'.
+    const local = renderSite(src, { assets: { css: [], fonts: [], js: ["help.js"] }, review: true });
+    const reviewed = local.find((f) => f.file === "help/start-a-project/index.html").html;
+    expect(reviewed).toContain("script-src 'self'; connect-src 'self'");
+    expect(reviewed).toMatch(/Review build only · Draft/);
   });
 
   it("HLP-01, D-174: the landing page is visual first: the hero, the featured sections and the closing line, 120 words at most, every screenshot sized and described", async () => {
