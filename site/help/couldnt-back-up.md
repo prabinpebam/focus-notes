@@ -35,9 +35,9 @@ Keep writing. Focus Notes backs up when you're back online, without you doing an
 
 ## Signed out {#signed-out}
 
-GitHub stopped accepting the sign-in on this computer. Your notes stay saved here. Choose **Sign in again** on the card, or open **Settings → Account** and connect again; see [Your sign-in stopped working](../cant-sign-in/#signed-out).
+GitHub stopped accepting the sign-in on this computer. Your notes stay saved here. First a notification says *Couldn't sync: GitHub didn't accept your sign-in.* with **Retry**. Choose **Sign in again** on the card, or open **Settings → Account** and connect again; see [Your sign-in stopped working](../cant-sign-in/#signed-out).
 
-![The card Not backed up · sign in to GitHub, saying GitHub isn't accepting the sign-in on this computer. Your notes are saved here., for the folder C:\Users\Public\Documents\Notebook and maya-chen/notebook on GitHub, with Not now and Sign in again.](media/help-problem-backup-auth-light.png "Sign in again, and the waiting changes back up.")
+![The backup card open from the status, saying Not backed up · sign in to GitHub. GitHub isn't accepting the sign-in on this computer. Your notes are saved here., with Not now and Sign in again.](media/help-problem-backup-auth-light.png "Sign in again, and the waiting changes back up.")
 
 ## Changes on GitHub don't fit {#conflict}
 

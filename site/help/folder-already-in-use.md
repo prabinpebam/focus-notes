@@ -19,7 +19,7 @@ What to do when Focus Notes won't put a project in a folder you chose, or says a
 | *That folder isn't a Git repository.* · *That folder isn't a Focus Notes project.* | [It isn't a project](#not-a-project) |
 | *This project is already linked to a different private repository.* | [It's linked to another repository](#linked-elsewhere) |
 
-![First-run setup, We found your notes, saying That folder already has other files, so your notes can't go there., with Choose another folder…, Use a new folder and Back.](media/help-problem-folder-taken-light.png "Nothing in the folder was touched.")
+![We found your notes, saying That folder already has other files, so your notes can't go there., with Choose another folder…, Use a new folder and Back above the found notes.](media/help-problem-folder-taken-light.png "Nothing in the folder was touched.")
 
 ## The folder has other files {#folder-taken}
 
