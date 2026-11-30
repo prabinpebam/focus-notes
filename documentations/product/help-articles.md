@@ -71,7 +71,7 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 | `work-offline` | Keep writing offline | how-to | Draft | UC-SAFE-03, UC-SAFE-10 | `save.state.offline`, `sync.problem.offline` | `status-offline` |
 | `use-another-computer` | Use your notes on another computer | how-to | Draft | UC-SETUP-03, UC-SAFE-09 | `project.github.cloneFailed` | `open-from-github` |
 | `resolve-a-conflict` | Choose between two versions of a note | how-to | Draft | UC-SAFE-02 | `conflict.*`, `sync.problem.conflict` | `conflict-view`, `conflict-outside` |
-| `get-unsaved-work-back` | Get your words back after a crash | how-to | Planned | UC-SAFE-01 | `recovered.*`, `recoveryAlert.*` | `recovered-work` |
+| `get-unsaved-work-back` | Get your words back after a crash | how-to | Draft | UC-SAFE-01 | `recovered.*`, `recoveryAlert.*` | `recovered-work` |
 
 <h3 id="plan-share">Private notes and sharing</h3>
 
@@ -125,7 +125,7 @@ Each article starts from the message's exact words, gives the causes in order of
 | `focus-notes-links` | Open notes with focus-notes:// links | reference | Planned | UC-AGENT-05 | — | — |
 | `edit-with-other-tools` | Edit your notes with other tools | how-to | Planned | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 45 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 13 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 46 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 12 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 
