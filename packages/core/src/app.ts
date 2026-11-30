@@ -826,6 +826,7 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
       typed(value);
     },
   });
+  let appearanceSaved: Promise<unknown> = Promise.resolve();
   commands.register({
     id: "appearance.toggle",
     title: "command.appearance.toggle",
@@ -833,10 +834,14 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
     shortcut: { default: "Mod+Shift+L" },
     layer: "writer", group: "app",
     checked: (s) => resolvedScheme(s) === "dark",
-    run: async ({}, ctx) => {
+    // The window answers at once and the latest mode is saved after, in order: a toggle that waited for the
+    // save read a stale mode when pressed again before it finished, and a rapid second press was lost (DSK-09).
+    run: ({}, ctx) => {
       const mode = resolvedScheme(ctx.state) === "dark" ? "light" : "dark";
-      await persistAppState({ appearance: mode });
       ctx.update((s) => ({ ...s, appearance: { ...s.appearance, mode } }));
+      const saved = appearanceSaved.then(() => persistAppState({ appearance: store.state.appearance.mode }));
+      appearanceSaved = saved.catch(() => {});
+      return saved;
     },
   });
   for (const mode of ["system", "light", "dark"] as const) {

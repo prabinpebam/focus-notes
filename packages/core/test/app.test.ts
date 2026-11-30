@@ -175,6 +175,22 @@ describe("appearance", () => {
     expect(app.viewModels.select("vm.app", app.store.state).scheme).toBe("dark");
     expect(f.state().appearance).toBe("dark");
   });
+  it("keeps every rapid toggle while an earlier one is still saving, and saves the last (DSK-09)", async () => {
+    const f = fakeBridge();
+    const app = createApp(f.bridge, en);
+    await app.start();
+    const save = f.bridge.saveAppState;
+    let release!: () => void;
+    const slow = new Promise<void>((r) => (release = r));
+    f.bridge.saveAppState = async (s) => { await slow; return save(s); };
+    const first = app.commands.run("appearance.toggle");
+    const second = app.commands.run("appearance.toggle");
+    const third = app.commands.run("appearance.toggle");
+    expect(app.viewModels.select("vm.app", app.store.state).scheme).toBe("dark");
+    release();
+    await Promise.all([first, second, third]);
+    expect(f.state().appearance).toBe("dark");
+  });
 });
 
 describe("commands and keys (KEY-01, KEY-02)", () => {
