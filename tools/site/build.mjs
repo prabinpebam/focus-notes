@@ -1,9 +1,9 @@
 /**
  * The product site's builder (WP-10.1, HLP-08, D-167). Reads the content in site/ (the landing page,
- * plain pages) and the docs' Help pages (D-181, for /help/'s redirects), renders every page through the site's
+ * plain pages, and support Help in site/help/, D-442), renders every page through the site's
  * renderer (apps/web/site/render.ts, built to apps/web/dist-site/), and assembles the site:
  *
- *   /            the landing page            /help/…     redirects to Help in the docs (D-181)
+ *   /            the landing page            /help/…     support Help, from site/help/ (D-442)
  *   /privacy/    the privacy statement       /download/ and the retired /demo/ redirect to /#download (D-184, D-292)
  *   /app/        the owner's Focus Notes, which / served before D-167
  *   /s/          the share reader, where share links have always pointed
@@ -12,7 +12,10 @@
  * share reader and /app/ read them (the web app's dist-app/, built with `--mode app`).
  *
  *   node tools/site/build.mjs --out _site [--content site] [--renderer apps/web/dist-site]
- *     [--app apps/web/dist-app] [--site-url https://…/] [--assume documentations/ …]
+ *     [--app apps/web/dist-app] [--site-url https://…/] [--assume documentations/ …] [--review]
+ *
+ * --review is for the owner's review server only: each help article's status as a banner, and the
+ * plan's planned articles as stubs (D-442). A production build never has either.
  *
  * It fails when a page links to an address the site doesn't have, or loads anything from another origin.
  */
@@ -30,26 +33,55 @@ const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const exists = (p) => stat(p).then(() => true, () => false);
 const isDir = (p) => stat(p).then((s) => s.isDirectory(), () => false);
 
+/** The Help plan (D-441): its article rows, for a review build's stubs of articles not written yet. */
+export const HELP_PLAN = "documentations/product/help-articles.md";
+const PLAN_SECTIONS = { "plan-get-started": "get-started", "plan-write": "write", "plan-organize": "organize", "plan-save": "save-and-back-up", "plan-share": "private-and-sharing", "plan-fix": "fix-a-problem", "plan-reference": "reference", "plan-developers": "developers" };
+/** The plan's rows: { id, title, status, section }, from its article tables. */
+export function planRows(markdown) {
+  const rows = [];
+  let section, cols;
+  for (const line of markdown.split(/\r?\n/)) {
+    const h = /<h3 id="(plan-[a-z-]+)">/.exec(line);
+    if (h) { section = PLAN_SECTIONS[h[1]]; cols = undefined; continue; }
+    if (!line.startsWith("|")) continue;
+    const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+    if (cells[0] === "ID") { cols = { title: cells.indexOf("Article"), status: cells.indexOf("Status") }; continue; }
+    const id = /^`([a-z0-9-]+)`$/.exec(cells[0] ?? "")?.[1];
+    if (id && cols && section) rows.push({ id, title: cells[cols.title], status: /^planned/i.test(cells[cols.status]) ? "planned" : "draft", section });
+  }
+  return rows;
+}
+
 /**
- * The site's content, read from its folder, and the help pages in the Slate docs (D-181), from the
- * docs' manifest: each documentations/help/<page>.md other than its index.
+ * The site's content, read from its folder: the landing page, plain pages, and support Help
+ * (site/help/<id>.md, D-442). With `review`, the plan's planned articles that have no file yet are
+ * added as stubs.
  */
-export async function readContent(dir, docs = join(dir, "..", "documentations")) {
+export async function readContent(dir, { review = false, plan = HELP_PLAN } = {}) {
   const landing = JSON.parse(await readFile(join(dir, "landing.json"), "utf8"));
   const pages = [];
   for (const name of SITE_PAGES) pages.push({ path: `${name}/`, markdown: await readFile(join(dir, `${name}.md`), "utf8") });
-  const manifest = JSON.parse(await readFile(join(docs, "docs-manifest.json"), "utf8"));
-  const helpPages = manifest.entries.map((e) => /^help\/([^/]+)\.md$/.exec(e.path)?.[1]).filter((id) => id && id !== "index");
-  // A page's name becomes an address and a path: lowercase words joined by hyphens, nothing else.
-  for (const id of helpPages) if (!ID.test(id)) throw new Error(`docs-manifest.json: help/${id}.md isn't a usable help page name (lowercase words joined by hyphens)`);
-  return { landing, pages, helpPages };
+  const help = [];
+  if (await isDir(join(dir, "help"))) {
+    for (const f of (await readdir(join(dir, "help"))).filter((f) => f.endsWith(".md")).sort()) {
+      const id = f.slice(0, -3);
+      // A page's name becomes an address: lowercase words joined by hyphens, nothing else.
+      if (!ID.test(id)) throw new Error(`site/help/${f} isn't a usable help page name (lowercase words joined by hyphens)`);
+      help.push({ id, markdown: await readFile(join(dir, "help", f), "utf8") });
+    }
+  }
+  if (review && (await exists(plan))) {
+    const have = new Set(help.map((h) => h.id));
+    for (const r of planRows(await readFile(plan, "utf8"))) if (r.status === "planned" && !have.has(r.id)) help.push({ id: r.id, markdown: `---\nstatus: planned\nsection: ${r.section}\n---\n# ${r.title}\n` });
+  }
+  return { landing, pages, help };
 }
 
 /**
  * Builds the site into `out`. `renderer` is the built module's folder (render.mjs and assets/), or,
  * in tests, `{ renderSite }` itself with no assets.
  */
-export async function buildSite({ content = "site", out, renderer = "apps/web/dist-site", app, siteUrl, log = () => {} }) {
+export async function buildSite({ content = "site", out, renderer = "apps/web/dist-site", app, siteUrl, review = false, log = () => {} }) {
   const built = typeof renderer === "string";
   const render = built ? await import(pathToFileURL(resolve(renderer, "render.mjs")).href) : renderer;
   const assetFiles = built ? await readdir(join(renderer, "assets")) : [];
@@ -57,13 +89,14 @@ export async function buildSite({ content = "site", out, renderer = "apps/web/di
   if (built) await cp(join(renderer, "assets"), join(out, "assets"), { recursive: true });
   const assets = { css: assetFiles.filter((f) => f.endsWith(".css")), fonts: assetFiles.filter((f) => /\.woff2?$/.test(f)) };
 
-  const files = render.renderSite(await readContent(content), { assets, ...(siteUrl ? { siteUrl } : {}) });
+  const files = render.renderSite(await readContent(content, { review }), { assets, ...(siteUrl ? { siteUrl } : {}), ...(review ? { review: true } : {}) });
   for (const f of files) {
     const target = join(out, ...f.file.split("/"));
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, f.html);
   }
   if (await isDir(join(content, "media"))) await cp(join(content, "media"), join(out, "media"), { recursive: true, filter: (p) => !p.endsWith(".gitkeep") && relative(join(content, "media"), p).split(sep)[0] !== "source" });
+  if (await isDir(join(content, "help", "media"))) await cp(join(content, "help", "media"), join(out, "help", "media"), { recursive: true, filter: (p) => !p.endsWith(".gitkeep") });
   if (app) await placeApp(app, out);
   log(`Built ${files.length} site pages${app ? ", with the app at app/" : ""}.`);
   return files;
@@ -142,7 +175,8 @@ export async function checkSite(out, { assume = [], siteUrl } = {}) {
     for (const { attr, url } of refs) {
       if (url === canonical) continue;
       if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith("//")) {
-        const origin = new URL(url, "https://site.invalid/").origin;
+        let origin;
+        try { origin = new URL(url, "https://site.invalid/").origin; } catch { problems.push(`${rel}: an address that can't be read: ${url}`); continue; }
         if (attr === "src" || !LINK_ORIGINS.includes(origin)) problems.push(`${rel}: ${attr === "src" ? "loads" : "links to"} another origin: ${url}`);
         continue;
       }
@@ -169,9 +203,12 @@ export async function checkSite(out, { assume = [], siteUrl } = {}) {
     // Any other address in a page's or stylesheet's text: nothing may name another origin outside a link to one it may.
     const linked = new Set(refs.filter((r) => r.attr === "href").map((r) => r.url));
     // An SVG's namespace names the W3C, but nothing is requested from it.
-    for (const [url] of body.replace(/\sxmlns(:\w+)?="[^"]*"/g, "").matchAll(ANY_URL)) {
+    // Text in <code> is an address the reader types (a help article's http://localhost), never a reference.
+    for (const [url] of body.replace(/\sxmlns(:\w+)?="[^"]*"/g, "").replace(/<code>[\s\S]*?<\/code>/g, "").matchAll(ANY_URL)) {
       if (url === canonical || (siteUrl && url.startsWith(siteUrl.replace(/\/$/, "")))) continue;
-      if (linked.has(url) && LINK_ORIGINS.includes(new URL(url, "https://site.invalid/").origin)) continue;
+      let origin;
+      try { origin = new URL(url, "https://site.invalid/").origin; } catch { origin = undefined; }
+      if (linked.has(url) && origin && LINK_ORIGINS.includes(origin)) continue;
       problems.push(`${rel}: names another origin: ${url}`);
     }
     if (css) continue;
@@ -196,6 +233,7 @@ function parseArgs(argv) {
     const k = argv[i].replace(/^--/, "");
     if (k === "assume") o.assume.push(argv[++i]);
     else if (k === "clean") o.clean = true;
+    else if (k === "review") o.review = true;
     else o[k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i];
   }
   return o;
@@ -204,7 +242,7 @@ function parseArgs(argv) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const o = parseArgs(process.argv.slice(2));
   if (!o.out) {
-    console.error("Usage: node tools/site/build.mjs --out <folder> [--clean] [--content site] [--renderer apps/web/dist-site] [--app apps/web/dist-app] [--site-url <url>] [--assume <path>]…");
+    console.error("Usage: node tools/site/build.mjs --out <folder> [--clean] [--content site] [--renderer apps/web/dist-site] [--app apps/web/dist-app] [--site-url <url>] [--assume <path>]… [--review]");
     process.exit(2);
   }
   if (o.clean) await rm(o.out, { recursive: true, force: true });

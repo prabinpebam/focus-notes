@@ -49,7 +49,9 @@ function Block({ node, path, muted = false }: { node: BlockNode; path: string; m
     case "heading": {
       const level = Math.min(6, Math.max(1, Number(node.attrs?.level) || 1));
       const H = `h${level}` as "h1";
-      return <H dir="auto" {...focus}><Inline nodes={node.content} /></H>;
+      // A help page's heading carries its stable anchor (D-442); a note's headings have none.
+      const anchor = typeof node.attrs?.anchor === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(node.attrs.anchor) ? node.attrs.anchor : undefined;
+      return <H dir="auto" id={anchor} {...focus}><Inline nodes={node.content} /></H>;
     }
     case "bulletList": return <ul {...focus}>{kids(node, path)}</ul>;
     case "orderedList": {
@@ -79,6 +81,7 @@ function Block({ node, path, muted = false }: { node: BlockNode; path: string; m
     case "image":
       if (node.attrs?.print === true) return <PrintImage node={node} />;
       if (typeof node.attrs?.publicSrc === "string") return <PublicImage node={node} />;
+      if (typeof node.attrs?.helpLight === "string") return <HelpImage node={node} />;
       return <pre tabIndex={0} data-raw-markdown="" {...focus}>{String(node.attrs?.source ?? "")}</pre>;
     // UnknownBlock: syntax the editor can't show yet, kept verbatim as text.
     default: return <pre tabIndex={0} data-raw-markdown="" {...focus}>{String(node.attrs?.source ?? (node.content ?? []).map((c) => c.text ?? "").join(""))}</pre>;
@@ -112,6 +115,22 @@ function PublicImage({ node }: { node: BlockNode }) {
   const caption = typeof attrs.title === "string" ? attrs.title : "";
   return <figure className={s.printImage} data-image-mode={attrs.mode === "wide" || attrs.mode === "actual" ? attrs.mode : "column"}>
     {src ? <img src={src} alt={alt} data-rounded={attrs.rounded === true ? "" : undefined} /> : <em>{alt}</em>}
+    {caption ? <figcaption>{caption}</figcaption> : null}
+  </figure>;
+}
+
+/** A help screenshot (D-442): the site's own light and dark captures, picked by the reader's setting. Never another origin. */
+function HelpImage({ node }: { node: BlockNode }) {
+  const attrs = node.attrs ?? {};
+  const own = (v: unknown) => typeof v === "string" && /^(?:\.\.\/)*media\/help-[a-z0-9-]+-(?:light|dark)\.png$/.test(v) ? v : "";
+  const light = own(attrs.helpLight);
+  const dark = own(attrs.helpDark);
+  const alt = typeof attrs.alt === "string" ? attrs.alt : "";
+  const caption = typeof attrs.title === "string" ? attrs.title : "";
+  return <figure className={s.printImage} data-image-mode="column">
+    {light
+      ? <picture>{dark ? <source media="(prefers-color-scheme: dark)" srcSet={dark} /> : null}<img src={light} alt={alt} width={1440} height={900} /></picture>
+      : <em>{alt}</em>}
     {caption ? <figcaption>{caption}</figcaption> : null}
   </figure>;
 }

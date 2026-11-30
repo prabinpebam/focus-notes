@@ -163,7 +163,7 @@ The project repository's GitHub Pages site is the **product site** (D-167): the 
 | Path | Serves |
 | --- | --- |
 | `/` | The landing page: what Focus Notes is, how it works, who it's for, downloads and *Try the demo* (HLP-01) |
-| `/help/` | A redirect to Help, a section of these docs at `/documentations/#help/index.md` (HLP-02, D-181) |
+| `/help/` | Support Help, built from `site/help/` through the design system (HLP-02, D-442) |
 | `/demo/` | The demo: the web app with sample notes, kept in the visitor's browser (HLP-05) |
 | `/#download` | Downloads for each system from the latest GitHub Release, with checksums: the landing page's last section (D-184) |
 | `/app/` | The owner's Focus Notes. Until a browser unlocks the owner's private notes, it shows the visitor view (PKG-09, DST-01) |

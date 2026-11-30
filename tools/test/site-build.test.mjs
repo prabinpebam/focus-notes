@@ -23,24 +23,45 @@ const read = (out, file) => readFile(join(out, ...file.split("/")), "utf8");
 
 describe("HLP-08: the product site builds from site/ at its addresses (D-167)", () => {
   let out;
-  let helpPages;
+  let help;
   beforeAll(async () => {
     out = join(tmp, "site");
     await buildSite({ content, out, renderer: { renderSite } });
-    helpPages = (await readContent(content)).helpPages;
+    help = (await readContent(content)).help;
   });
 
-  it("renders the landing page, the demo and privacy; the old download page sends visitors to the landing page's downloads (D-184); help is in the Slate docs, and its old addresses send visitors there (D-181)", async () => {
+  it("renders the landing page, the demo and privacy; the old download page sends visitors to the landing page's downloads (D-184); support Help is the site's own /help/, never the Slate docs (D-442)", async () => {
     for (const f of ["index.html", "demo/index.html", "download/index.html", "privacy/index.html"]) expect((await read(out, f)).length, f).toBeGreaterThan(0);
     expect(await read(out, "download/index.html")).toMatch(/<meta http-equiv="refresh" content="0; url=\.\.\/#download" \/>/);
-    expect(helpPages).toEqual(["get-started", "write", "rewrite-with-ai", "connect-an-ai-service", "organize", "save-and-back-up", "private-and-sharing", "fix-a-problem", "reference", "developers"]);
-    const home = await read(out, "help/index.html");
-    expect(home).toMatch(/<meta http-equiv="refresh" content="0; url=\.\.\/documentations\/#help\/index\.md" \/>/);
-    expect(home).toMatch(/<a href="\.\.\/documentations\/#help\/index\.md">Help is in the Focus Notes docs\. Go to Help<\/a>/);
-    expect(home).not.toMatch(/<script/);
-    expect(await read(out, "help/fix-a-problem/index.html")).toMatch(/url=\.\.\/\.\.\/documentations\/#help\/fix-a-problem\.md/);
-    // Every help page the redirects name is a Slate page in the docs.
-    for (const id of ["index", ...helpPages]) expect(readFileSync(join(root, "documentations", "help", `${id}.md`), "utf8")).toMatch(/^# .+\n[\s\S]*\*\*TL;DR\.\*\*/);
+    // Every help page is a site page at help/<id>/, with no redirect and no link into the team's docs.
+    const ids = help.map((h) => h.id);
+    expect(ids).toEqual(expect.arrayContaining(["index", "get-started", "fix-a-problem", "start-a-project", "couldnt-back-up", "ai-service-problem"]));
+    for (const id of ids) {
+      const html = await read(out, id === "index" ? "help/index.html" : `help/${id}/index.html`);
+      // The site's shared footer may name the team's docs; a help page's own content never does (D-442).
+      const main = /<main\b[\s\S]*<\/main>/.exec(html)?.[0] ?? "";
+      expect(html, id).not.toMatch(/http-equiv="refresh"|<script/);
+      expect(main, id).not.toMatch(/documentations\//);
+      expect(html.match(/<h1[\s>]/g), id).toHaveLength(1);
+    }
+    const article = await read(out, "help/start-a-project/index.html");
+    // Breadcrumbs to the home and the article's section, a stable anchor, and each screenshot's light and dark pair.
+    expect(article).toMatch(/<a href="\.\.\/">Help<\/a> › <a href="\.\.\/get-started\/">Get started<\/a>/);
+    expect(article).toMatch(/<h2 dir="auto" id="where">Choose where to keep it<\/h2>/);
+    expect(article).toMatch(/<picture><source media="\(prefers-color-scheme: dark\)" srcSet="\.\.\/media\/help-new-project-where-dark\.png"\/><img src="\.\.\/media\/help-new-project-where-light\.png" alt="[^"]+" width="1440" height="900"\/><\/picture>/i);
+    // A production build never shows a review status or a planned stub (D-442).
+    for (const id of ids) expect(await read(out, id === "index" ? "help/index.html" : `help/${id}/index.html`), id).not.toMatch(/Review build only/);
+    expect(ids.every((id) => !/status: planned/.test(help.find((h) => h.id === id).markdown))).toBe(true);
+  });
+
+  it("D-442: a review build adds each article's status and the plan's planned articles as stubs; the production build has neither", async () => {
+    const reviewed = join(tmp, "site-review");
+    await buildSite({ content, out: reviewed, renderer: { renderSite }, review: true });
+    expect(await read(reviewed, "help/start-a-project/index.html")).toMatch(/Review build only · Draft/);
+    const stubs = (await readContent(content, { review: true })).help.filter((h) => /status: planned/.test(h.markdown));
+    expect(stubs.length).toBeGreaterThan(0);
+    expect(await read(reviewed, `help/${stubs[0].id}/index.html`)).toMatch(/Review build only · Planned/);
+    await expect(read(out, `help/${stubs[0].id}/index.html`)).rejects.toThrow();
   });
 
   it("HLP-01, D-174: the landing page is visual first: the hero, the featured sections and the closing line, 120 words at most, every screenshot sized and described", async () => {
@@ -106,15 +127,14 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
       expect(html, f).toMatch(/href="[./]*app\/"/);
     }
     expect(await read(out, "privacy/index.html")).toMatch(/href="\.\.\/#download"[^>]*>Download</);
-    expect(await read(out, "index.html")).toMatch(/href="documentations\/#help\/index\.md"[^>]*>Help</);
+    expect(await read(out, "index.html")).toMatch(/href="help\/"[^>]*>Help</);
   });
 
-  it("HLP-03, PRV-01: every link resolves, including each docs page a link names, and nothing names another origin but links to GitHub", async () => {
-    await cp(join(root, "documentations", "help"), join(out, "documentations", "help"), { recursive: true });
-    await writeFile(join(out, "documentations", "index.html"), "");
-    expect(await checkSite(out, { assume: ["app/"] })).toEqual([]);
-    await rm(join(out, "documentations", "help", "fix-a-problem.md"));
-    expect(await checkSite(out, { assume: ["app/"] })).toEqual([expect.stringMatching(/help\/fix-a-problem\/index\.html: .* names a docs page that isn't there \(documentations\/help\/fix-a-problem\.md\)/)]);
+  it("HLP-03, PRV-01: every link and anchor between help pages resolves, and nothing names another origin but links to GitHub", async () => {
+    // The screenshots come from the capture catalogue (WP-10.4); until they're in site/help/media/, they're assumed here.
+    expect(await checkSite(out, { assume: ["app/", "help/media/", "documentations/"] })).toEqual([]);
+    await rm(join(out, "help", "fix-a-problem", "index.html"));
+    expect((await checkSite(out, { assume: ["app/", "help/media/", "documentations/"] })).some((p) => /fix-a-problem\/ doesn't resolve/.test(p))).toBe(true);
   });
 
 });
@@ -166,10 +186,12 @@ describe("D-167: the owner's app moves to /app/, and share links keep working at
   });
 
   it("security review I1: a help page name that isn't lowercase words joined by hyphens fails before it's used as a path", async () => {
-    const docs = join(tmp, "bad-docs");
-    await mkdir(docs, { recursive: true });
-    await writeFile(join(docs, "docs-manifest.json"), JSON.stringify({ version: 1, entries: [{ path: "help/../../outside.md" }, { path: "help/Bad Name.md" }] }));
-    await expect(readContent(content, docs)).rejects.toThrow(/isn't a usable help page name/);
+    const bad = join(tmp, "bad-help");
+    await mkdir(join(bad, "help"), { recursive: true });
+    await cp(join(content, "landing.json"), join(bad, "landing.json"));
+    await cp(join(content, "privacy.md"), join(bad, "privacy.md"));
+    await writeFile(join(bad, "help", "Bad Name.md"), "# Bad\n");
+    await expect(readContent(bad)).rejects.toThrow(/isn't a usable help page name/);
   });
 
   it("the Deploy app workflow builds the app to read the notes from the site's root, builds the site, then publishes the notes at the root", () => {
@@ -194,9 +216,9 @@ describe("D-167: the owner's app moves to /app/, and share links keep working at
     expect(steps[at(/Publish the notes/)].run).toMatch(/--site _site /);
   });
 
-  it("the content's folders: the landing page and plain pages; the help pages come from the docs", async () => {
+  it("the content's folders: the landing page, plain pages, and support Help in site/help/ (D-442)", async () => {
     const c = await readContent(content);
     expect(c.pages.map((p) => p.path)).toEqual(["privacy/"]);
-    expect(c.helpPages).toHaveLength(10);
+    expect(c.help.length).toBeGreaterThan(30);
   });
 });

@@ -5,7 +5,7 @@
  * view documents in packages/views, the components in packages/ui, the tokens' CSS, no script.
  */
 import {
-  HELP_DOCS, landingModel, MessageCatalog, siteChrome, siteHref, siteMarkdown, sitePageModel, SITE_PATHS, type LandingContent,
+  helpPageModel, helpPath, type HelpStatus, landingModel, MessageCatalog, siteChrome, siteHref, siteMarkdown, sitePageModel, SITE_PATHS, type LandingContent,
 } from "@focus-notes/core";
 import { renderStaticView } from "@focus-notes/ui-runtime/static";
 import { renderRedirectDocument, renderSiteDocument, siteContracts, siteRegistry } from "@focus-notes/ui/site";
@@ -22,15 +22,17 @@ export interface SiteSource {
   /** Plain pages by their address (`privacy/`), from site/<name>.md. */
   pages: readonly { path: string; markdown: string }[];
   /**
-   * The help pages in the Slate docs (documentations/help/*.md, D-181): their old addresses on the site,
-   * help/ and help/<page>/, send visitors there.
+   * Support Help (D-442): site/help/<id>.md, the home ("index"), the eight sections and the articles,
+   * rendered at help/ and help/<id>/. Separate from the team's Slate docs.
    */
-  helpPages: readonly string[];
+  help: readonly { id: string; markdown: string }[];
 }
 export interface SiteOptions {
   /** The site's address (configure-pages' base_url), for canonical links. */
   siteUrl?: string;
   assets: SiteAssets;
+  /** A review build (D-442): each article's status as a banner, and planned articles as stubs. Never for production. */
+  review?: boolean;
 }
 export interface SiteFile { file: string; html: string; title: string }
 
@@ -63,13 +65,27 @@ export function renderSite(src: SiteSource, o: SiteOptions): SiteFile[] {
     page(p.path, "sitePage", "vm.sitePage", sitePageModel(c), c);
   }
 
-  // Help is a section of the Slate docs (D-181): its old addresses redirect there.
+  // Support Help (D-442): the home, the sections and the articles, through the same page view as the site's other pages.
+  const help = src.help.map((h) => ({ id: h.id, content: siteMarkdown(h.markdown) }));
+  const titles = new Map(help.map((h) => [h.id, h.content.titleText]));
+  const labels = {
+    help: en.format("site.help.crumb"), separator: en.format("site.help.crumbSeparator"),
+    review: { planned: en.format("site.help.review.planned"), draft: en.format("site.help.review.draft"), done: en.format("site.help.review.done") },
+  };
+  const shown = new Set(help.filter((h) => o.review || h.content.data.status !== "planned").map((h) => h.id));
+  for (const { id, content } of help) {
+    const status = String(content.data.status ?? "draft") as HelpStatus;
+    if (status === "planned" && !o.review) continue;
+    const sectionId = typeof content.data.section === "string" ? content.data.section : undefined;
+    const section = sectionId ? { id: sectionId, title: titles.get(sectionId) ?? sectionId } : undefined;
+    const model = helpPageModel(content, { id, labels, exists: (x) => shown.has(x), ...(section ? { section } : {}), ...(o.review ? { review: status } : {}) });
+    page(helpPath(id), "sitePage", "vm.sitePage", model, { titleText: content.titleText, description: content.description });
+  }
+
   const redirect = (path: string, to: string, title = en.format("site.nav.help"), label = en.format("site.help.redirect")) => {
     const html = renderRedirectDocument({ to: siteHref(path, to), title, label });
     out.push({ file: `${path}index.html`, html, title });
   };
-  redirect("help/", HELP_DOCS);
-  for (const page of src.helpPages) redirect(`help/${page}/`, `documentations/#help/${page}.md`);
   // Downloads are the landing page's last section (D-184): the old page's address goes there.
   redirect("download/", SITE_PATHS.download, en.format("site.nav.download"), en.format("site.download.redirect"));
   // The browser demo is retired (D-292): its old address goes to the downloads, never to an editor.

@@ -23,5 +23,6 @@ it("WEB-01, D-292: /demo/ redirects to the downloads, and the builder has no dem
   expect(html).not.toMatch(/<script|contenteditable|Try the demo/i);
   expect(builder.SITE_PAGES).not.toContain("demo");
   expect("placeDemo" in builder).toBe(false);
-  expect(await builder.checkSite(out, { assume: ["documentations/", "app/"] })).toEqual([]);
+  // Help's screenshots come from the capture catalogue (D-442); the Pages build's own check holds them.
+  expect(await builder.checkSite(out, { assume: ["documentations/", "app/", "help/media/"] })).toEqual([]);
 });

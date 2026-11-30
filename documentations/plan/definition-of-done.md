@@ -1468,11 +1468,11 @@ Help as a whole is done ("120%", the owner, 30 November) when every article in t
 
 | # | Done means | Evidence | Try it |
 | --- | --- | --- | --- |
-| HS1 | All 58 planned articles are published, registered in `docs-manifest.json`, and listed on their section's page; no section says *Coming soon*. | Manifest diff; the section pages | Open [Help](../help/index.md): every section lists only real articles. |
+| HS1 | All 58 planned articles are published, registered in `docs-manifest.json`, and listed on their section's page; no section says *Coming soon*. | Manifest diff; the section pages | Open [Help](https://prabinpebam.github.io/focus-notes/help/): every section lists only real articles. |
 | HS2 | Every problem message family in the catalogue reaches a fix article and anchor through *How to fix this*. | The link check's coverage report: 0 unmapped families | Search the app's messages for any problem: each has its article. |
 | HS3 | Every row of the [link map](../product/help-articles.md#link-map) is wired in the app and opens the right section. | The link check (WP-10.7); one journey per link family | Open each Settings section, wizard and dialog in the map: *Learn more* opens its article. |
 | HS4 | Every scene the articles name is in the capture catalogue, regenerates from the showcase data with one command, and is fresh. | Catalogue run log; freshness check | Run the Help catalogue: every image in Help is rewritten, none is left over. |
-| HS5 | The docs' search finds each article from everyday words and synonyms ("log in", "sign in", "login"; "backup", "save"). | Search spot-check of 20 queries | Search Help for *login*: *Connect your GitHub account* is first. |
+| HS5 | Help's search finds each article from everyday words and synonyms ("log in", "sign in", "login"; "backup", "save"). | Search spot-check of 20 queries | Search Help for *login*: *Connect your GitHub account* is first. |
 | HS6 | The usability check: five people who have never used Git complete *Start a project* and *Can't sign in to GitHub* using only the articles. | Usability record | — |
 
 <h2 id="stage-definition-of-done" data-reader-personas="product engineering">Stage definition of done</h2>

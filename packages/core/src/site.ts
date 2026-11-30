@@ -20,7 +20,7 @@ export const helpDocsPath = (page: string, anchor?: string): string => `document
 
 /** The site's addresses (D-167), relative to its root. Downloads are the landing page's last section (D-184). */
 export const SITE_PATHS = {
-  home: "", help: HELP_DOCS, demo: "demo/", download: "#download", privacy: "privacy/", app: "app/", notes: "n/", docs: "documentations/",
+  home: "", help: "help/", demo: "demo/", download: "#download", privacy: "privacy/", app: "app/", notes: "n/", docs: "documentations/",
 } as const;
 
 /**
@@ -123,6 +123,73 @@ export function siteMarkdown(markdown: string): SiteContent {
 /** A plain content page (`vm.sitePage`): download, privacy, the demo's placeholder. */
 export interface SitePageModel extends Record<string, unknown> { title: PMNode[]; body: PMNode[] }
 export const sitePageModel = (c: SiteContent): SitePageModel => ({ title: c.title, body: c.body });
+
+/**
+ * Support Help (D-442): the product site's /help/, built from site/help/<id>.md, separate from the
+ * team's Slate docs. An article's status (front matter `status`: planned, draft or done) shows only in
+ * a review build; a production build never says it.
+ */
+export type HelpStatus = "planned" | "draft" | "done" | "section";
+export const HELP_PATH = "help/";
+/** A help page's address on the site, with an optional anchor: help/ for the home, help/<id>/ for the rest. */
+export const helpPath = (id: string, anchor?: string): string => `${HELP_PATH}${id === "index" ? "" : `${id}/`}${anchor ? `#${anchor}` : ""}`;
+const HELP_SCENE = /^media\/(help-[a-z0-9-]+)-light\.png$/;
+const EXPLICIT_ANCHOR = /\s*\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}\s*$/;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export interface HelpPageOptions {
+  /** The page's ID: "index", a section's ID, or an article's. */
+  id: string;
+  /** The section the article is in, for its breadcrumbs. */
+  section?: { id: string; title: string };
+  /** A review build's status banner (D-442). Never set in a production build. */
+  review?: HelpStatus;
+  /** The words: the breadcrumbs' first link, and each status's review banner (site.help.* messages). */
+  labels: { help: string; separator: string; review: Record<"planned" | "draft" | "done", string> };
+  /** Whether a help page is on the site: a link to one that isn't (an article not written yet) keeps its words, unlinked. */
+  exists?: (id: string) => boolean;
+}
+/**
+ * A help page's model (`vm.sitePage`): breadcrumbs, the review banner in a review build, and the body,
+ * with each heading's anchor (`## Title {#anchor}`, else its words) and each screenshot
+ * (`![alt](media/help-<scene>-light.png "caption")`) as its light and dark pair.
+ */
+export function helpPageModel(c: SiteContent, o: HelpPageOptions): SitePageModel {
+  const depth = o.id === "index" ? 0 : 1;
+  const up = "../".repeat(depth);
+  const seen = new Set<string>();
+  const anchor = (want: string) => { let a = want || "section", n = 2; while (seen.has(a)) a = `${want}-${n++}`; seen.add(a); return a; };
+  const fix = (n: PMNode): PMNode => {
+    if (n.type === "heading") {
+      const content = [...(n.content ?? [])];
+      const last = content[content.length - 1];
+      const m = last?.text ? EXPLICIT_ANCHOR.exec(last.text) : null;
+      if (m && last) content[content.length - 1] = { ...last, text: last.text!.slice(0, m.index) };
+      return { ...n, attrs: { ...n.attrs, anchor: anchor(m?.[1] ?? slug(plain(content))) }, content };
+    }
+    if (n.type === "image") {
+      const scene = HELP_SCENE.exec(String(n.attrs?.src ?? ""))?.[1];
+      if (scene) return { ...n, attrs: { ...n.attrs, helpLight: `${up}media/${scene}-light.png`, helpDark: `${up}media/${scene}-dark.png` } };
+    }
+    if (n.type === "text" && n.marks && o.exists) {
+      const marks = n.marks.filter((m) => {
+        if (m.type !== "link") return true;
+        const target = /^(?:\.\.\/)?([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:#.*)?$/.exec(String(m.attrs?.href ?? ""))?.[1];
+        return !target || o.exists!(target);
+      });
+      return marks.length === n.marks.length ? n : { ...n, marks };
+    }
+    return n.content ? { ...n, content: n.content.map(fix) } : n;
+  };
+  const crumbs: PMNode[] = o.id === "index" ? [] : [{
+    type: "paragraph",
+    content: [text(o.labels.help, up), ...(o.section ? [text(o.labels.separator), text(o.section.title, `${up}${o.section.id}/`)] : [])],
+  }];
+  const banner: PMNode[] = o.review && o.review !== "section" ? [{
+    type: "blockquote",
+    content: [paragraph(o.labels.review[o.review])],
+  }] : [];
+  return { title: c.title, body: [...crumbs, ...banner, ...c.body.map(fix)] };
+}
 
 /**
  * A screenshot on the site (D-176): the app's own window, made by

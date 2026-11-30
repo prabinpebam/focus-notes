@@ -53,5 +53,5 @@ On CI, the **Review captures** workflow runs any of them at every window size: `
 
 1. **Add the data** to `showcase.ts`: a note in `DEMO_NOTES`, a picture in `DEMO_PICTURES`, a project in `OTHER_PROJECTS`, or a problem in `PROBLEMS`. Keep it invented and fixed. A word the Store's Find in all notes scene searches for (*morning*) mustn't appear in a new note, or its count changes.
 2. **Reach it in the launcher** when it's a state rather than content: an option on `startSharedProject` (as `deleted` adds Recently deleted), or a fake the scene sets up (a remote moved away for offline, as the showcase's `problem-offline` does).
-3. **Capture it** in `showcase-catalog.spec.ts` as `<scene>-<theme>`; Help's scenes are named `help-<scene>-<light|dark>` ([Help articles → Showcase needs](../product/help-articles.md#showcase-needs)).
+3. **Capture it** in `showcase-catalog.spec.ts` as `<scene>-<theme>`; Help's scenes are named `help-<scene>-<light|dark>` and saved in `site/help/media/` (D-442; [Help articles → Showcase needs](../product/help-articles.md#showcase-needs)).
 4. **Check it:** `pnpm exec vitest run apps/desktop/test/showcase.test.ts`, the desktop typecheck, and the catalogue you touched, locally.

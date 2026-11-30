@@ -11,7 +11,7 @@ The complete plan for Help: every article in its section, what it fixes, the scr
 
 ## How to read this plan
 
-Each article has a stable **ID**: its file name in `documentations/help/` without `.md`, so `start-a-project` is `documentations/help/start-a-project.md`. The ID never changes; a renamed article keeps a redirect at its old address ([Learn more links](site-and-help.md#learn-more-links), HLP-03).
+Each article has a stable **ID**: its file name in `site/help/` without `.md`, so `start-a-project` is `site/help/start-a-project.md`, at `/help/start-a-project/` on the product site (D-442). The ID never changes; a renamed article keeps a redirect at its old address ([Learn more links](site-and-help.md#learn-more-links), HLP-03).
 
 | Column | Meaning |
 | --- | --- |
@@ -21,7 +21,7 @@ Each article has a stable **ID**: its file name in `documentations/help/` withou
 | **Fixes** | The problem message families (`packages/views/messages/en.json` key prefixes) whose *How to fix this* lands on the article. |
 | **Scenes** | The screenshot scenes the article needs, each captured light and dark. Scene names are the catalogue's names ([Screenshots](#screenshots-and-the-showcase-data)). |
 
-The section pages in `documentations/help/` (`get-started.md`, `write.md` and so on) become each section's list of articles: a TL;DR, one line per article, and nothing else.
+The section pages in `site/help/` (`get-started.md`, `write.md` and so on) become each section's list of articles: a TL;DR, one line per article, and nothing else.
 
 <h2 id="article-plan">Article plan</h2>
 
@@ -39,9 +39,9 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `format-your-writing` | Format with Markdown shortcuts, the toolbar and / | how-to | Planned | UC-FMT-01, UC-FMT-02, UC-FMT-03, UC-FMT-05, UC-BLOCK-01 | `format.link.*` | `toolbar-format`, `slash-menu`, `link-card` |
-| `use-focus-mode` | Use focus mode | how-to | Planned | UC-FOCUS-01, UC-FOCUS-02 | — | `focus-mode-on`, `focus-mode-off` |
-| `make-tables` | Make and edit tables | how-to | Planned | UC-TABLE-01, UC-TABLE-03, UC-TABLE-05, UC-TABLE-06, UC-TABLE-08 | `table.*` | `table-edit`, `table-menu` |
+| `format-your-writing` | Format with Markdown shortcuts, the toolbar and / | how-to | Draft | UC-FMT-01, UC-FMT-02, UC-FMT-03, UC-FMT-05, UC-BLOCK-01 | `format.link.*` | `toolbar-format`, `slash-menu`, `link-card` |
+| `use-focus-mode` | Use focus mode | how-to | Draft | UC-FOCUS-01, UC-FOCUS-02 | — | `focus-mode-on`, `focus-mode-off` |
+| `make-tables` | Make and edit tables | how-to | Draft | UC-TABLE-01, UC-TABLE-03, UC-TABLE-05, UC-TABLE-06, UC-TABLE-08 | `table.*` | `table-edit`, `table-menu` |
 | `add-images` | Add, edit and describe images | how-to | Draft | UC-IMG-01, UC-IMG-02, UC-IMG-03, UC-IMG-05, UC-BLOCK-04 | `image.*` | `image-in-note`, `image-menu`, `image-edit`, `image-caption-ai` |
 | `find-and-replace` | Find and replace, in one note or all notes | how-to | Draft | UC-FIND-02, UC-FIND-04, UC-FIND-05, UC-FIND-06 | `findAll.*` | `find-in-note`, `find-all-notes` |
 | `use-actions` | Find anything and run any action with Actions | how-to | Draft | UC-ACT-01, UC-ACT-02, UC-ACT-07, UC-FIND-01, UC-FIND-03 | `actions.contentMissing`, `spotlight.reason.*`, `actions.reason.*`, `spotlight.copyFailed` | `actions-search`, `actions-help-mode` |
@@ -125,11 +125,11 @@ Each article starts from the message's exact words, gives the causes in order of
 | `focus-notes-links` | Open notes with focus-notes:// links | reference | Planned | UC-AGENT-05 | — | — |
 | `edit-with-other-tools` | Edit your notes with other tools | how-to | Planned | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 30 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second) and 28 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 33 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 25 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 
-Every `help:` ID the app names, the article and anchor it opens, and the surfaces that carry it. Links open through the app's external-link policy (`bridge.openLink`, the system browser, no query string, no referrer); the registry is `packages/views/help-links.json` (WP-10.7, not built yet). The address is `https://prabinpebam.github.io/focus-notes/documentations/#help/<ID>.md#<anchor>` (`helpDocsPath`).
+Every `help:` ID the app names, the article and anchor it opens, and the surfaces that carry it. Links open through the app's external-link policy (`bridge.openLink`, the system browser, no query string, no referrer); the registry is `packages/views/help-links.json` (WP-10.7, not built yet). The address is `https://prabinpebam.github.io/focus-notes/help/<ID>/#<anchor>` (`helpPath`, D-442).
 
 **Where links go, and where they never go.** Links sit only on existing surfaces: Settings section headings (*Learn more*), dialogs and wizard steps (*Learn more* in the footer's leading side or the step's description), problem messages (*How to fix this*), and *Help and docs* in the ⋯ menu and Actions. **The writing window is sacred:** no link, button or line is added to the editor, the toolbar, the status or the window's chrome. A problem notification over the writing window gets *How to fix this* only as its existing action slot, and only when it has no other action; it keeps auto-dismissing unless it's already must-read.
 
@@ -178,7 +178,7 @@ Every `help:` ID the app names, the article and anchor it opens, and the surface
 
 Every Help screenshot, the product site's scenes, the Store's screenshots and the capture-based tests use **one showcase dataset**: invented projects, notes, people, shares and states that make each scene read as real work and never show anyone's own notes (D-441). The dataset itself is specified by its own page, [Showcase data](../architecture/showcase-data.md) (built in `apps/desktop/e2e/showcase.ts`); this section lists what Help needs from it.
 
-Captures follow [Screenshots](site-and-help.md#screenshots): the app's own window (`capturePage`, never the screen), light and dark, 2× where the site uses it, cropped to the window or to one region of it with a consistent frame, at rest with no scrollbar, and at most one highlight. A scene name is `help-<scene>-<light|dark>`.
+Captures follow [Screenshots](site-and-help.md#screenshots): the app's own window (`capturePage`, never the screen), light and dark, 2× where the site uses it, cropped to the window or to one region of it with a consistent frame, at rest with no scrollbar, and at most one highlight. A scene name is `help-<scene>-<light|dark>`, saved as `site/help/media/help-<scene>-<light|dark>.png` (D-442).
 
 <h3 id="showcase-needs">What the showcase data must provide</h3>
 
@@ -204,4 +204,4 @@ Captures follow [Screenshots](site-and-help.md#screenshots): the app's own windo
 - [Help article definition of done](../plan/definition-of-done.md#help-article-definition-of-done), and the [Help set](../plan/definition-of-done.md#help-set-definition-of-done) it rolls up to.
 - [Product site and help](site-and-help.md): the site, Learn more links and screenshots.
 - [Writing help articles](../design/help-writing.md): the voice, content types and templates.
-- [Help](../help/index.md): the articles as they stand.
+- [Help](https://prabinpebam.github.io/focus-notes/help/): the articles as they stand.

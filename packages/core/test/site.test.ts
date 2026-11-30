@@ -24,7 +24,7 @@ describe("HLP-08: the product site's content (WP-10.1)", () => {
 
   it("the chrome links every page to the landing page, help in the docs (D-181), demo, the landing page's downloads (D-184), the latest release, privacy, the owner's app, and marks the current one", () => {
     const c = siteChrome("help/write/");
-    expect(c).toMatchObject({ home: "../../", help: "../../documentations/#help/index.md", demo: "../../demo/", download: "../../#download", privacy: "../../privacy/", app: "../../app/", notes: "../../n/", docs: "../../documentations/", source: SITE_REPOSITORY, releases: `${SITE_REPOSITORY}/releases/latest` });
+    expect(c).toMatchObject({ home: "../../", help: "../../help/", demo: "../../demo/", download: "../../#download", privacy: "../../privacy/", app: "../../app/", notes: "../../n/", docs: "../../documentations/", source: SITE_REPOSITORY, releases: `${SITE_REPOSITORY}/releases/latest` });
     expect(siteChrome("demo/")).toMatchObject({ currentDemo: true });
     expect(siteChrome("privacy/")).toMatchObject({ currentDemo: false });
     expect(helpDocsPath("fix-a-problem.md", "git-missing")).toBe("documentations/#help/fix-a-problem.md#git-missing");
