@@ -2185,7 +2185,7 @@
       "id": "WP-10.2",
       "stage": "MH",
       "title": "Help centre",
-      "summary": "Article front matter and content-type checks, reading level, link and anchor checks, help home, category and article pages, Was this helpful?, What's new, in-browser search. Checks for the automated rows of the Help article and Help set definitions of done (D-441).",
+      "summary": "Article front matter and content-type checks, reading level, link and anchor checks, help home, category and article pages, Was this helpful?, What's new, in-browser search. Checks for the automated rows of the Help article and Help set definitions of done (D-441). Remaining after D-442: a search for the site's /help/ (HLP-09), which the Slate shell gave before; the site has no script, so it is built with the site.",
       "requirements": [
         "HLP-02",
         "HLP-07",
