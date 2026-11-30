@@ -77,7 +77,7 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `public-and-private-notes` | Public and private notes | concept | Planned | UC-SHARE-01, UC-FILE-03 | — | `files-public-private` |
+| `public-and-private-notes` | Public and private notes | concept | Draft | UC-SHARE-01, UC-FILE-03 | — | `files-public-private` |
 | `publish-a-note` | Publish a note to your website | how-to | Planned | UC-SHARE-01, UC-SHARE-02 | `sharing.publish.problem.*` (via `publishing-stopped`) | `publish-review`, `files-live`, `files-publishing` |
 | `turn-on-sharing` | Turn on sharing and invite a person | how-to | Planned | UC-SHARE-08, UC-SHARE-09, UC-SHARE-12 | `sharing.setup.problem.*`, `sharing.invite.*` (via `sharing-stopped`) | `sharing-setup-review`, `sharing-invite` |
 | `share-a-private-note` | Share a private note with a link or a code | how-to | Draft | UC-SHARE-03, UC-SHARE-05, UC-SHARE-07, UC-IMG-04 | `share.manage.problem.*`, `share.template.problem.*` | `share-review`, `share-ways-in`, `share-copied` |
@@ -125,7 +125,7 @@ Each article starts from the message's exact words, gives the causes in order of
 | `focus-notes-links` | Open notes with focus-notes:// links | reference | Planned | UC-AGENT-05 | — | — |
 | `edit-with-other-tools` | Edit your notes with other tools | how-to | Planned | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 46 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 12 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 47 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 11 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 
