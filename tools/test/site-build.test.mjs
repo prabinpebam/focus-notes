@@ -59,10 +59,15 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     const reviewed = join(tmp, "site-review");
     await buildSite({ content, out: reviewed, renderer: { renderSite }, review: true });
     expect(await read(reviewed, "help/start-a-project/index.html")).toMatch(/Review build only · Draft/);
-    const stubs = (await readContent(content, { review: true })).help.filter((h) => /status: planned/.test(h.markdown));
-    expect(stubs.length).toBeGreaterThan(0);
-    expect(await read(reviewed, `help/${stubs[0].id}/index.html`)).toMatch(/Review build only · Planned/);
-    await expect(read(out, `help/${stubs[0].id}/index.html`)).rejects.toThrow();
+    // A plan row with no article yet becomes a stub, in a review build only.
+    const plan = join(tmp, "plan.md");
+    await writeFile(plan, '<h3 id="plan-write">Write</h3>\n\n| ID | Article | Type | Status |\n| --- | --- | --- | --- |\n| `not-written-yet` | Not written yet | how-to | Planned |\n');
+    const stubs = (await readContent(content, { review: true, plan })).help.filter((h) => /status: planned/.test(h.markdown));
+    expect(stubs.map((s) => s.id)).toEqual(["not-written-yet"]);
+    const { renderSite: render } = await import("../../apps/web/site/render.ts");
+    const files = render({ ...(await readContent(content, { review: true, plan })), help: [...(await readContent(content)).help, ...stubs] }, { assets: { css: [], fonts: [] }, review: true });
+    expect(files.find((f) => f.file === "help/not-written-yet/index.html").html).toMatch(/Review build only · Planned/);
+    expect(render({ ...(await readContent(content)), help: [...(await readContent(content)).help, ...stubs] }, { assets: { css: [], fonts: [] } }).some((f) => f.file === "help/not-written-yet/index.html")).toBe(false);
   });
 
   it("HLP-01, D-174: the landing page is visual first: the hero, the featured sections and the closing line, 120 words at most, every screenshot sized and described", async () => {
