@@ -36,6 +36,7 @@ The showcase is the one set of invented content that every picture of Focus Note
 | Product site (`site`, local) | `e2e/site-catalog.spec.ts` | `startDemo` and `startSharedProject` | The hero, themes, Projects, Files, Share details and the AI rewrite, light and dark |
 | Showcase (`showcase`) | `e2e/showcase-catalog.spec.ts` | `startSharedProject({ deleted: true })` | The rich note, Files with folders open, Recently deleted, Projects, Themes and the offline problem, light and dark |
 | First run (`fre-catalog`) | `e2e/fre-catalog.spec.ts` | The fake GitHub world | Setup's states, with the showcase's profile picture |
+| Help (`help`) | `e2e/help-catalog.spec.ts` | `startSharedProject`, with fakes for each problem | Every screenshot in support Help, light and dark, saved as `site/help/media/help-<scene>-<theme>.png` |
 
 Run one locally (invisible windows, the app's own pixels):
 
@@ -55,3 +56,12 @@ On CI, the **Review captures** workflow runs any of them at every window size: `
 2. **Reach it in the launcher** when it's a state rather than content: an option on `startSharedProject` (as `deleted` adds Recently deleted), or a fake the scene sets up (a remote moved away for offline, as the showcase's `problem-offline` does).
 3. **Capture it** in `showcase-catalog.spec.ts` as `<scene>-<theme>`; Help's scenes are named `help-<scene>-<light|dark>` and saved in `site/help/media/` (D-442; [Help articles → Showcase needs](../product/help-articles.md#showcase-needs)).
 4. **Check it:** `pnpm exec vitest run apps/desktop/test/showcase.test.ts`, the desktop typecheck, and the catalogue you touched, locally.
+5. **Map a Help scene** in `tools/site/help-scenes.json`: the view documents, components and view models it shows, and the prefixes of the message keys on screen (see [Freshness](#freshness)).
+
+## Freshness
+
+A Help screenshot is only as good as the build it came from (H6 in [the Help article DoD](../plan/definition-of-done.md#help-article-definition-of-done), WP-10.4). `tools/site/help-scenes.json` maps every scene in `site/help/media/` to what it shows: `sources` (view documents in `packages/views`, components in `packages/ui`, view models in `packages/core`) and `messages` (key prefixes in `en.json`). A scene that isn't from the app, such as the Store listing, is marked `external`.
+
+`tools/site/freshness.mjs` reads the commit that last changed each shot (its capture; for a pair, the older theme), then warns when a mapped file changed in a later commit or a mapped message has a different value now. The site check (`node tools/site/build.mjs …`) runs it and prints each stale shot as a warning, with the commit or keys that changed; it never fails the build. Run it on its own with `node tools/site/freshness.mjs`. In a shallow clone, as on CI, it says it wasn't checked. To clear a warning, capture the scene again with the Help catalogue and commit the shots.
+
+The map itself is checked by `tools/test/help-freshness.test.mjs`: every shot has an entry, every path exists and every prefix names a real key, so a renamed view or component fails the unit tests until the map follows it.

@@ -177,6 +177,8 @@ Every Help screenshot, the product site's scenes, the Store's screenshots and th
 
 Captures follow [Screenshots](site-and-help.md#screenshots): the app's own window (`capturePage`, never the screen), light and dark, 2× where the site uses it, cropped to the window or to one region of it with a consistent frame, at rest with no scrollbar, and at most one highlight. A scene name is `help-<scene>-<light|dark>`, saved as `site/help/media/help-<scene>-<light|dark>.png` (D-442).
 
+**Freshness (H6, WP-10.4):** every scene is mapped in `tools/site/help-scenes.json` to the views, components and messages it shows, and the site check warns about any shot whose sources or messages changed after its capture commit (see [Showcase data → Freshness](../architecture/showcase-data.md#freshness)). The build only warns, but an article with a stale shot doesn't meet H6 until the scene is captured again.
+
 <h3 id="showcase-needs">What the showcase data must provide</h3>
 
 | Need | For articles | Scenes |

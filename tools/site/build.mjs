@@ -17,11 +17,13 @@
  * --review is for the owner's review server only: each help article's status as a banner, and the
  * plan's planned articles as stubs (D-442). A production build never has either.
  *
- * It fails when a page links to an address the site doesn't have, or loads anything from another origin.
+ * It fails when a page links to an address the site doesn't have, or loads anything from another origin,
+ * and warns about Help screenshots that may be stale (tools/site/freshness.mjs, WP-10.4).
  */
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
+import { reportFreshness } from "./freshness.mjs";
 
 /** Plain pages: site/<name>.md at /<name>/. */
 export const SITE_PAGES = ["privacy"];
@@ -249,6 +251,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   await buildSite({ ...o, log: console.log });
   const problems = await checkSite(o.out, { assume: o.assume, siteUrl: o.siteUrl });
   for (const p of problems) console.error(`✗ ${p}`);
+  // Stale Help screenshots warn, never fail (WP-10.4, H6).
+  if (!o.content || resolve(o.content) === resolve("site")) await reportFreshness();
   if (problems.length) { console.error(`The site check failed: ${problems.length} problem(s).`); process.exit(1); }
   console.log("The site check passed: every link resolves, and nothing loads from another origin.");
 }
