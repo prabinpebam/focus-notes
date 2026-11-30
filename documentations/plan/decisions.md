@@ -903,6 +903,8 @@ A remote failure is not silent local success: the preserved project opens for wr
 
 Labels and controls are the closest pair, items are next, sections are furthest apart. The dialog owns one content inset across heading, body and footer; parent Inline and Stack layouts own the gaps. The project mark and title use the approved mock's aligned row, never directly stacked without space. No button geometry or unrelated component styling changes.
 
+**First-run steps follow it too (Coordinator13, 30 November 2026; amends D-131's leading actions).** The desktop first run is a wizard, so D-374, the owner's later and explicit rule, wins over D-131's left-aligned rows with a subtle Back. Every first-run step's actions are one row at the trailing edge: Back secondary, then the primary; a step without a primary has Back alone at the end, and the notes step keeps *More options* at the start with Back at the end. The welcome step has no Back. The folder-taken screen shows one Back: the error row no longer repeats it (D-154). As built on `vq-glitches-30nov` for the owner's combined review.
+
 **Affects:** [New project](../experience/projects.md#creating-and-closing), IA-VIEW-PROJECTS, the project mock, Dialog's optional footer slot, and the wizard rule in AGENTS.md. Owner screenshot references are retained on the project page.
 
 ## D-375: one standard Open dialog in every window state

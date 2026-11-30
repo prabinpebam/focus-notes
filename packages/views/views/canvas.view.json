@@ -7158,10 +7158,24 @@
                                         "type": "Inline",
                                         "props": {
                                           "gap": "inlineItem",
-                                          "justify": "start",
+                                          "justify": "end",
                                           "wrap": true
                                         },
                                         "children": [
+                                          {
+                                            "type": "Button",
+                                            "props": {
+                                              "label": {
+                                                "t": "firstRun.back"
+                                              },
+                                              "variant": "secondary"
+                                            },
+                                            "on": {
+                                              "press": {
+                                                "run": "firstRun.back"
+                                              }
+                                            }
+                                          },
                                           {
                                             "switch": {
                                               "get": "vm.firstRun.canInstall"
@@ -7226,20 +7240,6 @@
                                                 }
                                               }
                                             }
-                                          },
-                                          {
-                                            "type": "Button",
-                                            "props": {
-                                              "label": {
-                                                "t": "firstRun.back"
-                                              },
-                                              "variant": "subtle"
-                                            },
-                                            "on": {
-                                              "press": {
-                                                "run": "firstRun.back"
-                                              }
-                                            }
                                           }
                                         ]
                                       }
@@ -7278,10 +7278,24 @@
                                         "type": "Inline",
                                         "props": {
                                           "gap": "inlineItem",
-                                          "justify": "start",
+                                          "justify": "end",
                                           "wrap": true
                                         },
                                         "children": [
+                                          {
+                                            "type": "Button",
+                                            "props": {
+                                              "label": {
+                                                "t": "firstRun.back"
+                                              },
+                                              "variant": "secondary"
+                                            },
+                                            "on": {
+                                              "press": {
+                                                "run": "firstRun.back"
+                                              }
+                                            }
+                                          },
                                           {
                                             "type": "Button",
                                             "props": {
@@ -7298,20 +7312,6 @@
                                             "on": {
                                               "press": {
                                                 "run": "firstRun.useExisting"
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "type": "Button",
-                                            "props": {
-                                              "label": {
-                                                "t": "firstRun.back"
-                                              },
-                                              "variant": "subtle"
-                                            },
-                                            "on": {
-                                              "press": {
-                                                "run": "firstRun.back"
                                               }
                                             }
                                           }
@@ -7391,10 +7391,24 @@
                                             "type": "Inline",
                                             "props": {
                                               "gap": "inlineItem",
-                                              "justify": "start",
+                                              "justify": "end",
                                               "wrap": true
                                             },
                                             "children": [
+                                              {
+                                                "type": "Button",
+                                                "props": {
+                                                  "label": {
+                                                    "t": "firstRun.back"
+                                                  },
+                                                  "variant": "secondary"
+                                                },
+                                                "on": {
+                                                  "press": {
+                                                    "run": "firstRun.back"
+                                                  }
+                                                }
+                                              },
                                               {
                                                 "switch": {
                                                   "get": "vm.firstRun.canInstall"
@@ -7459,20 +7473,6 @@
                                                     }
                                                   }
                                                 }
-                                              },
-                                              {
-                                                "type": "Button",
-                                                "props": {
-                                                  "label": {
-                                                    "t": "firstRun.back"
-                                                  },
-                                                  "variant": "subtle"
-                                                },
-                                                "on": {
-                                                  "press": {
-                                                    "run": "firstRun.back"
-                                                  }
-                                                }
                                               }
                                             ]
                                           },
@@ -7480,10 +7480,24 @@
                                             "type": "Inline",
                                             "props": {
                                               "gap": "inlineItem",
-                                              "justify": "start",
+                                              "justify": "end",
                                               "wrap": true
                                             },
                                             "children": [
+                                              {
+                                                "type": "Button",
+                                                "props": {
+                                                  "label": {
+                                                    "t": "firstRun.back"
+                                                  },
+                                                  "variant": "secondary"
+                                                },
+                                                "on": {
+                                                  "press": {
+                                                    "run": "firstRun.back"
+                                                  }
+                                                }
+                                              },
                                               {
                                                 "type": "Button",
                                                 "props": {
@@ -7501,20 +7515,6 @@
                                                 "on": {
                                                   "press": {
                                                     "run": "firstRun.signIn"
-                                                  }
-                                                }
-                                              },
-                                              {
-                                                "type": "Button",
-                                                "props": {
-                                                  "label": {
-                                                    "t": "firstRun.back"
-                                                  },
-                                                  "variant": "subtle"
-                                                },
-                                                "on": {
-                                                  "press": {
-                                                    "run": "firstRun.back"
                                                   }
                                                 }
                                               }
@@ -7768,10 +7768,24 @@
                                         "type": "Inline",
                                         "props": {
                                           "gap": "inlineItem",
-                                          "justify": "start",
+                                          "justify": "end",
                                           "wrap": true
                                         },
                                         "children": [
+                                          {
+                                            "type": "Button",
+                                            "props": {
+                                              "label": {
+                                                "t": "firstRun.back"
+                                              },
+                                              "variant": "secondary"
+                                            },
+                                            "on": {
+                                              "press": {
+                                                "run": "firstRun.back"
+                                              }
+                                            }
+                                          },
                                           {
                                             "type": "Button",
                                             "props": {
@@ -7787,20 +7801,6 @@
                                             "on": {
                                               "press": {
                                                 "run": "firstRun.submitToken"
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "type": "Button",
-                                            "props": {
-                                              "label": {
-                                                "t": "firstRun.back"
-                                              },
-                                              "variant": "subtle"
-                                            },
-                                            "on": {
-                                              "press": {
-                                                "run": "firstRun.back"
                                               }
                                             }
                                           }
@@ -7841,10 +7841,24 @@
                                         "type": "Inline",
                                         "props": {
                                           "gap": "inlineItem",
-                                          "justify": "start",
+                                          "justify": "end",
                                           "wrap": true
                                         },
                                         "children": [
+                                          {
+                                            "type": "Button",
+                                            "props": {
+                                              "label": {
+                                                "t": "firstRun.back"
+                                              },
+                                              "variant": "secondary"
+                                            },
+                                            "on": {
+                                              "press": {
+                                                "run": "firstRun.back"
+                                              }
+                                            }
+                                          },
                                           {
                                             "type": "Button",
                                             "props": {
@@ -7861,20 +7875,6 @@
                                             "on": {
                                               "press": {
                                                 "run": "firstRun.useExisting"
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "type": "Button",
-                                            "props": {
-                                              "label": {
-                                                "t": "firstRun.back"
-                                              },
-                                              "variant": "subtle"
-                                            },
-                                            "on": {
-                                              "press": {
-                                                "run": "firstRun.back"
                                               }
                                             }
                                           }
@@ -8206,14 +8206,13 @@
                                           "skeleton": true
                                         }
                                       },
-                                      {
+                                      { "type": "Inline", "props": { "gap": "inlineItem", "justify": "end", "wrap": true }, "children": [{
                                         "type": "Button",
                                         "props": {
                                           "label": {
                                             "t": "firstRun.back"
                                           },
-                                          "variant": "subtle",
-                                          "bleed": true,
+                                          "variant": "secondary",
                                           "autoFocus": true
                                         },
                                         "on": {
@@ -8221,7 +8220,7 @@
                                             "run": "firstRun.back"
                                           }
                                         }
-                                      }
+                                      }] }
                                     ]
                                   },
                                   "found": {
@@ -8541,7 +8540,7 @@
                                         "type": "Inline",
                                         "props": {
                                           "gap": "inlineItem",
-                                          "justify": "start",
+                                          "justify": "end",
                                           "wrap": true
                                         },
                                         "children": [
@@ -8551,8 +8550,7 @@
                                               "label": {
                                                 "t": "firstRun.back"
                                               },
-                                              "variant": "subtle",
-                                              "bleed": true
+                                              "variant": "secondary"
                                             },
                                             "on": {
                                               "press": {
@@ -8782,10 +8780,24 @@
                                         "type": "Inline",
                                         "props": {
                                           "gap": "inlineItem",
-                                          "justify": "start",
+                                          "justify": "end",
                                           "wrap": true
                                         },
                                         "children": [
+                                          {
+                                            "type": "Button",
+                                            "props": {
+                                              "label": {
+                                                "t": "firstRun.back"
+                                              },
+                                              "variant": "secondary"
+                                            },
+                                            "on": {
+                                              "press": {
+                                                "run": "firstRun.back"
+                                              }
+                                            }
+                                          },
                                           {
                                             "type": "Button",
                                             "props": {
@@ -8810,20 +8822,6 @@
                                                 "args": {
                                                   "id": ""
                                                 }
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "type": "Button",
-                                            "props": {
-                                              "label": {
-                                                "t": "firstRun.back"
-                                              },
-                                              "variant": "subtle"
-                                            },
-                                            "on": {
-                                              "press": {
-                                                "run": "firstRun.back"
                                               }
                                             }
                                           }
@@ -8860,10 +8858,24 @@
                                         "type": "Inline",
                                         "props": {
                                           "gap": "inlineItem",
-                                          "justify": "start",
+                                          "justify": "end",
                                           "wrap": true
                                         },
                                         "children": [
+                                          {
+                                            "type": "Button",
+                                            "props": {
+                                              "label": {
+                                                "t": "firstRun.back"
+                                              },
+                                              "variant": "secondary"
+                                            },
+                                            "on": {
+                                              "press": {
+                                                "run": "firstRun.back"
+                                              }
+                                            }
+                                          },
                                           {
                                             "type": "Button",
                                             "props": {
@@ -8880,20 +8892,6 @@
                                             "on": {
                                               "press": {
                                                 "run": "firstRun.openFolder"
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "type": "Button",
-                                            "props": {
-                                              "label": {
-                                                "t": "firstRun.back"
-                                              },
-                                              "variant": "subtle"
-                                            },
-                                            "on": {
-                                              "press": {
-                                                "run": "firstRun.back"
                                               }
                                             }
                                           }
@@ -9259,7 +9257,7 @@
                                     "type": "Inline",
                                     "props": {
                                       "gap": "inlineItem",
-                                      "justify": "start",
+                                      "justify": "between",
                                       "wrap": true
                                     },
                                     "children": [
@@ -9310,7 +9308,7 @@
                                           "label": {
                                             "t": "firstRun.back"
                                           },
-                                          "variant": "subtle"
+                                          "variant": "secondary"
                                         },
                                         "on": {
                                           "press": {
