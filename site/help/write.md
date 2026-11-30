@@ -15,6 +15,7 @@ Format with Markdown shortcuts, use focus mode, add images and tables, find anyt
 - [Find anything and run any action with Actions](../use-actions/)
 - [Rewrite selected text with AI](../rewrite-with-ai/)
 - [Connect an AI service](../connect-an-ai-service/)
+- [Connect an AI agent with MCP](../connect-an-ai-agent/): let an agent in VS Code or Claude Desktop search, read and edit your notes, with the permissions you allow.
 - [Format with Markdown shortcuts, the toolbar and /](../format-your-writing/)
 - [Use focus mode](../use-focus-mode/)
 - [Make and edit tables](../make-tables/)

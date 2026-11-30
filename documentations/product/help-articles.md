@@ -3,7 +3,7 @@
 The complete plan for Help: every article in its section, what it fixes, the screenshots it needs, and every place in the app that links to it (D-441).
 
 > [!NOTE]
-> **TL;DR.** Help grows from 2 finished articles and 9 section pages to **58 articles in the eight sections** (D-441).
+> **TL;DR.** Help grows from 2 finished articles and 9 section pages to **56 articles in seven sections** (D-441; D-442 moved two developer pages to the team docs).
 > - **One article per task,** each meeting the [Help article definition of done](../plan/definition-of-done.md#help-article-definition-of-done): task-first steps, screenshots in light and dark from the build, a troubleshooting part, related articles, and links that resolve.
 > - **Every problem message** the app can show maps to one *Fix a problem* article and a stable anchor, reached from the message's *How to fix this*.
 > - **The app links in by ID** (`help:<article>#<anchor>`) from Settings sections, dialogs, wizard steps and problem messages. Nothing new is added to the writing window.
@@ -50,6 +50,7 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 | `rewrite-with-ai` | Rewrite selected text with AI | how-to | Draft | UC-RWR-01, UC-RWR-02, UC-RWR-07, UC-RWR-10, UC-RWR-12, HLP-10 | `rewrite.error.*` | `rewrite-prompt`, `rewrite-result` |
 | `connect-an-ai-service` | Connect an AI service | how-to | Draft | UC-RWR-05, UC-RWR-08, UC-RWR-09, HLP-10 | — (failures go to `ai-service-problem`) | `settings-ai-list`, `settings-ai-find`, `settings-ai-test-ok` |
 | `print-a-note` | Print a note or save it as a PDF | how-to | Draft | UC-SHARE-06 | `toast.printFailed` | `print-preview` |
+| `connect-an-ai-agent` | Connect an AI agent with MCP | how-to | Draft | UC-AGENT-01, UC-AGENT-02, UC-AGENT-03 | `agents.*` | `settings-agents`, `agent-changes` |
 
 <h3 id="plan-organize">Organize your notes</h3>
 
@@ -61,6 +62,7 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 | `see-earlier-versions` | See and restore an earlier version of a note | how-to | Draft | UC-SAFE-05 | `history.*` | `history-list`, `history-compare` |
 | `import-notes` | Bring files from other apps into a project | how-to | Draft | UC-FILE-11 | `files.importFailed`, `quick.import.*` | `import-picker` |
 | `manage-projects` | Change, remove or delete a project | how-to | Draft | UC-PROJ-04, UC-PROJ-06, UC-PROJ-12, UC-PROJ-13 | `project.delete.problem.*` (via `delete-project-stopped`), `project.settings.upload*` | `settings-project`, `delete-project-review`, `delete-project-done` |
+| `edit-with-other-tools` | Edit your notes with other tools | how-to | Draft | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
 <h3 id="plan-save">Save and back up</h3>
 
@@ -116,16 +118,9 @@ Each article starts from the message's exact words, gives the causes in order of
 | `where-files-are-kept` | Where Focus Notes keeps your files | reference | Draft | UC-OWN-01, UC-OWN-02, UC-OWN-03 | — | `files-in-explorer` |
 | `whats-new` | What's new | what's new | Draft | UC-HELP-03 | — | the release's own scenes |
 
-<h3 id="plan-developers">For developers and AI agents</h3>
+**Moved to the team docs (D-442):** *Use the command-line tool* and *Open notes with focus-notes:// links* are developer material, now only in [Agents and automation](../architecture/agents.md#command-line-tool); Help doesn't link to them, and `agents.cli.failed` is fixed in place by Settings → Agents.
 
-| ID | Article | Type | Status | Traces | Fixes | Scenes |
-| --- | --- | --- | --- | --- | --- | --- |
-| `connect-an-ai-agent` | Connect an AI agent with MCP | how-to | Draft | UC-AGENT-01, UC-AGENT-02, UC-AGENT-03 | `agents.*` | `settings-agents`, `agent-changes` |
-| `use-the-command-line` | Use the command-line tool | reference | Draft | UC-AGENT-04 | `agents.cli.failed` | — (terminal text, no screenshot) |
-| `focus-notes-links` | Open notes with focus-notes:// links | reference | Draft | UC-AGENT-05 | — | — |
-| `edit-with-other-tools` | Edit your notes with other tools | how-to | Draft | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
-
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 58 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 28 in the third) and 0 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 12, Organize 7, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4: **56 articles**, of which 56 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 28 in the third) and 0 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 

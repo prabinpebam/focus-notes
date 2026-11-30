@@ -1,6 +1,6 @@
 ---
 status: draft
-section: developers
+section: organize
 updated: 2026-11-30
 ---
 # Edit your notes with other tools

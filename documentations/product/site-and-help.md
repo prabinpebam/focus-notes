@@ -20,7 +20,7 @@ The public face of Focus Notes: the page a person lands on before installing, sc
 | **Visitor** | A search, a shared link, the repository on GitHub | To know what it is, whether it suits them, and to try it before installing |
 | **New writer** | The downloads, the installer, the first run | To get set up without knowing what Git is |
 | **Writer** | *Learn more* in the app, a problem message, the Help menu | A plain answer for the thing in front of them, then back to writing |
-| **Power user** | The README, the help centre's *For developers and agents* | The CLI, the MCP server and keyboard reference, kept apart from the main path |
+| **Power user** | The README, the team docs' [Agents and automation](../architecture/agents.md), and Help's *Connect an AI agent with MCP* and *Keyboard shortcuts* | The CLI and `focus-notes://` links stay in the team docs, out of Help (D-442) |
 
 The specification under `/documentations/` stays for people building Focus Notes. The help centre never links to it for a task; a concept article may link to it at the end, as *For the curious*.
 
@@ -31,7 +31,7 @@ These are the **product repository's** routes, not every project website's home.
 | Address | Serves | Notes |
 | --- | --- | --- |
 | `/` | [The landing page](#the-landing-page) | Was the owner's Focus Notes app until D-167 |
-| `/help/` | [Help](https://prabinpebam.github.io/focus-notes/help/): the home with the eight sections (D-442) | `/help/<section>/` lists a section's articles; `/help/<id>/` is an article |
+| `/help/` | [Help](https://prabinpebam.github.io/focus-notes/help/): the home with the seven sections (D-442) | `/help/<section>/` lists a section's articles; `/help/<id>/` is an article |
 | `/demo/` | [Retired demo route](#the-demo) | Clean website/download route after existing-draft recovery; no editor |
 | `/#download` | Downloads for each system: the landing page's last section (D-184) | Links to the latest GitHub Release, with its checksums; the old `/download/` redirects here |
 | `/app/` | Retired browser editor (D-292) | Redirect to website; public pages stay at `/n/` |
@@ -65,7 +65,7 @@ Help is the product site's `/help/` (D-442): [Help](https://prabinpebam.github.i
 
 ### Categories
 
-Eight categories, named by what the reader is trying to do (NN/g: five to eight top-level groups by user goal). The complete list, with each article's traces, the problem messages it fixes, its screenshots and its in-app links, is the [article plan](help-articles.md#article-plan) (D-441); the table below is the original first set, kept for history.
+Seven categories (eight until D-442 moved the developer section out), named by what the reader is trying to do (NN/g: five to eight top-level groups by user goal). The complete list, with each article's traces, the problem messages it fixes, its screenshots and its in-app links, is the [article plan](help-articles.md#article-plan) (D-441); the table below is the original first set, kept for history.
 
 | Category | Articles (first set) |
 | --- | --- |
@@ -76,13 +76,13 @@ Eight categories, named by what the reader is trying to do (NN/g: five to eight 
 | **Private notes and sharing** | Public and private notes · Make a note public or private · Share a private note with a passcode · Read your private notes in a browser · What Focus Notes can and can't see |
 | **Fix a problem** | Git isn't installed or is too old · Can't connect to GitHub · The sign-in code doesn't appear · Couldn't back up to GitHub · That folder already has other files · Windows SmartScreen or macOS warns about the download · My notes look different on another computer · Report a problem |
 | **Reference** | Keyboard shortcuts · Where Focus Notes keeps your files · Settings explained |
-| **For developers and AI agents** | Connect an AI agent (MCP) · Use the command-line tool · Open notes with `focus-notes://` links · Edit your notes with other tools |
+| **For developers and AI agents** (removed by D-442) | Connect an AI agent (MCP) moved to Write · Edit your notes with other tools moved to Organize · the command-line tool and `focus-notes://` links are in the team docs |
 
 Plus **What's new** (release notes) and the FAQ, linked from every page's footer.
 
 ### Pages
 
-- **The help centre's home:** [Help](https://prabinpebam.github.io/focus-notes/help/), the eight sections, with *Fix a problem* placed prominently.
+- **The help centre's home:** [Help](https://prabinpebam.github.io/focus-notes/help/), the seven sections, with *Fix a problem* placed prominently.
 - **An article:** breadcrumbs, the title, *Applies to*, the body in its content type's shape, then *Related articles*, *Was this helpful?*, the last-updated date and the release it describes.
 - **Search:** the docs' own search, in the browser (HLP-09).
 

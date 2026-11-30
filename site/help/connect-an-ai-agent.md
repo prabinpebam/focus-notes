@@ -1,6 +1,6 @@
 ---
 status: draft
-section: developers
+section: write
 updated: 2026-11-30
 ---
 # Connect an AI agent with MCP
@@ -31,7 +31,7 @@ Agents can never change who can see a note or touch your shares.
 2. Choose **Copy**.
 3. Paste the snippet into that app's MCP settings file, and restart the app.
 
-**Result:** the agent lists Focus Notes' tools to search, read, create and edit notes. It runs `focus-notes mcp` on this computer; nothing goes through a Focus Notes server.
+**Result:** the agent lists Focus Notes' tools to search, read, create and edit notes. It runs on this computer; nothing goes through a Focus Notes server.
 
 ## Review and undo an agent's changes {#review}
 
@@ -45,7 +45,6 @@ Each change an agent makes is saved as its own version, named after the agent. *
 
 ## Related
 
-- [Use the command-line tool](../use-the-command-line/)
 - [Edit your notes with other tools](../edit-with-other-tools/)
 - [What Focus Notes can and can't see](../what-focus-notes-can-see/)
 

@@ -35,7 +35,7 @@ const isDir = (p) => stat(p).then((s) => s.isDirectory(), () => false);
 
 /** The Help plan (D-441): its article rows, for a review build's stubs of articles not written yet. */
 export const HELP_PLAN = "documentations/product/help-articles.md";
-const PLAN_SECTIONS = { "plan-get-started": "get-started", "plan-write": "write", "plan-organize": "organize", "plan-save": "save-and-back-up", "plan-share": "private-and-sharing", "plan-fix": "fix-a-problem", "plan-reference": "reference", "plan-developers": "developers" };
+const PLAN_SECTIONS = { "plan-get-started": "get-started", "plan-write": "write", "plan-organize": "organize", "plan-save": "save-and-back-up", "plan-share": "private-and-sharing", "plan-fix": "fix-a-problem", "plan-reference": "reference" };
 /** The plan's rows: { id, title, status, section }, from its article tables. */
 export function planRows(markdown) {
   const rows = [];
