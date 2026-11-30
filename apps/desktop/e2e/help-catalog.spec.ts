@@ -9,12 +9,12 @@
  * sets the scale (2). Fakes only: no network, no real GitHub; captures are the app's own window (D-141).
  */
 import { test, expect } from "./fixtures.ts";
-import { chmodSync, renameSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import type { Locator } from "@playwright/test";
 import { DATA_FILES } from "@focus-notes/core/inventory";
-import { launch, quit } from "./helpers.ts";
+import { launch, quit, tempDirs, type Launched } from "./helpers.ts";
 import { files, mod, sendFeedback, settings } from "./surfaces.ts";
 import { repoRoot, world } from "./github-world.ts";
 import { captureRegion, captureWindow, fullNote, openNote } from "./scene-capture.ts";
@@ -438,20 +438,23 @@ for (const theme of ["light", "dark"] as const) {
       await soft("share-copied", async () => {
         await editor.focus();
         await page.keyboard.press(`${mod}+Shift+E`);
-        await page.getByRole("treeitem", { name: /^Recipes\b/ }).click({ button: "right" });
-        await page.getByRole("menuitem", { name: "Share…", exact: true }).click();
-        const share = page.getByRole("dialog", { name: /^Share “Recipes/ });
-        await share.getByText("Access code", { exact: true }).click();
-        await share.getByRole("button", { name: "Copy share information", exact: true }).click();
-        await expect(share.getByText(/copied/i).first()).toBeVisible({ timeout: 120_000 });
+        // An existing share copies at once, here and offline (D-433): Lisbon trip's, from Share details.
+        await sharedRow(page).click({ button: "right" });
+        await page.getByRole("menuitem", { name: "Share details…", exact: true }).click();
+        const details = page.getByRole("dialog", { name: "Share details", exact: true });
+        await details.getByRole("button", { name: "Copy", exact: true }).click();
+        await page.getByRole("menuitem", { name: /^Copy share information/ }).click();
+        await expect(details.getByText(/Copied/).first()).toBeVisible({ timeout: 10_000 });
         await s.window("share-copied");
         await page.keyboard.press("Escape");
       });
       await soft("feedback", async () => {
-        await s.l.app.evaluate(({ ipcMain }) => {
+        await s.l.app.evaluate(({ ipcMain }, account) => {
+          ipcMain.removeHandler("firstRun:account");
+          ipcMain.handle("firstRun:account", () => ({ account, gcm: true, gh: false }));
           ipcMain.removeHandler("feedback:send");
           ipcMain.handle("feedback:send", () => ({ number: 128, url: "https://github.com/prabinpebam/focus-notes/issues/128" }));
-        });
+        }, SHOWCASE_ACCOUNT);
         await editor.focus();
         await sendFeedback(page, "Problem");
         const dialog = page.getByRole("dialog", { name: "Send feedback" });
@@ -461,8 +464,11 @@ for (const theme of ["light", "dark"] as const) {
         if (!(await attach.isChecked())) await attach.click();
         await expect(dialog.getByRole("textbox", { name: "Diagnostic report, as it will be posted" })).toBeVisible({ timeout: 15_000 });
         await s.window("feedback-problem");
-        await dialog.getByRole("button", { name: "Send", exact: true }).click();
-        await expect(dialog.getByText("Issue #128")).toBeVisible({ timeout: 15_000 });
+        const send = dialog.getByRole("button", { name: "Send", exact: true });
+        await expect(send).not.toHaveAttribute("aria-disabled", "true", { timeout: 15_000 });
+        await send.click();
+        await expect(dialog.getByText("Feedback sent")).toBeVisible({ timeout: 20_000 });
+        await expect(dialog.getByText("Issue #128")).toBeVisible();
         await s.window("feedback-sent");
         await page.keyboard.press("Escape");
       });
@@ -616,6 +622,34 @@ for (const theme of ["light", "dark"] as const) {
         await s.window("problem-ai-test-failed");
         await page.keyboard.press("Escape");
       });
+      await soft("image-caption-ai", async () => {
+        // A vision model on this computer (faked) writes the seedlings' caption; it's ready to review.
+        await s.l.app.evaluate(({ ipcMain }) => {
+          ipcMain.removeHandler("ai:captionSettings");
+          ipcMain.handle("ai:captionSettings", () => ({ writer: "local", connections: [{ id: "local", provider: "ollama", name: "Ollama", endpoint: "http://127.0.0.1:11434", model: "llava", imageCapable: true }] }));
+          ipcMain.removeHandler("ai:captionStart");
+          ipcMain.handle("ai:captionStart", (event, id: string) => {
+            const words = ["Pea and tomato ", "seedlings in a tray ", "on a sunny windowsill."];
+            void (async () => {
+              for (const text of words) { await new Promise((r) => setTimeout(r, 80)); event.sender.send("ai:captionEvent", { id, type: "delta", text }); }
+              event.sender.send("ai:captionEvent", { id, type: "done" });
+            })();
+          });
+        });
+        await openNote(page, "Garden log");
+        await fullNote(page);
+        const seedlings = page.locator("img[alt^='Rows of green seedlings']");
+        await seedlings.click({ button: "right" });
+        await page.getByRole("menuitem", { name: say("image.ai.menu"), exact: true }).click();
+        const dialog = page.getByRole("dialog").filter({ has: page.getByRole("button", { name: say("image.ai.generate"), exact: true }) });
+        const generate = dialog.getByRole("button", { name: say("image.ai.generate"), exact: true });
+        await expect(generate).not.toHaveAttribute("aria-disabled", "true", { timeout: 15_000 });
+        await generate.click();
+        await expect(dialog.getByText("on a sunny windowsill.").first().or(dialog.locator("textarea").filter({ hasText: "windowsill" }))).toBeVisible({ timeout: 15_000 });
+        await page.waitForTimeout(400);
+        await caret("image-caption-ai");
+        await page.keyboard.press("Escape");
+      });
       await soft("problem-sharing-setup", async () => {
         // Sharing off on this project; turning it on, GitHub asks to wait while the site uploads.
         await s.l.app.evaluate(({ ipcMain }, site) => {
@@ -647,6 +681,45 @@ for (const theme of ["light", "dark"] as const) {
     expect(missed, missed.join("\n")).toEqual([]);
   });
 
+  // Outside a project: a quick note in Local notes (create-notes-and-folders) and a text file on its own
+  // (open-a-project-or-file), each in a disposable folder under the scene root.
+  t("outside a project", async () => {
+    const parent = process.env.FOCUS_NOTES_SCENE_ROOT || tempDirs().docs;
+    const home = join(parent, "Local notes"), loose = join(parent, "Garden");
+    for (const dir of [home, loose]) if (existsSync(dir)) throw new Error(`${dir} exists: not a fixture folder`);
+    mkdirSync(home); mkdirSync(loose);
+    const pids: number[] = [];
+    try {
+      const run = async (scene: string, opts: { note: string; text: string; args?: string[] }, act: (l: Launched) => Promise<void>) => {
+        const dirs = tempDirs();
+        writeFileSync(opts.note, opts.text);
+        writeFileSync(join(dirs.userData, DATA_FILES.state), JSON.stringify({ version: 1, firstRun: "done", localNotes: true, projectIntroSeen: true, focusMode: false, appearance: theme, lastNotePath: opts.note }));
+        writeFileSync(join(dirs.userData, "window.json"), JSON.stringify({ version: 1, bounds: { x: 40, y: 40, ...WINDOW } }));
+        const l = await launch({ ...dirs, docs: home }, { FOCUS_NOTES_LOCAL_NOTES: "1", FOCUS_NOTES_LOCAL_NOTES_HOME: home }, { args: [...ARGS, ...(opts.args ?? [])] });
+        pids.push(l.pid);
+        try {
+          await expect(l.page.getByRole("textbox", { name: "Note", exact: true })).toBeVisible({ timeout: 20_000 });
+          await act(l);
+          await captureWindow(l, OUT, `help-${scene}-${theme}`);
+        } finally { await quit(l); }
+      };
+      if (!skipScene("quick-note")) await run("quick-note", { note: join(home, "Groceries.md"), text: "# Groceries\n\n- Lemons\n- Red lentils\n- Sandpaper, fine\n" }, async (l) => {
+        await l.page.waitForTimeout(800);
+        await l.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      });
+      const seeds = join(loose, "Seed order.txt");
+      if (!skipScene("file-on-its-own")) await run("file-on-its-own", { note: seeds, text: "Seed order\n\nPeas, Kelvedon Wonder: 2 packets\nTomato, Gardener's Delight: 1 packet\nBasil, Genovese: 1 packet\n", args: [seeds] }, async (l) => {
+        await l.page.keyboard.press(`${mod}+,`);
+        const dialog = l.page.getByRole("dialog", { name: "Settings", exact: true });
+        await dialog.getByRole("tab", { name: "This file", exact: true }).click();
+        await expect(dialog.getByText(say("file.settings.outside")).first()).toBeVisible();
+        await l.page.waitForTimeout(400);
+      });
+    } finally {
+      if (process.platform === "win32" && pids.length) execFileSync("pwsh", ["-NoProfile", "-File", join(repoRoot, "tools", "dev", "close-test-apps.ps1"), "-OnlyPid", pids.join(",")], { stdio: "inherit" });
+      for (const dir of [home, loose]) rmSync(dir, { recursive: true, force: true });
+    }
+  });
   // notes-folder-missing: a project kept on GitHub whose folder was moved away, backed up yesterday; recovery offers
   // Find the folder, Download your notes again and Start with an empty folder.
   t("problem folder missing", async () => {
@@ -664,6 +737,8 @@ for (const theme of ["light", "dark"] as const) {
     const l = await launch(w.dirs, w.env, { firstRun: false, args: ARGS });
     try {
       await l.app.evaluate(({ shell }) => { shell.openExternal = async () => {}; });
+      // Tall enough for all three ways back.
+      await l.app.evaluate(({ BrowserWindow }, w) => BrowserWindow.getAllWindows()[0]!.setContentSize(w, 940), WINDOW.width);
       await expect(l.page.getByRole("heading", { name: say("recover.title"), exact: true })).toBeVisible({ timeout: 20_000 });
       await expect(l.page.getByRole("button", { name: /^Download your notes again/ })).toBeVisible({ timeout: 20_000 });
       await l.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
