@@ -66,7 +66,7 @@ import { registerThemeManager, THEME_MANAGER_CLOSED, kindOf, projectAppearance, 
 import { customThemesOf, isCustomId } from "./custom-themes.ts";
 import { headingCount } from "./outline.ts";
 import { registerImages, IMAGES_CLOSED, type ImagesState } from "./images-app.ts";
-import { HELP_URL } from "./site.ts";
+import { HELP_URL, helpUrl } from "./site.ts";
 
 export type SaveState = "saved" | "saving" | "unsaved" | "error";
 export type Scheme = "light" | "dark";
@@ -1298,10 +1298,11 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
   });
 
   const openHelp = bridge.openLink ?? bridge.openExternal;
-  commands.register({
+  // Help and docs, Learn more and How to fix this (WP-10.7): a topic opens its article on the product site, through the link policy.
+  commands.register<{ topic?: string }>({
     id: "help.open", title: "command.help.open", icon: "info",
     enabled: () => Boolean(openHelp),
-    run: () => openHelp!(HELP_URL),
+    run: (args) => openHelp!(args?.topic ? helpUrl(args.topic) : HELP_URL),
   });
 
   commands.register<NotePosition>({

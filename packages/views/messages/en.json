@@ -233,6 +233,7 @@
   "project.launch.missingNote": "“Chapter 1” isn't in Book any more. It may have been moved or deleted outside Focus Notes.",
   "project.launch.nothing": "If there's nothing to reopen",
   "project.learnMore": "Learn more",
+  "help.howToFix": "How to fix this",
   "project.list.title": "Projects",
   "project.local.reveal": "Show in File Explorer: {path}",
   "project.mock.again": "Start again",

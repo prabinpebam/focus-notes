@@ -22,7 +22,10 @@
         { "switch": { "get": "vm.projectNew.stepName" }, "cases": {
           "name": { "type": "TextField", "id": "projectName", "props": { "label": { "t": "project.new.name" }, "value": { "bind": "vm.projectNew.name" }, "description": { "t": "project.new.nameHint" }, "autoFocus": true } },
           "where": { "type": "Stack", "props": { "gap": "stackItem" }, "children": [
-            { "type": "Heading", "props": { "value": { "t": "project.new.whereTitle" }, "level": "3" } },
+            { "type": "Inline", "props": { "gap": "inlineGroup", "justify": "between", "align": "center" }, "children": [
+              { "type": "Heading", "props": { "value": { "t": "project.new.whereTitle" }, "level": "3" } },
+              { "type": "Button", "props": { "label": { "t": "project.learnMore" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "start-a-project#where" } } } }
+            ] },
             { "type": "Stack", "props": { "gap": "stackItem" }, "children": [
               { "type": "ItemCard", "props": { "title": { "t": "project.new.where.github" }, "detail": { "get": "vm.projectNew.githubDetail" }, "icon": "github", "chevron": false, "choiceGroup": { "get": "vm.projectNew.whereGroup" }, "choiceValue": { "get": "vm.projectNew.githubValue" }, "selected": { "get": "vm.projectNew.onGitHub" }, "disabled": { "get": "vm.projectNew.githubDisabled" }, "busy": { "get": "vm.projectNew.githubBusy" } },
                 "on": { "choose": { "run": "projects.newWhere", "args": { "value": { "get": "event.value" } } } },
@@ -141,6 +144,7 @@
           ] }
         } },
         { "type": "StatusRow", "when": { "expr": { "!=": [{ "get": "vm.projectNew.error" }, ""] } }, "props": { "message": { "get": "vm.projectNew.error" }, "tone": "danger", "actionLabel": { "get": "vm.projectNew.recoveryAction" }, "actionBusy": { "get": "vm.projectNew.retrying" }, "actionBusyLabel": { "t": "uiStates.recovery.retrying" } }, "on": { "action": { "run": "projects.newRecover" } } },
+        { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.projectNew.error" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "project-setup-stopped" } } } },
         { "type": "Stack", "when": { "expr": { "and": [{ "get": "vm.projectNew.operation" }, { "get": "vm.projectNew.confirm" }] } }, "props": { "gap": "stackItem" }, "children": [
           { "each": { "get": "vm.projectNew.parts" }, "as": "part", "key": "part.id", "empty": { "type": "Text", "props": { "value": { "t": "project.new.creating" } } }, "render": {
             "type": "Inline", "props": { "gap": "inlineItem", "align": "center" }, "children": [
