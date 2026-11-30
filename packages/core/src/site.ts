@@ -294,8 +294,10 @@ export function landingModel(c: LandingContent): LandingModel {
 }
 
 const BLOCKS = BLOCK_LIST_SCHEMA;
-const IMAGE: JsonSchema = { type: "object", properties: Object.fromEntries(["src", "srcSet", "avifSet", "darkSrcSet", "darkAvifSet", "sizes", "alt"].map((k) => [k, { type: "string" } as JsonSchema]).concat([["width", { type: "number" }], ["height", { type: "number" }], ["tone", { type: "string", enum: ["light", "dark"] }]])) };
+const IMAGE: JsonSchema = { type: "object", properties: Object.fromEntries(["src", "srcSet", "avifSet", "sizes", "alt"].map((k) => [k, { type: "string" } as JsonSchema]).concat([["width", { type: "number" }], ["height", { type: "number" }]])) };
 const vm = (id: string, properties: Record<string, JsonSchema>) => ({ id, schema: { type: "object" as const, properties } });
+/** A landing scene: its light sources, its dark ones (D-437) and which one it shows by default. */
+const LANDING_IMAGE: JsonSchema = { type: "object", properties: { ...IMAGE.properties, darkSrcSet: { type: "string" }, darkAvifSet: { type: "string" }, tone: { type: "string", enum: ["light", "dark"] } } };
 /** The site's view models, filled by the site's renderer (WP-10.1), not the app. */
 export const SITE_VIEW_MODELS = [
   vm("vm.site", Object.fromEntries([...Object.keys(SITE_PATHS), "source", "releases"].map((k) => [k, { type: "string", description: `The ${k} link, relative to the page.` } as JsonSchema])
@@ -306,8 +308,8 @@ export const SITE_VIEW_MODELS = [
     heroAnchor: { type: "string" },
     headline: { type: "string" },
     line: { type: "string" },
-    hero: IMAGE,
-    features: { type: "array", items: { type: "object", properties: { key: { type: "string" }, anchor: { type: "string" }, hasEyebrow: { type: "boolean" }, eyebrow: { type: "string" }, headline: { type: "string" }, line: { type: "string" }, image: IMAGE, hasThemes: { type: "boolean" }, themes: { type: "array", items: { type: "object", properties: { ...IMAGE.properties, id: { type: "string" }, label: { type: "string" }, scheme: { type: "string", enum: ["light", "dark"] } } } } } } },
+    hero: LANDING_IMAGE,
+    features: { type: "array", items: { type: "object", properties: { key: { type: "string" }, anchor: { type: "string" }, hasEyebrow: { type: "boolean" }, eyebrow: { type: "string" }, headline: { type: "string" }, line: { type: "string" }, image: LANDING_IMAGE, hasThemes: { type: "boolean" }, themes: { type: "array", items: { type: "object", properties: { ...LANDING_IMAGE.properties, id: { type: "string" }, label: { type: "string" }, scheme: { type: "string", enum: ["light", "dark"] } } } } } } },
     closingAnchor: { type: "string" },
     closing: { type: "string" },
     downloadAnchor: { type: "string" },
