@@ -14,7 +14,32 @@ export const SITE_RELEASES = `${SITE_REPOSITORY}/releases/latest`;
 
 /** Help is a section of the Slate docs (D-181): its home, by the docs' hash route. */
 export const HELP_DOCS = "documentations/#help/index.md";
-export const HELP_URL = `https://prabinpebam.github.io/focus-notes/${HELP_DOCS}`;
+/** The product site's address (D-167). */
+export const SITE_URL = "https://prabinpebam.github.io/focus-notes/";
+/** Support Help's home on the product site (D-442): what Help and docs opens. */
+export const HELP_URL = `${SITE_URL}help/`;
+/**
+ * The Help topics the app links to (WP-10.7, HLP-03; the link map in documentations/product/help-articles.md):
+ * `<article>` or `<article>#<anchor>`. A view or a problem names one of these, never an address.
+ */
+export const HELP_TOPICS = [
+  "index",
+  "connect-github#sign-in", "connect-github#device-code",
+  "start-a-project#where", "start-a-project#look", "start-a-project#if-setup-stops",
+  "manage-projects#look", "manage-projects#delete", "turn-on-sharing", "change-your-website", "share-a-private-note", "manage-shares",
+  "connect-an-ai-service", "rewrite-with-ai", "connect-an-ai-agent", "change-the-look#themes", "change-the-look#reading",
+  "keyboard-shortcuts#custom", "keyboard-shortcuts#conflicts", "settings-explained#file", "settings-explained#about", "report-a-problem",
+  "project-setup-stopped", "project-setup-stopped#offline", "couldnt-back-up", "couldnt-back-up#offline", "couldnt-back-up#signed-out",
+  "couldnt-back-up#conflict", "couldnt-back-up#locked", "couldnt-back-up#identity", "couldnt-back-up#signing", "couldnt-back-up#hook",
+  "couldnt-back-up#template", "couldnt-back-up#unreadable-remote", "couldnt-back-up#other", "cant-sign-in", "ai-service-problem",
+] as const;
+export type HelpTopic = (typeof HELP_TOPICS)[number];
+/** A Help topic's address on the product site: `help/<article>/#<anchor>`. An unknown topic opens Help's home. */
+export function helpUrl(topic?: string): string {
+  if (!topic || topic === "index" || !(HELP_TOPICS as readonly string[]).includes(topic)) return HELP_URL;
+  const [article, anchor] = topic.split("#");
+  return `${HELP_URL}${article}/${anchor ? `#${anchor}` : ""}`;
+}
 /** A help page's address in the docs, from its file in documentations/help/ ("fix-a-problem.md"), with an optional anchor. */
 export const helpDocsPath = (page: string, anchor?: string): string => `documentations/#help/${page}${anchor ? `#${anchor}` : ""}`;
 
