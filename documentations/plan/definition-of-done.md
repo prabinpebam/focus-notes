@@ -1475,6 +1475,8 @@ Help as a whole is done ("120%", the owner, 30 November) when every article in t
 | HS5 | Help's search finds each article from everyday words and synonyms ("log in", "sign in", "login"; "backup", "save"). | Search spot-check of 20 queries | Search Help for *login*: *Connect your GitHub account* is first. |
 | HS6 | The usability check: five people who have never used Git complete *Start a project* and *Can't sign in to GitHub* using only the articles. | Usability record | — |
 
+**How H16 is read (Coordinator13, 30 November; D-441):** H16 is met by the set-level sample at the stage gate (HS6), not article by article. An article's `status` becomes `done` when H1 to H15 hold. One whose in-app link (H10) isn't wired yet stays Draft until WP-10.7 lands, and the plan table says so.
+
 <h2 id="stage-definition-of-done" data-reader-personas="product engineering">Stage definition of done</h2>
 
 Every stage, in addition to its own exit criteria in the [implementation plan](implementation-plan.md):

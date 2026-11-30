@@ -1,5 +1,5 @@
 ---
-status: draft
+status: done
 section: write
 updated: 2026-11-30
 ---

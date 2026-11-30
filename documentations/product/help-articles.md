@@ -29,63 +29,63 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `install-focus-notes` | Install Focus Notes on Windows | how-to | Draft | UC-HELP-01, UC-SAFE-04 | — | `store-listing` (the GitHub release page, a browser capture), `first-launch` |
-| `start-a-project` | Start a project on this computer or on GitHub | getting started | Draft | UC-PROJ-01, UC-SETUP-05, UC-CANVAS-01 | `project.new.problem.*` (via `project-setup-stopped`) | `new-project-name`, `new-project-where`, `new-project-look`, `new-project-review`, `new-project-progress`, `project-first-note` |
-| `connect-github` | Connect your GitHub account | how-to | Draft | UC-SETUP-01, UC-SETUP-03 | `toast.signOutFailed` | `settings-account-signed-out`, `sign-in-device-code`, `settings-account-signed-in` |
-| `open-a-project-or-file` | Open a project or a file | how-to | Draft | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | `file.settings.copyFailed` | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
-| `is-focus-notes-right-for-me` | Is Focus Notes right for me? | FAQ | Draft | UC-HELP-01, UC-OWN-01 | — | `hero-note` |
+| `install-focus-notes` | Install Focus Notes on Windows | how-to | Done | UC-HELP-01, UC-SAFE-04 | — | `store-listing` (the GitHub release page, a browser capture), `first-launch` |
+| `start-a-project` | Start a project on this computer or on GitHub | getting started | Draft (waits on in-app link, WP-10.7) | UC-PROJ-01, UC-SETUP-05, UC-CANVAS-01 | `project.new.problem.*` (via `project-setup-stopped`) | `new-project-name`, `new-project-where`, `new-project-look`, `new-project-review`, `new-project-progress`, `project-first-note` |
+| `connect-github` | Connect your GitHub account | how-to | Draft (waits on in-app link, WP-10.7) | UC-SETUP-01, UC-SETUP-03 | `toast.signOutFailed` | `settings-account-signed-out`, `sign-in-device-code`, `settings-account-signed-in` |
+| `open-a-project-or-file` | Open a project or a file | how-to | Draft (waits on in-app link, WP-10.7) | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | `file.settings.copyFailed` | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
+| `is-focus-notes-right-for-me` | Is Focus Notes right for me? | FAQ | Done | UC-HELP-01, UC-OWN-01 | — | `hero-note` |
 
 <h3 id="plan-write">Write</h3>
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `format-your-writing` | Format with Markdown shortcuts, the toolbar and / | how-to | Draft | UC-FMT-01, UC-FMT-02, UC-FMT-03, UC-FMT-05, UC-BLOCK-01 | `format.link.*` | `toolbar-format`, `slash-menu`, `link-card` |
-| `use-focus-mode` | Use focus mode | how-to | Draft | UC-FOCUS-01, UC-FOCUS-02 | — | `focus-mode-on`, `focus-mode-off` |
-| `make-tables` | Make and edit tables | how-to | Draft | UC-TABLE-01, UC-TABLE-03, UC-TABLE-05, UC-TABLE-06, UC-TABLE-08 | `table.*` | `table-edit`, `table-menu` |
-| `add-images` | Add, edit and describe images | how-to | Draft | UC-IMG-01, UC-IMG-02, UC-IMG-03, UC-IMG-05, UC-BLOCK-04 | `image.*` | `image-in-note`, `image-menu`, `image-edit`, `image-caption-ai` |
-| `find-and-replace` | Find and replace, in one note or all notes | how-to | Draft | UC-FIND-02, UC-FIND-04, UC-FIND-05, UC-FIND-06 | `findAll.*` | `find-in-note`, `find-all-notes` |
-| `use-actions` | Find anything and run any action with Actions | how-to | Draft | UC-ACT-01, UC-ACT-02, UC-ACT-07, UC-FIND-01, UC-FIND-03 | `actions.contentMissing`, `spotlight.reason.*`, `actions.reason.*`, `spotlight.copyFailed` | `actions-search`, `actions-help-mode` |
-| `change-the-look` | Change the theme, font and text size | how-to | Draft | UC-THEME-01, UC-THEME-02, UC-THEME-03, UC-THEME-06, UC-THEME-08 | `colors.failing` | `theme-gallery`, `settings-appearance`, `themes-light`, `themes-dark` |
-| `customize-the-toolbar` | Choose the actions on your toolbar | how-to | Draft | UC-CANVAS-05 | `toolbar.customize.*` | `toolbar-customize` |
-| `rewrite-with-ai` | Rewrite selected text with AI | how-to | Draft | UC-RWR-01, UC-RWR-02, UC-RWR-07, UC-RWR-10, UC-RWR-12, HLP-10 | `rewrite.error.*` | `rewrite-prompt`, `rewrite-result` |
-| `connect-an-ai-service` | Connect an AI service | how-to | Draft | UC-RWR-05, UC-RWR-08, UC-RWR-09, HLP-10 | — (failures go to `ai-service-problem`) | `settings-ai-list`, `settings-ai-find`, `settings-ai-test-ok` |
-| `print-a-note` | Print a note or save it as a PDF | how-to | Draft | UC-SHARE-06 | `toast.printFailed` | `print-preview` |
-| `connect-an-ai-agent` | Connect an AI agent with MCP | how-to | Draft | UC-AGENT-01, UC-AGENT-02, UC-AGENT-03 | `agents.*` | `settings-agents`, `agent-changes` |
+| `format-your-writing` | Format with Markdown shortcuts, the toolbar and / | how-to | Done | UC-FMT-01, UC-FMT-02, UC-FMT-03, UC-FMT-05, UC-BLOCK-01 | `format.link.*` | `toolbar-format`, `slash-menu`, `link-card` |
+| `use-focus-mode` | Use focus mode | how-to | Draft (waits on in-app link, WP-10.7) | UC-FOCUS-01, UC-FOCUS-02 | — | `focus-mode-on`, `focus-mode-off` |
+| `make-tables` | Make and edit tables | how-to | Done | UC-TABLE-01, UC-TABLE-03, UC-TABLE-05, UC-TABLE-06, UC-TABLE-08 | `table.*` | `table-edit`, `table-menu` |
+| `add-images` | Add, edit and describe images | how-to | Done | UC-IMG-01, UC-IMG-02, UC-IMG-03, UC-IMG-05, UC-BLOCK-04 | `image.*` | `image-in-note`, `image-menu`, `image-edit`, `image-caption-ai` |
+| `find-and-replace` | Find and replace, in one note or all notes | how-to | Draft (waits on in-app link, WP-10.7) | UC-FIND-02, UC-FIND-04, UC-FIND-05, UC-FIND-06 | `findAll.*` | `find-in-note`, `find-all-notes` |
+| `use-actions` | Find anything and run any action with Actions | how-to | Draft (waits on in-app link, WP-10.7) | UC-ACT-01, UC-ACT-02, UC-ACT-07, UC-FIND-01, UC-FIND-03 | `actions.contentMissing`, `spotlight.reason.*`, `actions.reason.*`, `spotlight.copyFailed` | `actions-search`, `actions-help-mode` |
+| `change-the-look` | Change the theme, font and text size | how-to | Draft (waits on in-app link, WP-10.7) | UC-THEME-01, UC-THEME-02, UC-THEME-03, UC-THEME-06, UC-THEME-08 | `colors.failing` | `theme-gallery`, `settings-appearance`, `themes-light`, `themes-dark` |
+| `customize-the-toolbar` | Choose the actions on your toolbar | how-to | Draft (waits on in-app link, WP-10.7) | UC-CANVAS-05 | `toolbar.customize.*` | `toolbar-customize` |
+| `rewrite-with-ai` | Rewrite selected text with AI | how-to | Draft (waits on in-app link, WP-10.7) | UC-RWR-01, UC-RWR-02, UC-RWR-07, UC-RWR-10, UC-RWR-12, HLP-10 | `rewrite.error.*` | `rewrite-prompt`, `rewrite-result` |
+| `connect-an-ai-service` | Connect an AI service | how-to | Draft (waits on in-app link, WP-10.7) | UC-RWR-05, UC-RWR-08, UC-RWR-09, HLP-10 | — (failures go to `ai-service-problem`) | `settings-ai-list`, `settings-ai-find`, `settings-ai-test-ok` |
+| `print-a-note` | Print a note or save it as a PDF | how-to | Done | UC-SHARE-06 | `toast.printFailed` | `print-preview` |
+| `connect-an-ai-agent` | Connect an AI agent with MCP | how-to | Draft (waits on in-app link, WP-10.7) | UC-AGENT-01, UC-AGENT-02, UC-AGENT-03 | `agents.*` | `settings-agents`, `agent-changes` |
 
 <h3 id="plan-organize">Organize your notes</h3>
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `create-notes-and-folders` | Create notes and folders | how-to | Draft | UC-FILE-01, UC-FILE-02, UC-FILE-04, UC-FILE-12, UC-PROJ-07 | `newNote.*`, `files.createFailed` | `files-panel`, `new-note-in`, `quick-note` |
-| `rename-move-and-delete` | Rename, move and delete notes and folders | how-to | Draft | UC-FILE-05, UC-FILE-06, UC-FILE-07, UC-FILE-08, UC-FILE-10 | `files.nameError.*`, `files.moveFailed`, `files.renameFailed`, `files.deleteFailed` (via `file-action-failed`) | `files-menu`, `move-to-picker`, `undo-toast` |
-| `restore-a-deleted-note` | Get a deleted note back | how-to | Draft | UC-FILE-09 | `deleted.failed`, `files.restoreFailed` | `recently-deleted` |
-| `see-earlier-versions` | See and restore an earlier version of a note | how-to | Draft | UC-SAFE-05 | `history.*` | `history-list`, `history-compare` |
-| `import-notes` | Bring files from other apps into a project | how-to | Draft | UC-FILE-11 | `files.importFailed`, `quick.import.*` | `import-picker` |
-| `manage-projects` | Change, remove or delete a project | how-to | Draft | UC-PROJ-04, UC-PROJ-06, UC-PROJ-12, UC-PROJ-13 | `project.delete.problem.*` (via `delete-project-stopped`), `project.settings.upload*` | `settings-project`, `delete-project-review`, `delete-project-done` |
-| `edit-with-other-tools` | Edit your notes with other tools | how-to | Draft | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
+| `create-notes-and-folders` | Create notes and folders | how-to | Draft (waits on the Files recapture) | UC-FILE-01, UC-FILE-02, UC-FILE-04, UC-FILE-12, UC-PROJ-07 | `newNote.*`, `files.createFailed` | `files-panel`, `new-note-in`, `quick-note` |
+| `rename-move-and-delete` | Rename, move and delete notes and folders | how-to | Draft (waits on the Files recapture) | UC-FILE-05, UC-FILE-06, UC-FILE-07, UC-FILE-08, UC-FILE-10 | `files.nameError.*`, `files.moveFailed`, `files.renameFailed`, `files.deleteFailed` (via `file-action-failed`) | `files-menu`, `move-to-picker`, `undo-toast` |
+| `restore-a-deleted-note` | Get a deleted note back | how-to | Draft (waits on the Files recapture) | UC-FILE-09 | `deleted.failed`, `files.restoreFailed` | `recently-deleted` |
+| `see-earlier-versions` | See and restore an earlier version of a note | how-to | Draft (waits on in-app link, WP-10.7) | UC-SAFE-05 | `history.*` | `history-list`, `history-compare` |
+| `import-notes` | Bring files from other apps into a project | how-to | Draft (waits on in-app link, WP-10.7) | UC-FILE-11 | `files.importFailed`, `quick.import.*` | `import-picker` |
+| `manage-projects` | Change, remove or delete a project | how-to | Draft (waits on in-app link, WP-10.7) | UC-PROJ-04, UC-PROJ-06, UC-PROJ-12, UC-PROJ-13 | `project.delete.problem.*` (via `delete-project-stopped`), `project.settings.upload*` | `settings-project`, `delete-project-review`, `delete-project-done` |
+| `edit-with-other-tools` | Edit your notes with other tools | how-to | Draft (waits on in-app link, WP-10.7) | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
 <h3 id="plan-save">Save and back up</h3>
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `how-saving-works` | How saving and backing up work | concept | Draft | UC-SAFE-01, UC-SAFE-06 | — | `status-backed-up`, `status-waiting`, `backup-details` |
-| `back-up-now` | Back up to GitHub now | how-to | Draft | UC-SAFE-01, UC-SAFE-06 | — | `backup-details`, `status-backing-up` |
-| `work-offline` | Keep writing offline | how-to | Draft | UC-SAFE-03, UC-SAFE-10 | `save.state.offline`, `sync.problem.offline` | `status-offline` |
-| `use-another-computer` | Use your notes on another computer | how-to | Draft | UC-SETUP-03, UC-SAFE-09 | `project.github.cloneFailed` | `open-from-github` |
-| `resolve-a-conflict` | Choose between two versions of a note | how-to | Draft | UC-SAFE-02 | `conflict.*`, `sync.problem.conflict` | `conflict-view`, `conflict-outside` |
-| `get-unsaved-work-back` | Get your words back after a crash | how-to | Draft | UC-SAFE-01 | `recovered.*`, `recoveryAlert.*` | `recovered-work` |
+| `how-saving-works` | How saving and backing up work | concept | Draft (waits on in-app link, WP-10.7) | UC-SAFE-01, UC-SAFE-06 | — | `status-backed-up`, `status-waiting`, `backup-details` |
+| `back-up-now` | Back up to GitHub now | how-to | Done | UC-SAFE-01, UC-SAFE-06 | — | `backup-details`, `status-backing-up` |
+| `work-offline` | Keep writing offline | how-to | Done | UC-SAFE-03, UC-SAFE-10 | `save.state.offline`, `sync.problem.offline` | `status-offline` |
+| `use-another-computer` | Use your notes on another computer | how-to | Done | UC-SETUP-03, UC-SAFE-09 | `project.github.cloneFailed` | `open-from-github` |
+| `resolve-a-conflict` | Choose between two versions of a note | how-to | Draft (waits on in-app link, WP-10.7) | UC-SAFE-02 | `conflict.*`, `sync.problem.conflict` | `conflict-view`, `conflict-outside` |
+| `get-unsaved-work-back` | Get your words back after a crash | how-to | Draft (waits on in-app link, WP-10.7) | UC-SAFE-01 | `recovered.*`, `recoveryAlert.*` | `recovered-work` |
 
 <h3 id="plan-share">Private notes and sharing</h3>
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `public-and-private-notes` | Public and private notes | concept | Draft | UC-SHARE-01, UC-FILE-03 | — | `files-public-private` |
-| `publish-a-note` | Publish a note to your website | how-to | Draft | UC-SHARE-01, UC-SHARE-02 | `sharing.publish.problem.*` (via `publishing-stopped`) | `publish-review`, `files-live`, `files-publishing` |
-| `turn-on-sharing` | Turn on sharing and invite a person | how-to | Draft | UC-SHARE-08, UC-SHARE-09, UC-SHARE-12 | `sharing.setup.problem.*`, `sharing.invite.*` (via `sharing-stopped`) | `sharing-setup-review`, `sharing-invite` |
-| `share-a-private-note` | Share a private note with a link or a code | how-to | Draft | UC-SHARE-03, UC-SHARE-05, UC-SHARE-07, UC-IMG-04 | `share.manage.problem.*`, `share.template.problem.*` | `share-review`, `share-ways-in`, `share-copied` |
-| `manage-shares` | See, extend and withdraw your shares | how-to | Draft | UC-SHARE-04 | `share.item.*`, `sharing.listFailed` | `share-details`, `files-shared-icons` |
-| `change-your-website` | Change how your website looks | how-to | Draft | UC-SHARE-10, UC-SHARE-11 | `site.appearance.*`, `site.problem.*` | `site-appearance`, `site-home` |
-| `what-focus-notes-can-see` | What Focus Notes can and can't see | concept | Draft | UC-SHARE-08, UC-READ-01 | — | `share-reader` |
+| `public-and-private-notes` | Public and private notes | concept | Draft (waits on in-app link, WP-10.7) | UC-SHARE-01, UC-FILE-03 | — | `files-public-private` |
+| `publish-a-note` | Publish a note to your website | how-to | Draft (waits on in-app link, WP-10.7) | UC-SHARE-01, UC-SHARE-02 | `sharing.publish.problem.*` (via `publishing-stopped`) | `publish-review`, `files-live`, `files-publishing` |
+| `turn-on-sharing` | Turn on sharing and invite a person | how-to | Draft (waits on in-app link, WP-10.7) | UC-SHARE-08, UC-SHARE-09, UC-SHARE-12 | `sharing.setup.problem.*`, `sharing.invite.*` (via `sharing-stopped`) | `sharing-setup-review`, `sharing-invite` |
+| `share-a-private-note` | Share a private note with a link or a code | how-to | Draft (waits on in-app link, WP-10.7) | UC-SHARE-03, UC-SHARE-05, UC-SHARE-07, UC-IMG-04 | `share.manage.problem.*`, `share.template.problem.*` | `share-review`, `share-ways-in`, `share-copied` |
+| `manage-shares` | See, extend and withdraw your shares | how-to | Draft (waits on in-app link, WP-10.7) | UC-SHARE-04 | `share.item.*`, `sharing.listFailed` | `share-details`, `files-shared-icons` |
+| `change-your-website` | Change how your website looks | how-to | Draft (waits on in-app link, WP-10.7) | UC-SHARE-10, UC-SHARE-11 | `site.appearance.*`, `site.problem.*` | `site-appearance`, `site-home` |
+| `what-focus-notes-can-see` | What Focus Notes can and can't see | concept | Draft (waits on in-app link, WP-10.7) | UC-SHARE-08, UC-READ-01 | — | `share-reader` |
 
 <h3 id="plan-fix">Fix a problem</h3>
 
@@ -113,9 +113,9 @@ Each article starts from the message's exact words, gives the causes in order of
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `keyboard-shortcuts` | Keyboard shortcuts | reference | Draft | UC-KEY-01, UC-KEY-02, UC-KEY-03 | `keyboard.*` (conflicts, edit failed) | `settings-keyboard`, `keyboard-conflict` |
-| `settings-explained` | Settings explained | reference | Draft | UC-THEME-02, UC-PROJ-04, UC-SHARE-10 | `toast.settingsFailed`, `toast.previewCarryOverFailed` | one per section: `settings-account`, `settings-project`, `settings-sharing`, `settings-ai-list`, `settings-agents`, `settings-file`, `settings-appearance`, `settings-keyboard`, `settings-about` |
-| `where-files-are-kept` | Where Focus Notes keeps your files | reference | Draft | UC-OWN-01, UC-OWN-02, UC-OWN-03 | — | `files-in-explorer` |
+| `keyboard-shortcuts` | Keyboard shortcuts | reference | Draft (waits on in-app link, WP-10.7) | UC-KEY-01, UC-KEY-02, UC-KEY-03 | `keyboard.*` (conflicts, edit failed) | `settings-keyboard`, `keyboard-conflict` |
+| `settings-explained` | Settings explained | reference | Draft (waits on in-app link, WP-10.7) | UC-THEME-02, UC-PROJ-04, UC-SHARE-10 | `toast.settingsFailed`, `toast.previewCarryOverFailed` | one per section: `settings-account`, `settings-project`, `settings-sharing`, `settings-ai-list`, `settings-agents`, `settings-file`, `settings-appearance`, `settings-keyboard`, `settings-about` |
+| `where-files-are-kept` | Where Focus Notes keeps your files | reference | Draft (waits on in-app link, WP-10.7) | UC-OWN-01, UC-OWN-02, UC-OWN-03 | — | `files-in-explorer` |
 | `whats-new` | What's new | what's new | Draft | UC-HELP-03 | — | the release's own scenes |
 
 **Moved to the team docs (D-442):** *Use the command-line tool* and *Open notes with focus-notes:// links* are developer material, now only in [Agents and automation](../architecture/agents.md#command-line-tool); Help doesn't link to them, and `agents.cli.failed` is fixed in place by Settings → Agents.
