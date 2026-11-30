@@ -33,7 +33,7 @@ These are the **product repository's** routes, not every project website's home.
 | `/` | [The landing page](#the-landing-page) | Was the owner's Focus Notes app until D-167 |
 | `/help/` | [Help](https://prabinpebam.github.io/focus-notes/help/): the home with the seven sections (D-442) | `/help/<section>/` lists a section's articles; `/help/<id>/` is an article |
 | `/demo/` | [Retired demo route](#the-demo) | Clean website/download route after existing-draft recovery; no editor |
-| `/#download` | Downloads for each system: the landing page's last section (D-184) | Links to the latest GitHub Release, with its checksums; the old `/download/` redirects here |
+| `/#download` | Downloads: the landing page's last section (D-184) | The [Microsoft Store listing](#microsoft-store-listing) first, then the latest GitHub Release with its checksums (D-445); the old `/download/` redirects here |
 | `/app/` | Retired browser editor (D-292) | Redirect to website; public pages stay at `/n/` |
 | `/n/` | The owner's public notes (D-139) | Unchanged |
 | `/s/` | The share reader, where share links point | Unchanged: it reads the sealed files from the site's root, as before |
@@ -48,15 +48,30 @@ Visual first, in the manner of apple.com's product pages (D-174). Pictures carry
 
 | # | Section | Content |
 | --- | --- | --- |
-| 1 | **Hero** | One headline of at most 6 words, one line of at most 14 words, Download and See how it works, and a large desktop scene with a real note open and fully legible. |
+| 1 | **Hero** | One headline of at most 6 words, one line of at most 14 words, Microsoft's *Download from the Microsoft Store* badge with *Or download the installer from GitHub* under it (D-445), and a large desktop scene with a real note open and fully legible. |
 | 2 | **Featured sections** | At most 5, in the owner's 1.1.0 order (D-437): keep it simple or scale (projects, Git version control, GitHub collaboration), share a note privately, publish notes as a website, AI editing with local models or APIs. Each has an optional eyebrow (none in 1.1.0), a headline of at most 5 words, one line of at most 14 words, and a large screenshot, or a short loop if motion sells it. |
 | 3 | **Tiles** | One grid of small tiles, an icon and at most 4 words each. In 1.1.0: plain Markdown files, works offline, MIT license, nothing tracked. |
 | 4 | **Closing** | The open-source section (D-437): one line (*Open source. Free to adapt and use.*) above the tiles, downloads again and one Learn how it works link to Help; no writing demo. |
-| 5 | **Download** (`#download`, D-184) | An eyebrow, a headline, one tile per system (Windows, macOS, Linux) with its file, *Download from GitHub* to the latest release, and a caption that the builds aren't signed yet and list their checksums. Every *Download* on the site goes here. |
+| 5 | **Download** (`#download`, D-184, D-445) | An eyebrow, a headline (*Free for Windows.*), the *Download from the Microsoft Store* badge, *Or download the installer from GitHub* to the latest release, a caption that the Store version updates itself and the installer isn't signed yet, and *How to install*. Every *Download* on the site goes here. |
 
 **Not on the landing page:** prose paragraphs and bulleted prose. The questions people ask before installing, *Is it for you?* and how it works are help centre articles, reached through *Learn how it works*.
 
 **Limits, checked when the site is built:** at most about 140 words of visible text (D-434; 120 before 1.1.0) outside the navigation and footer, no text block over 20 words, and VVS ≥ 80 (D-127). Every image has alt text, a width and a height. The type is the system's display sans, never the note font. Every claim is true of the release it links to.
+<h2 id="microsoft-store-listing">The Microsoft Store listing</h2>
+
+Focus Notes is published in the Microsoft Store (D-202), and the Store is the site's primary download (D-445).
+
+| | |
+| --- | --- |
+| **Listing** | [Focus Notes in the Microsoft Store](https://apps.microsoft.com/detail/9p8klfpdmhk3) |
+| **Product ID** | `9P8KLFPDMHK3` |
+| **Address the site uses** | `https://apps.microsoft.com/detail/9p8klfpdmhk3`, with no `hl` or `gl` so the Store picks the visitor's language and market (`SITE_STORE`, `storeUrl` in `site/landing.json`) |
+| **Badge** | Microsoft's *Download from the Microsoft Store* artwork, unchanged, from `get.microsoft.com` (en-US light and dark, 161 × 44), kept in `site/media/store-badge-light.svg` and `store-badge-dark.svg` and never loaded from Microsoft. The **SiteBadge** primitive shows the dark one on a light page and the light one on a dark page. |
+| **Where it's linked** | The landing page's hero and Download section, every site page's footer, and Help: [Install](https://prabinpebam.github.io/focus-notes/help/install-focus-notes/), Update, Move to the Store version, *Can't install from the Microsoft Store*, *Windows warns about the download* and What's new |
+| **The listing's words** | Generated from this site by `tools/release/store-listing.mjs` (`store/listing.en-US.md`); see [Microsoft Store](../plan/microsoft-store.md) |
+
+The site check allows `https://apps.microsoft.com` as a link only; nothing on the site loads from it.
+
 <h2 id="the-help-centre">The help centre</h2>
 
 Help is the product site's `/help/` (D-442): [Help](https://prabinpebam.github.io/focus-notes/help/), built from `site/help/<id>.md` (the home `index.md`, eight section pages and the articles) by `tools/site/build.mjs` through the site's renderer and the design system, with no Slate shell: the `siteHelp` view (breadcrumbs, the TL;DR in a filled band, the article, and a footer with no link to the team docs). It's separate from these team docs: Help never links to the specification, and it's never reviewed through the Slate site. Its articles are written for people who write, in the [writing guide's](../design/help-writing.md) voice.

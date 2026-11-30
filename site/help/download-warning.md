@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 What to do when Windows SmartScreen or your browser warns about the Focus Notes installer.
 
-> **TL;DR.** Focus Notes builds aren't signed yet, so Windows doesn't recognise them. Check the file's checksum if you like, then choose **More info** and **Run anyway**.
+> **TL;DR.** Focus Notes builds aren't signed yet, so Windows doesn't recognise them. Check the file's checksum if you like, then choose **More info** and **Run anyway**. Or get Focus Notes from the [Microsoft Store](https://apps.microsoft.com/detail/9p8klfpdmhk3), which doesn't warn.
 
 **Applies to:** Windows 10 and 11.
 

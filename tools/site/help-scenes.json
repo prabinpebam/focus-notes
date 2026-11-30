@@ -1,5 +1,5 @@
 {
-  "$comment": "Help's screenshot freshness map (WP-10.4, H6): each scene in site/help/media (help-<scene>-<light|dark>.png) and the view documents, components, view models and message keys it shows. A shot is stale when any of these changed after the commit that last captured it. Message entries are key prefixes in packages/views/messages/en.json. A scene marked external isn't captured from the app. Documented in documentations/architecture/showcase-data.md#freshness.",
+  "$comment": "Help's screenshot freshness map (WP-10.4, H6): each scene in site/help/media (help-<scene>-<light|dark>.png) and the view documents, components, view models and message keys it shows. A shot is stale when any of these changed after the commit that last captured it. Message entries are key prefixes in packages/views/messages/en.json. A scene marked external isn't captured from the app (a browser capture of GitHub or the Microsoft Store). Documented in documentations/architecture/showcase-data.md#freshness.",
   "scenes": {
     "actions-help-mode": { "sources": ["packages/core/src/spotlight-app.ts", "packages/core/src/actions-catalog.ts", "packages/ui/src/primitives/ResultList", "packages/ui/src/primitives/SearchField"], "messages": ["spotlight.", "actions."] },
     "actions-search": { "sources": ["packages/core/src/spotlight-app.ts", "packages/core/src/actions-catalog.ts", "packages/ui/src/primitives/ResultList", "packages/ui/src/primitives/SearchField"], "messages": ["spotlight.", "actions."] },
@@ -58,7 +58,8 @@
     "status-backing-up": { "sources": ["packages/ui/src/primitives/SaveState", "packages/core/src/sync-app.ts"], "messages": ["save.state.", "repoBackup."] },
     "status-offline": { "sources": ["packages/ui/src/primitives/SaveState", "packages/core/src/sync-app.ts"], "messages": ["save.state.", "repoBackup."] },
     "status-waiting": { "sources": ["packages/ui/src/primitives/SaveState", "packages/core/src/sync-app.ts"], "messages": ["save.state.", "repoBackup."] },
-    "store-listing": { "external": true },
+    "github-release": { "external": true },
+    "store-page": { "external": true },
     "table-edit": { "sources": ["packages/core/src/table.ts", "packages/ui/src/host/TableControls"], "messages": ["table."] },
     "table-menu": { "sources": ["packages/core/src/table.ts", "packages/ui/src/host/TableControls"], "messages": ["table."] },
     "toolbar-format": { "sources": ["packages/ui/src/compounds/Toolbar", "packages/core/src/format.ts"], "messages": ["toolbar.", "format."] }

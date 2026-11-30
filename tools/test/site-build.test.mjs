@@ -77,13 +77,15 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     expect(ids).toEqual([LANDING_HERO, ...landing.features.map((f) => f.id), LANDING_CLOSING, LANDING_DOWNLOAD]);
     expect(landing.draft).toBe("WP-10.5");
     expect(html).toMatch(/<h1 class="[^"]*">Write\. Nothing else\.<\/h1>/);
-    expect(html).toMatch(/href="#download"[^>]*>Download Focus Notes</);
+    // D-445: the Microsoft Store leads, in the hero and the downloads, with Microsoft's own badge served from the site.
+    const store = 'href="https://apps.microsoft.com/detail/9p8klfpdmhk3" rel="noreferrer"[^>]*><picture><source srcSet="media/store-badge-light.svg" media="\\(prefers-color-scheme: dark\\)"/><img[^>]* src="media/store-badge-dark.svg" alt="Download from the Microsoft Store" width="161" height="44"';
+    expect(html.match(new RegExp(store, "g"))).toHaveLength(2);
+    expect(html).not.toMatch(/(src|srcSet)="https?:/);
     // Downloads are the last section (D-184): Windows only until v1 is in the Store (D-211), and the latest release on GitHub.
     expect(html).toMatch(/>Free for Windows\.</);
     expect(html).not.toMatch(/macOS|Linux|\.dmg|AppImage/);
-    expect(html).toMatch(/href="https:\/\/github\.com\/prabinpebam\/focus-notes\/releases\/latest"[^>]*>Download from GitHub</);
-    // The Store button waits for landing.json's storeUrl (D-202); the downloads link to Help's install section either way.
-    if (!landing.storeUrl) expect(html).not.toMatch(/apps\.microsoft\.com|Get it from Microsoft/);
+    expect(html).toMatch(/href="https:\/\/github\.com\/prabinpebam\/focus-notes\/releases\/latest"[^>]*>Or download the installer from GitHub</);
+    // The downloads link to Help's install section.
     expect(html).toMatch(/href="help\/install-focus-notes\/#install"[^>]*>How to install</);
     // The demo is retired (D-292, WP-10.6): nothing links to it.
     expect(html).not.toMatch(/Try the demo/);
@@ -161,14 +163,14 @@ describe("the site's check fails on what HLP-03 and PRV-01 forbid", () => {
     expect(problems.some((p) => p.includes("#here"))).toBe(false);
   });
 
-  it("with a storeUrl, the Store button leads and GitHub follows, and the check accepts the Store's origin", async () => {
+  it("D-445: with a storeUrl, the Store badge leads and GitHub follows, and the check accepts the Store's origin", async () => {
     const src = await readContent(content);
     const storeUrl = "https://apps.microsoft.com/detail/9test";
     const files = renderSite({ ...src, landing: { ...src.landing, storeUrl } }, { assets: { css: [], fonts: [] } });
     const html = files.find((f) => f.file === "index.html").html;
     const download = html.slice(html.indexOf('id="download"'));
-    expect(download).toMatch(new RegExp(`href="${storeUrl}" rel="noreferrer"[^>]*>Get it from Microsoft<[\\s\\S]*releases/latest" rel="noreferrer"[^>]*>Download from GitHub<`));
-    // Turning the Store button on keeps the landing page within its word budget (D-434).
+    expect(download).toMatch(new RegExp(`href="${storeUrl}" rel="noreferrer"[^>]*><picture>[\\s\\S]*alt="Download from the Microsoft Store"[\\s\\S]*releases/latest" rel="noreferrer"[^>]*>Or download the installer from GitHub<`));
+    // Turning the Store badge on keeps the landing page within its word budget (D-434).
     expect(visibleText(html).words).toBeLessThanOrEqual(LANDING_WORDS);
     const out = join(tmp, "store");
     await mkdir(out, { recursive: true });

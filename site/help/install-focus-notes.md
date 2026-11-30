@@ -5,31 +5,50 @@ updated: 2026-11-30
 ---
 # Install Focus Notes on Windows
 
-Download Focus Notes, install it, and open it for the first time.
+Get Focus Notes from the Microsoft Store, or download the installer from GitHub, and open it for the first time.
 
-> **TL;DR.** Download `Focus-Notes-<version>-win-x64.exe` from the [latest release on GitHub](https://github.com/prabinpebam/focus-notes/releases/latest), open it, and follow the installer. If Windows SmartScreen warns you, choose **More info**, then **Run anyway**. Focus Notes opens ready to write.
+> **TL;DR.** Open [Focus Notes in the Microsoft Store](https://apps.microsoft.com/detail/9p8klfpdmhk3) and choose **Install**. The Store version updates itself and needs nothing else. If you can't use the Store, download the installer from the [latest release on GitHub](https://github.com/prabinpebam/focus-notes/releases/latest) instead. Either way, Focus Notes opens ready to write.
 
 **Applies to:** Windows 10 (October 2018 Update or later) and Windows 11, 64-bit. You don't need a GitHub account to install or to write.
 
-## Download
+## Get it from the Microsoft Store {#store}
+
+This is the way we recommend.
+
+1. Open [Focus Notes in the Microsoft Store](https://apps.microsoft.com/detail/9p8klfpdmhk3). You can also open the **Microsoft Store** app and search for *Focus Notes*.
+2. Choose **Install**. If your browser asks to open the Microsoft Store app, allow it, then choose **Install** there.
+3. When it's done, choose **Open**.
+
+**Result:** Focus Notes is installed for your Windows account, with a Start menu entry. The Store keeps it up to date.
+
+![Focus Notes in the Microsoft Store: its icon, Prabin Pebam as the publisher, the line A calm writing app, and the Install button.](media/help-store-page-light.png "Choose Install. The Store does the rest.")
+
+## Or download the installer from GitHub {#install}
+
+Use this when the Store isn't available, for example on a computer where your organisation turned it off.
 
 1. Go to the [latest release](https://github.com/prabinpebam/focus-notes/releases/latest).
-2. Under **Assets**, download `Focus-Notes-<version>-win-x64.exe`. The `…-store-x64.msix` file above it is the Microsoft Store package; you don't need it.
+2. Under **Assets**, download `Focus-Notes-<version>-win-x64.exe`. The `…-store-x64.msix` file is the Store's package; you don't need it.
+3. Open the file you downloaded.
+4. If **Windows protected your PC** appears, choose **More info**, then **Run anyway**. The installer isn't signed yet, so Windows doesn't know it; see [Windows warns about the download](#smartscreen).
+5. Read and accept the licence terms, keep the suggested folder or choose another, then choose **Install**.
+6. Choose **Finish**.
 
-The release also lists `SHA256SUMS`, the checksums that let you confirm the file wasn't changed on the way.
+**Result:** Focus Notes installs for your Windows account only, with a Start menu entry. The release also lists `SHA256SUMS`, the checksums that let you confirm the file wasn't changed on the way.
 
-![The Focus Notes release page on GitHub, with the Windows installer file highlighted under Assets.](media/help-store-listing-light.png "The Windows installer is the file ending in win-x64.exe.")
+![The Focus Notes release page on GitHub, with the Windows installer file highlighted under Assets.](media/help-github-release-light.png "The Windows installer is the file ending in win-x64.exe.")
 
-## Install {#install}
+## Which one should I choose? {#which}
 
-1. Open the file you downloaded.
-2. If **Windows protected your PC** appears, choose **More info**, then **Run anyway**. The builds aren't signed yet, so Windows doesn't know the app; see [Windows warns about the download](#smartscreen).
-3. Read and accept the licence terms.
-4. Keep the suggested folder, or choose another, then choose **Install**.
-5. Choose **Finish**.
+Both are the same app, and your notes work the same in either.
 
-**Result:** Focus Notes installs for your Windows account only, with a Start menu entry. It brings its own copy of Git, the tool that records each version of your notes.
+| What differs | Microsoft Store | Installer from GitHub |
+| --- | --- | --- |
+| **Updates** | By themselves, through the Store | Download and run each new installer |
+| **Git** (the tool that records each version of your notes) | Built in | Uses the Git on this computer; the first launch helps you install it |
+| **Windows warning** | None: the Store signs it | *Windows protected your PC* until the installer is signed |
 
+You can [move from the installer to the Store version](../switch-to-the-store-version/) later without losing anything.
 
 ## Open it the first time
 
@@ -41,28 +60,25 @@ When you want your notes in a project with their own history, or backed up on Gi
 
 ## Windows warns about the download {#smartscreen}
 
-Microsoft Defender SmartScreen warns about apps that aren't signed or that few people have installed yet. Focus Notes builds aren't signed yet.
+This applies only to the installer from GitHub. Microsoft Defender SmartScreen warns about apps that aren't signed or that few people have installed yet.
 
 - **To check the file first:** compare its SHA-256 checksum with the one in `SHA256SUMS` on the release page. In PowerShell, run `Get-FileHash .\Focus-Notes-<version>-win-x64.exe`.
 - **To install anyway:** choose **More info**, then **Run anyway**.
-- **If your organisation blocks it:** ask whoever manages your computer. Focus Notes can't change that.
+- **To avoid the warning:** [get it from the Microsoft Store](#store) instead.
 
 More, including browser warnings: [Windows warns about the download](../download-warning/).
 
-## Updates
-
-To update, download the newer installer from the [latest release](https://github.com/prabinpebam/focus-notes/releases/latest) and run it. Your notes and projects are kept: they live in their own folders, not in the app.
-
 ## If something goes wrong
 
+- The Store won't install it, or **Install** does nothing: see [Can't install from the Microsoft Store](../cant-install-from-store/).
 - *Windows protected your PC*, or your browser warns about the file: see [Windows warns about the download](../download-warning/).
-- Focus Notes says Git is missing or too old: see [Git isn't installed or is too old](../git-missing/).
+- The installer version says Git is missing or too old: see [Git isn't installed or is too old](../git-missing/).
 - Anything else: start from the message's words in [Fix a problem](../fix-a-problem/).
 
 ## Related
 
+- [Update Focus Notes](../update-focus-notes/)
 - [Start a project on this computer or on GitHub](../start-a-project/)
-- [Connect your GitHub account](../connect-github/)
 - [Is Focus Notes right for me?](../is-focus-notes-right-for-me/)
 
 ---

@@ -105,11 +105,11 @@ test("the site's navigation reaches each address, the skip link goes to the cont
   await nav.getByRole("link", { name: "Download" }).click();
   await expect(page).toHaveURL(`${origin}/#download`);
   await expect(page.locator("#download")).toBeInViewport();
-  await expect(page.getByRole("link", { name: "Download from GitHub" })).toHaveAttribute("href", "https://github.com/prabinpebam/focus-notes/releases/latest");
-  // The Store button waits for landing.json's storeUrl (D-202); the downloads link to Help's install section.
+  // D-445: the Microsoft Store's badge leads, the GitHub installer follows, and the downloads link to Help's install section.
   const download = page.locator("#download");
-  await expect(download.getByRole("link", { name: "Get it from Microsoft" })).toHaveCount(landing.storeUrl ? 1 : 0);
-  if (landing.storeUrl) await expect(download.getByRole("link", { name: "Get it from Microsoft" })).toHaveAttribute("href", landing.storeUrl);
+  await expect(download.getByRole("link", { name: "Or download the installer from GitHub" })).toHaveAttribute("href", "https://github.com/prabinpebam/focus-notes/releases/latest");
+  await expect(download.getByRole("link", { name: "Download from the Microsoft Store" })).toHaveCount(landing.storeUrl ? 1 : 0);
+  if (landing.storeUrl) await expect(download.getByRole("link", { name: "Download from the Microsoft Store" })).toHaveAttribute("href", landing.storeUrl);
   await expect(download.getByRole("link", { name: "How to install" })).toHaveAttribute("href", "help/install-focus-notes/#install");
   await page.goto(`${origin}/download/`);
   await expect(page).toHaveURL(`${origin}/#download`);
@@ -179,7 +179,7 @@ test("D-167: public note pages stay at /n/ and the share reader at /s/, where th
 });
 
 test("D-437: every scene follows the visitor's setting, light on a light page and dark on a dark one, with no script", async ({ page }) => {
-  const shown = () => page.locator("main img").evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).currentSrc.split("/").at(-1)!.replace(/-\d+\.\w+$/, "")));
+  const shown = () => page.locator("main picture[data-tone] img").evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).currentSrc.split("/").at(-1)!.replace(/-\d+\.\w+$/, "")));
   const load = async () => { for (const img of await page.locator("main img").all()) await img.scrollIntoViewIfNeeded(); };
   const all = JSON.parse(await readFile(join(repo, "site", "landing.json"), "utf8")) as { hero: { scene: string; dark: string }; features: { image: { scene: string; dark: string } }[] };
   const images = [all.hero, ...all.features.map((f) => f.image)];
@@ -187,10 +187,14 @@ test("D-437: every scene follows the visitor's setting, light on a light page an
   await page.goto(`${origin}/`);
   await load();
   expect(await shown()).toEqual(images.map((i) => i.scene));
+  // D-445: the Store badge, Microsoft's dark artwork on a light page, from the site itself.
+  const badges = () => page.getByRole("link", { name: "Download from the Microsoft Store" }).locator("img").evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).currentSrc.split("/").at(-1)));
+  expect(await badges()).toEqual(["store-badge-dark.svg", "store-badge-dark.svg"]);
   await page.emulateMedia({ colorScheme: "dark" });
   await page.reload();
   await load();
   expect(await shown()).toEqual(images.map((i) => i.dark));
+  expect(await badges()).toEqual(["store-badge-light.svg", "store-badge-light.svg"]);
   expect(await page.locator("main img").evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).naturalWidth > 0))).toBe(true);
   // A dark window on this dark page glows.
   const glow = await page.locator('picture[data-tone="dark"]').first().evaluate((e) => getComputedStyle(e).boxShadow);

@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 What to do when Focus Notes says it can't find or start Git, the tool that keeps each version of your notes.
 
-> **TL;DR.** Focus Notes on Windows brings its own Git, so this is rare. If **Focus Notes can't start Git**, repair Focus Notes in **Windows Settings → Apps → Installed apps**. If Git is **too old** or **isn't installed**, install it with `winget install --id Git.Git -e`, then choose **Check again**.
+> **TL;DR.** The Microsoft Store version brings its own Git; the installer from GitHub uses the Git on this computer. If **Focus Notes can't start Git**, repair Focus Notes in **Windows Settings → Apps → Installed apps**. If Git is **too old** or **isn't installed**, install it with `winget install --id Git.Git -e` and choose **Check again**, or [switch to the Store version](../switch-to-the-store-version/), which has Git built in.
 
 **Applies to:** the desktop app on Windows.
 
@@ -24,10 +24,10 @@ What to do when Focus Notes says it can't find or start Git, the tool that keeps
 
 ## Git that comes with Focus Notes didn't start {#bundled-broken}
 
-Focus Notes installs its own copy of Git. If it won't start, part of the app's files is missing or blocked.
+The Microsoft Store version has its own copy of Git. If it won't start, part of the app's files is missing or blocked.
 
 1. Open **Windows Settings → Apps → Installed apps**.
-2. Find **Focus Notes**, choose **⋯**, then **Modify** or **Repair** if Windows offers it. Otherwise run the [installer](../install-focus-notes/) again; your notes are kept.
+2. Find **Focus Notes**, choose **⋯**, then **Advanced options**, and choose **Repair**. If that doesn't help, choose **Reset**, or [install it again](../install-focus-notes/#store); your notes are kept.
 3. Go back to Focus Notes and choose **Check again**.
 
 If security software quarantined a file, allow Focus Notes in it, then check again.

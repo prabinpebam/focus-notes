@@ -55,7 +55,7 @@ These are the same causes as a backup that stops: see [Git doesn't know your nam
 
 ## Starter notes are missing {#starter-missing}
 
-Part of Focus Notes' own files is missing. Run the [installer](../install-focus-notes/#install) again; your notes are kept. Then try again.
+Part of Focus Notes' own files is missing. [Install Focus Notes](../install-focus-notes/) again, from the Store or GitHub; your notes are kept. Then try again.
 
 ## Created but didn't open {#didnt-open}
 

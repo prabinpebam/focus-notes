@@ -11,6 +11,8 @@ import { BLOCK_LIST_SCHEMA } from "./public-page.ts";
 export const SITE_REPOSITORY = "https://github.com/prabinpebam/focus-notes";
 /** The newest release's installers and checksums: GitHub's stable address, so the site never needs updating for a release. */
 export const SITE_RELEASES = `${SITE_REPOSITORY}/releases/latest`;
+/** Focus Notes in the Microsoft Store (D-445): the primary download, its product ID 9P8KLFPDMHK3, with no language or market in the address. */
+export const SITE_STORE = "https://apps.microsoft.com/detail/9p8klfpdmhk3";
 /** The Microsoft Store's web origin: a landing page's `storeUrl` must be an app page there (D-202). */
 export const SITE_STORE_ORIGIN = "https://apps.microsoft.com";
 
@@ -73,14 +75,14 @@ export function siteHref(from: string, to: string): string {
 
 /** The chrome every site page shares (`vm.site`): its links, relative to the page, and which one is current. */
 export interface SiteChromeModel extends Record<string, unknown> {
-  home: string; help: string; demo: string; download: string; privacy: string; app: string; notes: string; docs: string; source: string; releases: string;
+  home: string; help: string; demo: string; download: string; privacy: string; app: string; notes: string; docs: string; source: string; releases: string; store: string;
   currentDemo: boolean;
 }
 export function siteChrome(path: string): SiteChromeModel {
   const to = (p: string) => siteHref(path, p);
   return {
     home: to(SITE_PATHS.home), help: to(SITE_PATHS.help), demo: to(SITE_PATHS.demo), download: to(SITE_PATHS.download), privacy: to(SITE_PATHS.privacy),
-    app: to(SITE_PATHS.app), notes: to(SITE_PATHS.notes), docs: to(SITE_PATHS.docs), source: SITE_REPOSITORY, releases: SITE_RELEASES,
+    app: to(SITE_PATHS.app), notes: to(SITE_PATHS.notes), docs: to(SITE_PATHS.docs), source: SITE_REPOSITORY, releases: SITE_RELEASES, store: SITE_STORE,
     currentDemo: path.startsWith(SITE_PATHS.demo),
   };
 }
@@ -249,8 +251,12 @@ export interface LandingModel extends Record<string, unknown> {
   downloadAnchor: string;
   hasStore: boolean;
   storeUrl: string;
+  /** Microsoft's "Download from the Microsoft Store" badge, served from the site (D-445): the dark artwork on a light page, the light one on a dark page. */
+  storeBadge: { src: string; darkSrc: string; width: number; height: number };
   installHelp: string;
 }
+/** Microsoft's badge artwork, unchanged, in site/media (D-445; never loaded from Microsoft). */
+export const STORE_BADGE = { src: "media/store-badge-dark.svg", darkSrc: "media/store-badge-light.svg", width: 161, height: 44 } as const;
 /** A Store app page, exactly: https, that host, no userinfo or port, `/detail/<product ID>`, an optional query. */
 const STORE_APP_PAGE = /^https:\/\/apps\.microsoft\.com\/detail\/[A-Za-z0-9]+\/?(\?[^\s"'<>#]*)?$/;
 export const countWords = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length;
@@ -289,7 +295,7 @@ export function landingModel(c: LandingContent): LandingModel {
   if (over.length) throw new Error(`site/landing.json: ${over.join("; ")} (D-174).`);
   return {
     heroAnchor: LANDING_HERO, headline: c.headline, line: c.line, hero, features, closingAnchor: LANDING_CLOSING, closing: c.closing, downloadAnchor: LANDING_DOWNLOAD,
-    hasStore: Boolean(storeUrl), storeUrl, installHelp: HELP_INSTALL,
+    hasStore: Boolean(storeUrl), storeUrl, storeBadge: { ...STORE_BADGE }, installHelp: HELP_INSTALL,
   };
 }
 
@@ -300,7 +306,7 @@ const vm = (id: string, properties: Record<string, JsonSchema>) => ({ id, schema
 const LANDING_IMAGE: JsonSchema = { type: "object", properties: { ...IMAGE.properties, darkSrcSet: { type: "string" }, darkAvifSet: { type: "string" }, tone: { type: "string", enum: ["light", "dark"] } } };
 /** The site's view models, filled by the site's renderer (WP-10.1), not the app. */
 export const SITE_VIEW_MODELS = [
-  vm("vm.site", Object.fromEntries([...Object.keys(SITE_PATHS), "source", "releases"].map((k) => [k, { type: "string", description: `The ${k} link, relative to the page.` } as JsonSchema])
+  vm("vm.site", Object.fromEntries([...Object.keys(SITE_PATHS), "source", "releases", "store"].map((k) => [k, { type: "string", description: `The ${k} link, relative to the page.` } as JsonSchema])
     .concat([["currentDemo", { type: "boolean" }]]))),
   vm("vm.sitePage", { title: BLOCKS, body: BLOCKS }),
   vm("vm.siteHelp", { title: BLOCKS, crumbs: BLOCKS, hasReview: { type: "boolean" }, review: BLOCKS, hasSummary: { type: "boolean" }, summary: BLOCKS, body: BLOCKS }),
@@ -315,6 +321,7 @@ export const SITE_VIEW_MODELS = [
     downloadAnchor: { type: "string" },
     hasStore: { type: "boolean" },
     storeUrl: { type: "string" },
+    storeBadge: { type: "object", properties: { src: { type: "string" }, darkSrc: { type: "string" }, width: { type: "number" }, height: { type: "number" } } },
     installHelp: { type: "string" },
   }),
 ] as const;

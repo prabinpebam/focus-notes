@@ -108,6 +108,17 @@
                   "type": "SiteLink",
                   "props": {
                     "label": {
+                      "t": "site.footer.store"
+                    },
+                    "href": {
+                      "get": "vm.site.store"
+                    }
+                  }
+                },
+                {
+                  "type": "SiteLink",
+                  "props": {
+                    "label": {
                       "t": "site.footer.app"
                     },
                     "href": {

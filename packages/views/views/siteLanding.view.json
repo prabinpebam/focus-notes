@@ -109,6 +109,17 @@
                   "type": "SiteLink",
                   "props": {
                     "label": {
+                      "t": "site.footer.store"
+                    },
+                    "href": {
+                      "get": "vm.site.store"
+                    }
+                  }
+                },
+                {
+                  "type": "SiteLink",
+                  "props": {
+                    "label": {
                       "t": "site.footer.docs"
                     },
                     "href": {
@@ -173,26 +184,77 @@
             }
           },
           {
-            "type": "Inline",
-            "props": {
-              "gap": "inlineItem",
-              "wrap": true,
-              "justify": "center"
+            "switch": {
+              "get": "vm.siteLanding.hasStore"
             },
-            "children": [
-              {
-                "type": "SiteLink",
+            "cases": {
+              "true": {
+                "type": "Inline",
                 "props": {
-                  "label": {
-                    "t": "site.cta.download"
+                  "gap": "inlineGroup",
+                  "wrap": true,
+                  "justify": "center"
+                },
+                "children": [
+                  {
+                    "type": "SiteBadge",
+                    "props": {
+                      "label": {
+                        "t": "site.download.store"
+                      },
+                      "href": {
+                        "get": "vm.siteLanding.storeUrl"
+                      },
+                      "src": {
+                        "get": "vm.siteLanding.storeBadge.src"
+                      },
+                      "darkSrc": {
+                        "get": "vm.siteLanding.storeBadge.darkSrc"
+                      },
+                      "width": {
+                        "get": "vm.siteLanding.storeBadge.width"
+                      },
+                      "height": {
+                        "get": "vm.siteLanding.storeBadge.height"
+                      }
+                    }
                   },
-                  "href": {
-                    "get": "vm.site.download"
-                  },
-                  "variant": "primary"
-                }
+                  {
+                    "type": "SiteLink",
+                    "props": {
+                      "label": {
+                        "t": "site.download.orGitHub"
+                      },
+                      "href": {
+                        "get": "vm.site.releases"
+                      }
+                    }
+                  }
+                ]
+              },
+              "false": {
+                "type": "Inline",
+                "props": {
+                  "gap": "inlineItem",
+                  "wrap": true,
+                  "justify": "center"
+                },
+                "children": [
+                  {
+                    "type": "SiteLink",
+                    "props": {
+                      "label": {
+                        "t": "site.cta.download"
+                      },
+                      "href": {
+                        "get": "vm.site.download"
+                      },
+                      "variant": "primary"
+                    }
+                  }
+                ]
               }
-            ]
+            }
           },
           {
             "type": "SiteFigure",
@@ -559,13 +621,13 @@
               "true": {
                 "type": "Inline",
                 "props": {
-                  "gap": "inlineItem",
+                  "gap": "inlineGroup",
                   "wrap": true,
                   "justify": "center"
                 },
                 "children": [
                   {
-                    "type": "SiteLink",
+                    "type": "SiteBadge",
                     "props": {
                       "label": {
                         "t": "site.download.store"
@@ -573,19 +635,29 @@
                       "href": {
                         "get": "vm.siteLanding.storeUrl"
                       },
-                      "variant": "primary"
+                      "src": {
+                        "get": "vm.siteLanding.storeBadge.src"
+                      },
+                      "darkSrc": {
+                        "get": "vm.siteLanding.storeBadge.darkSrc"
+                      },
+                      "width": {
+                        "get": "vm.siteLanding.storeBadge.width"
+                      },
+                      "height": {
+                        "get": "vm.siteLanding.storeBadge.height"
+                      }
                     }
                   },
                   {
                     "type": "SiteLink",
                     "props": {
                       "label": {
-                        "t": "site.download.cta"
+                        "t": "site.download.orGitHub"
                       },
                       "href": {
                         "get": "vm.site.releases"
-                      },
-                      "variant": "secondary"
+                      }
                     }
                   }
                 ]

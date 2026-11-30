@@ -29,11 +29,14 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `install-focus-notes` | Install Focus Notes on Windows | how-to | Done | UC-HELP-01, UC-SAFE-04 | — | `store-listing` (the GitHub release page, a browser capture), `first-launch` |
+| `install-focus-notes` | Install Focus Notes on Windows | how-to | Done | UC-HELP-01, UC-SAFE-04 | — | `store-page` (the Store listing, a browser capture), `github-release` (the GitHub release page, a browser capture), `first-launch` |
 | `start-a-project` | Start a project on this computer or on GitHub | getting started | Draft (waits on in-app link, WP-10.7) | UC-PROJ-01, UC-SETUP-05, UC-CANVAS-01 | `project.new.problem.*` (via `project-setup-stopped`) | `new-project-name`, `new-project-where`, `new-project-look`, `new-project-review`, `new-project-progress`, `project-first-note` |
 | `connect-github` | Connect your GitHub account | how-to | Draft (waits on in-app link, WP-10.7) | UC-SETUP-01, UC-SETUP-03 | `toast.signOutFailed` | `settings-account-signed-out`, `sign-in-device-code`, `settings-account-signed-in` |
 | `open-a-project-or-file` | Open a project or a file | how-to | Draft (waits on in-app link, WP-10.7) | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | `file.settings.copyFailed` | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
 | `is-focus-notes-right-for-me` | Is Focus Notes right for me? | FAQ | Done | UC-HELP-01, UC-OWN-01 | — | `hero-note` |
+| `update-focus-notes` | Update Focus Notes | how-to | Draft (H2 needs a real Store install) | UC-HELP-01 | — | — (the Store app's own Library; never captured) |
+| `switch-to-the-store-version` | Move from the installer to the Store version | how-to | Draft (H2 needs a real Store install) | UC-HELP-01, UC-OWN-01 | — | — |
+| `uninstall-focus-notes` | Uninstall Focus Notes | how-to | Draft (H2 needs a real Store install) | UC-HELP-01, UC-OWN-01 | — | — (Windows Settings; never captured) |
 
 <h3 id="plan-write">Write</h3>
 
@@ -107,6 +110,7 @@ Each article starts from the message's exact words, gives the causes in order of
 | `delete-project-stopped` | Deleting a project stopped | Draft (waits on in-app link, WP-10.7) | UC-HELP-05, UC-PROJ-13 | `project.delete.problem.*`, `project.delete.step.*`, `project.delete.exportFailed`, `remove.failed`, `toast.cleanupFailed`, `toast.workspaceUpdateFailed` | `problem-delete-not-admin` |
 | `file-action-failed` | A note or folder couldn't be moved, renamed or opened | Draft (waits on the Files recapture and WP-10.7) | UC-HELP-05, UC-FILE-06, UC-FILE-07 | `files.*Failed`, `files.nameError.*`, `files.reason.*`, `files.deleting.*`, `image.*` read, save, copy and edit failures, `toast.reveal*`, `toast.copy*`, `toast.exportFailed`, `toast.importFailed`, `format.link.copyFailed` | `problem-name-taken` |
 | `download-warning` | Windows warns about the download | Done | UC-HELP-05, UC-HELP-01 | — (before the app runs) | — (a Windows dialog; never captured from the screen) |
+| `cant-install-from-store` | Can't install from the Microsoft Store | Draft (H2 needs a real Store install) | UC-HELP-05, UC-HELP-01 | — (the Store's own messages, before the app runs) | — (the Store app; never captured) |
 | `report-a-problem` | Report a problem or suggest an idea | Draft (waits on in-app link, WP-10.7) | UC-SAFE-07 | `feedback.problem.*`, `diagnostics.failed`, `app.viewFailed`, `task.failed`, `toast.actionFailed` | `feedback-problem`, `feedback-sent` |
 
 <h3 id="plan-reference">Reference</h3>
@@ -120,7 +124,7 @@ Each article starts from the message's exact words, gives the causes in order of
 
 **Moved to the team docs (D-442):** *Use the command-line tool* and *Open notes with focus-notes:// links* are developer material, now only in [Agents and automation](../architecture/agents.md#command-line-tool); Help doesn't link to them, and `agents.cli.failed` is fixed in place by Settings → Agents.
 
-**Totals:** Get started 5, Write 12, Organize 7, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4: **56 articles**, of which 11 are *Done* (they meet the [Help article DoD](../plan/definition-of-done.md#help-article-definition-of-done)) and 45 *Draft*, most waiting only on their in-app link (WP-10.7), and 0 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 8, Write 12, Organize 7, Save and back up 6, Private notes and sharing 7, Fix a problem 16, Reference 4: **60 articles**, of which 11 are *Done* (they meet the [Help article DoD](../plan/definition-of-done.md#help-article-definition-of-done)) and 49 *Draft*, most waiting only on their in-app link (WP-10.7), and 0 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 

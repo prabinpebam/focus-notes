@@ -1,0 +1,8 @@
+{ "cmp": { "siteBadge": {
+  "$description": "A store badge on the product site (D-445): Microsoft's own artwork, unchanged, as a link; only its focus ring is ours.",
+  "radius": { "$type": "dimension", "$value": "{radius.control}" },
+  "hit": { "$type": "dimension", "$value": "{size.hit}" },
+  "focusRing": { "$type": "color", "$value": "{color.focusRing}" },
+  "focusWidth": { "$type": "dimension", "$value": "{border.focus}" },
+  "focusOffset": { "$type": "dimension", "$value": "{border.focusOffset}" }
+} } }

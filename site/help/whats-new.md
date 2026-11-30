@@ -13,6 +13,10 @@ What each Focus Notes release brings, in plain words.
 
 ## 1.1.0 {#v1-1-0}
 
+### Getting Focus Notes {#getting-it}
+
+- **In the Microsoft Store:** [get it from the Store](../install-focus-notes/#store). It updates itself and has Git built in. The installer from GitHub is still there.
+
 ### Projects {#projects}
 
 - **Projects:** each is its own folder and window, with its own colour and optional logo. Make one on this computer or on GitHub, or open one from GitHub. See [Start a project](../start-a-project/).
@@ -44,7 +48,7 @@ What each Focus Notes release brings, in plain words.
 
 ## Related
 
-- [Install Focus Notes on Windows](../install-focus-notes/#updates)
+- [Update Focus Notes](../update-focus-notes/)
 - [Get started](../get-started/)
 
 ---

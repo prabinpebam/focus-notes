@@ -11,6 +11,7 @@ What to do when Focus Notes shows a problem, starting from its exact words.
 ## Getting set up
 
 - [Windows warns about the download](../download-warning/)
+- [Can't install from the Microsoft Store](../cant-install-from-store/)
 - [Git isn't installed or is too old](../git-missing/)
 - [Can't sign in to GitHub, or the code doesn't appear](../cant-sign-in/)
 - [Making or opening a project stopped](../project-setup-stopped/)
