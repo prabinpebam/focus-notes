@@ -13,6 +13,7 @@
 - **Screenshots (HelpLightbox):** a screenshot opens in a full-screen modal dialog: Previous and Next through the article's screenshots, Actual size or Fit, its caption and description; Escape closes and focus returns to the picture; no motion.
 - **Code (NoteContent in Help):** Copy on every code block, with its pending and copied states and a polite announcement; headings carry a link to themselves; previous and next article end each article.
 - **Help's own script (`help.js`, about 5 kB):** the product site's first script, on Help pages only, from the site itself. Help pages' policy adds `script-src 'self'; connect-src 'self'`; nothing loads from or goes to another origin, and every page still reads and navigates without it.
+- **Landing gate (Coordinator13, 30 November):** the shell lands only when all three hold: the owner approves it; a security review of `help.js` and the Help-only policy (the security-reviewer agent) has no open findings; and `tools/test/site-build.test.mjs` is updated (Help pages carry `help.js` and the wider policy, the site's other pages carry no script, production has no review banner or planned stubs).
 
 **Affects:** [Product site and help](../product/site-and-help.md#the-help-centre), WP-10.2, HLP-02, HLP-07, HLP-08, HLP-09; D-442.
 
