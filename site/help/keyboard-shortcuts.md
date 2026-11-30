@@ -29,7 +29,7 @@ Press `Ctrl+Shift+/`, or type *keyboard shortcuts* in **Actions**. Search by nam
 | `Ctrl+Shift+D` or `F8` | Focus mode |
 | `Ctrl+Shift+L` | Switch light and dark |
 | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Bigger / smaller / usual text size |
-| `Ctrl+.` or `F10` | Show the toolbar |
+| `Ctrl+.` or `F10` | Show the toolbar, like choosing the trigger at the top of the window |
 | `Ctrl+,` | Settings |
 | `Ctrl+Shift+E` | Show the current note in Files |
 | `F6` | Move to a notification |

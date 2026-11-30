@@ -13,7 +13,7 @@ Let someone read one private note or folder, sealed so only people with the link
 
 ## Choose and review what you share {#review}
 
-1. In **Files**, open the note or folder's menu and choose **Share…**. For the note you're writing, use **⋯ → Note → Share…**.
+1. In **Files**, open the note or folder's menu and choose **Share…**. For the note you're writing, choose the trigger at the top of the window, then **⋯ → Note → Share…**.
 2. Check the name. For a folder, check how many notes and folders it holds; **Review contents** opens a read-only list. Choose **Done** or press `Esc` to go back.
 3. For a folder, choose whether to **Include notes added later**. It starts off.
 

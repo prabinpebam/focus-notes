@@ -58,7 +58,7 @@ Right-click one image:
 
 ## Print images {#print}
 
-Choose **More → Print…** on the toolbar, or type *print* in **Actions** and choose **Print this note…**. Then choose a printer or **Save as PDF**. Pictures fit inside the margins, stay on one page and keep their captions. While they're prepared, **Preparing images for print…** shows with **Cancel**. A missing picture prints its description in italic, or **Image unavailable** if it has none. Printing never changes your note.
+Choose the trigger, the small dot at the top of the window, then **⋯ → Print…** on the toolbar, or type *print* in **Actions** and choose **Print this note…**. Then choose a printer or **Save as PDF**. Pictures fit inside the margins, stay on one page and keep their captions. While they're prepared, **Preparing images for print…** shows with **Cancel**. A missing picture prints its description in italic, or **Image unavailable** if it has none. Printing never changes your note.
 
 ## If something goes wrong
 

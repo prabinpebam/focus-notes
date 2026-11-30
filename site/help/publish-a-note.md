@@ -7,13 +7,13 @@ updated: 2026-11-30
 
 Make a note a web page anyone can read, see when it's live, and take it down again.
 
-> **TL;DR.** In **Files**, open the note's menu and choose **Publish**, or use **⋯ → Note → Publish…**. Confirm what goes public. Its globe turns amber while GitHub Pages updates, then flashes green when the page is live. **Unpublish** takes it down.
+> **TL;DR.** In **Files**, open the note's menu and choose **Publish**, or choose the trigger at the top of the window, then **⋯ → Note → Publish…**. Confirm what goes public. Its globe turns amber while GitHub Pages updates, then flashes green when the page is live. **Unpublish** takes it down.
 
 **Applies to:** the desktop app on Windows, in a project on GitHub.
 
 ## Publish {#publish}
 
-1. In **Files**, open the note's menu and choose **Publish**. For the note you're writing, use **⋯ → Note → Publish…**.
+1. In **Files**, open the note's menu and choose **Publish**. For the note you're writing, choose the trigger at the top of the window, then **⋯ → Note → Publish…**.
 2. Read what will be public, marked **Will be public**, and choose **Publish**.
 
 The first time, Focus Notes asks to [turn on sharing](../turn-on-sharing/), which makes your website.

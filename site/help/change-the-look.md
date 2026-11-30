@@ -13,7 +13,7 @@ Pick a theme, switch between light and dark, and set the reading font, size and 
 
 ## Switch light and dark {#light-and-dark}
 
-- Press `Ctrl+Shift+L`, or choose the light and dark button on the toolbar.
+- Press `Ctrl+Shift+L`, or choose the trigger, the small dot at the top of the window, then the light and dark button on the toolbar.
 - To follow Windows instead, type *system* in **Actions** and choose **System**. **Light** and **Dark** fix one or the other.
 
 ## Choose a theme {#themes}

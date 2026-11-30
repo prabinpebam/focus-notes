@@ -19,7 +19,7 @@ In **Files**, a shared note or folder has a small person on the corner of its ic
 
 ## Copy, extend or withdraw a share {#share-details}
 
-1. In **Files**, open the shared item's menu and choose **Share details…**. For the note you're writing, use **⋯ → Note → Share details…**.
+1. In **Files**, open the shared item's menu and choose **Share details…**. For the note you're writing, choose the trigger at the top of the window, then **⋯ → Note → Share details…**.
 2. Find the share in the list. Each share that still works is listed.
 3. Choose what to do:
    - **Copy** copies its link, its access code or its share information at once. Nothing is uploaded.
