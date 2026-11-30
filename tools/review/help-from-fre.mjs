@@ -15,6 +15,7 @@ export const FROM_FRE = {
   "connect-problem-nohelper": "problem-helper-off",
   "connect-git-missing": "problem-git-missing",
   "ready-canvas": "first-launch",
+  "notes-folder-taken": "problem-folder-taken",
 };
 
 const [from, out = join("site", "help", "media")] = process.argv.slice(2);

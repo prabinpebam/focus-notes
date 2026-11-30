@@ -430,7 +430,14 @@ for (const theme of ["light", "dark"] as const) {
           win.webContents.send("sync:status", { git: true, state: "problem", problem: "auth", waiting: 3, remote: true });
         });
         await expect(saveIcon(s)).not.toHaveAttribute("data-state", "synced");
-        await backupDetails(s, "problem-backup-auth");
+        // The notification says it first; the card, opened from the status, says it with what's waiting.
+        await expect(toast(s, say("sync.problem.auth")).first()).toBeVisible({ timeout: 15_000 }).catch(() => {});
+        await page.locator("#toasts").getByRole("button", { name: /^(Close|Dismiss)/ }).first().click().catch(() => {});
+        await page.mouse.move(600, 300);
+        await saveIcon(s).hover();
+        const card = page.getByRole("dialog").filter({ hasText: /sign-in/ }).first();
+        await expect(card).toBeVisible({ timeout: 10_000 });
+        await s.region("problem-backup-auth", [saveIcon(s), card.locator("xpath=ancestor-or-self::*[@data-surface='popover'][1]")]);
         await page.mouse.move(600, 300);
       });
       // problem-name-taken waits for the Files change (D-444): a note renamed to a taken name is a toast
