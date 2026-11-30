@@ -41,6 +41,11 @@ export interface SiteDocument {
   preload: readonly string[];
   /** The site's own scripts (D-443: Help's search, screenshots and code); the policy then allows them and requests to the site itself. */
   scripts?: readonly string[];
+  /**
+   * The exact addresses the policy allows for those scripts and their requests (security review, D-443): on GitHub
+   * Pages, 'self' is the whole account's origin. Without them (a build with no site address), 'self'.
+   */
+  scriptSources?: { script: readonly string[]; connect: readonly string[] };
   /** The rendered view document. */
   body: string;
   lang?: string;
@@ -56,7 +61,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export function renderSiteDocument(d: SiteDocument): string {
   const head = [
     `<meta charset="utf-8" />`,
-    `<meta http-equiv="Content-Security-Policy" content="${d.scripts?.length ? `${SITE_CSP}; script-src 'self'; connect-src 'self'` : SITE_CSP}" />`,
+    `<meta http-equiv="Content-Security-Policy" content="${d.scripts?.length ? `${SITE_CSP}; script-src ${d.scriptSources?.script.map(esc).join(" ") || "'self'"}; connect-src ${d.scriptSources?.connect.map(esc).join(" ") || "'self'"}` : SITE_CSP}" />`,
     `<meta name="viewport" content="width=device-width, initial-scale=1" />`,
     `<meta name="color-scheme" content="light dark" />`,
     `<meta name="referrer" content="no-referrer" />`,

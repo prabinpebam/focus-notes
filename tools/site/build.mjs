@@ -153,7 +153,7 @@ export async function siteFiles(out) {
   const found = [];
   for await (const p of walk(out)) {
     const rel = relative(out, p).split(sep).join("/");
-    if (ROOT_PAGES.has(rel) || (rel.startsWith("help/") && rel.endsWith(".html")) || (rel.startsWith("assets/") && rel.endsWith(".css"))) found.push(rel);
+    if (ROOT_PAGES.has(rel) || (rel.startsWith("help/") && rel.endsWith(".html")) || (rel.startsWith("assets/") && (rel.endsWith(".css") || rel.endsWith(".js"))) || (rel.startsWith("help/") && rel.endsWith(".json"))) found.push(rel);
   }
   return found.sort();
 }
@@ -168,7 +168,9 @@ export async function checkSite(out, { assume = [], siteUrl } = {}) {
   for (const rel of await siteFiles(out)) {
     const body = await readFile(join(out, rel), "utf8");
     const css = rel.endsWith(".css");
-    const refs = css
+    // Help's script and search index (D-443): only scanned for other origins; they have no links to resolve.
+    const data = rel.endsWith(".js") || rel.endsWith(".json");
+    const refs = data ? [] : css
       ? [...body.matchAll(CSS_REF)].map((m) => ({ attr: "src", url: m[1] }))
       : [...body.matchAll(HTML_REF)].flatMap((m) => m[1].toLowerCase() === "srcset" ? m[2].split(",").map((c) => ({ attr: "src", url: c.trim().split(/\s+/)[0] })) : [{ attr: m[1], url: m[2].replace(/&amp;/g, "&") }]);
     const canonical = css ? undefined : /<link rel="canonical" href="([^"]*)"/.exec(body)?.[1];
@@ -209,9 +211,11 @@ export async function checkSite(out, { assume = [], siteUrl } = {}) {
       let origin;
       try { origin = new URL(url, "https://site.invalid/").origin; } catch { origin = undefined; }
       if (linked.has(url) && origin && LINK_ORIGINS.includes(origin)) continue;
+      // The search index quotes articles' text: an address a reader types for a server on their own computer isn't a request.
+      if (data && origin && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)) continue;
       problems.push(`${rel}: names another origin: ${url}`);
     }
-    if (css) continue;
+    if (css || data) continue;
     // Every image says what it shows and its size, so nothing shifts as it loads (D-174, PRF-12).
     for (const [img] of body.matchAll(/<img\b[^>]*>/g)) {
       if (!/\salt="[^"]+"/.test(img)) problems.push(`${rel}: an image has no alt text: ${img.slice(0, 80)}`);

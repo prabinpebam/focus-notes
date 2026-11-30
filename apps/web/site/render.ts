@@ -53,6 +53,10 @@ export function renderSite(src: SiteSource, o: SiteOptions): SiteFile[] {
       ...(o.siteUrl ? { canonical: new URL(path, o.siteUrl.endsWith("/") ? o.siteUrl : `${o.siteUrl}/`).href } : {}),
       stylesheets: o.assets.css.map(asset),
       ...(scripts.length ? { scripts: scripts.map(asset) } : {}),
+      ...(scripts.length && o.siteUrl ? { scriptSources: {
+        script: scripts.map((s) => new URL(`assets/${s}`, o.siteUrl!.endsWith("/") ? o.siteUrl! : `${o.siteUrl}/`).href),
+        connect: [new URL("help/search-index.json", o.siteUrl!.endsWith("/") ? o.siteUrl! : `${o.siteUrl}/`).href],
+      } } : {}),
       // The chrome is in the system's font; the content font's regular latin face is the one the first screen reads (PRF-12).
       // The landing page sets no note text, so it preloads no font (D-174).
       preload: home ? [] : o.assets.fonts.filter((f) => f.endsWith(".woff2") && f.includes("-latin-400-normal")).slice(0, 1).map(asset),

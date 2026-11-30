@@ -20,10 +20,12 @@ function search(box: HTMLElement) {
   let active = -1;
   const load = async () => { entries ??= await fetch(box.dataset.index!).then((r) => r.json() as Promise<Entry[]>).catch(() => []); return entries; };
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  // One pass over the raw text, then each piece escaped: a search word can't split an escape or a mark (security review, D-443).
+  const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const mark = (s: string, terms: string[]) => {
-    let out = esc(s);
-    for (const t of terms) out = out.replace(new RegExp(`\\b(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"), "<mark>$1</mark>");
-    return out;
+    if (!terms.length) return esc(s);
+    const parts = s.split(new RegExp(`\\b(${terms.map(reEsc).join("|")})`, "gi"));
+    return parts.map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join("");
   };
   const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
   const choose = (i: number) => {
@@ -32,7 +34,8 @@ function search(box: HTMLElement) {
     const el = list.children[i] as HTMLElement | undefined;
     if (el) { input.setAttribute("aria-activedescendant", el.id); el.scrollIntoView({ block: "nearest" }); }
   };
-  const go = (i: number) => { const r = results[i]; if (r) location.href = root + r.href; };
+  // Only the site's own Help addresses, as the index names them (security review, D-443).
+  const go = (i: number) => { const r = results[i]; if (r && /^help\/(?:[a-z0-9-]+\/)?(?:#[a-z0-9-]+)?$/.test(r.href)) location.href = root + r.href; };
   const run = async () => {
     const q = input.value.trim().toLowerCase();
     if (!q) { close(); status.textContent = ""; return; }
