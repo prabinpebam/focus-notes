@@ -220,7 +220,7 @@ export function TabSwitcher({ label, items, activeId = "", keyboard = false, rai
 
   if (!railShown && !keyboard) return null;
   return (
-    <div ref={rootRef} id={id} className={s.root} data-tab-switcher="">
+    <div ref={rootRef} id={id} className={s.root} data-tab-switcher="" data-card-shown={cardShown ? "" : undefined}>
       <span ref={probeRef} className={s.probe} aria-hidden="true" />
       <span ref={edgeRef} className={s.edgeProbe} aria-hidden="true" />
       {railShown ? (

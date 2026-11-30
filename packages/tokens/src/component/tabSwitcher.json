@@ -13,6 +13,7 @@
   "barCurrent": { "$type": "color", "$value": "{color.text}" },
   "radius": { "$type": "dimension", "$value": "{radius.round}" },
   "layer": { "$type": "number", "$value": "{layer.contextual}" },
+  "layerOpen": { "$type": "number", "$value": "{layer.anchored}", "$description": "While the card shows (Ctrl+Tab or hover), it floats above a docked Files panel, below dialogs (vq-review-30nov)." },
   "openDelay": { "$type": "duration", "$value": "{wait.hoverOpen}" },
   "closeDelay": { "$type": "duration", "$value": "{wait.hoverClose}" },
   "duration": { "$type": "duration", "$value": "{motion.enter}" },

@@ -2028,14 +2028,15 @@ export function registerFiles(ctx: Ctx) {
       type: "object",
       properties: { open: { type: "boolean" }, items: { type: "array", items: TREE_ITEM }, activeId: { type: "string" }, rail: { type: "array", items: TREE_ITEM }, railShown: { type: "boolean" }, menu: { type: "array", items: { type: "object", properties: { id: { type: "string" }, items: { type: "array", items: ctx.itemSchema } } } }, menuLabel: { type: "string" }, menuFor: { type: "string" } },
     },
-    reads: ["ui.files.switcher", "ui.files.opened", "ui.files.open", "ui.files.pinned", "ui.files.fits", "ui.files.selection", "ui.files.pins", "ui.files.expanded", "ui.files.collapsed", "commits", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
+    reads: ["ui.files.switcher", "ui.files.opened", "ui.files.open", "ui.files.pinned", "ui.files.fits", "ui.files.selection", "ui.files.pins", "ui.files.expanded", "ui.files.collapsed", "ui.files.label", "commits", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
     select: (s) => {
       const sw = s.ui.files.switcher;
       const itemOf = (path: string, current: boolean) => {
         const found = findNode(s.workspace.tree, path);
-        const label = found ? titleOfNode(found.node) : stemOf(path.split(/[\\/:]/).at(-1) ?? path);
+        // D-444: the same name as the note's Opened files tab, by the Files label setting.
+        const label = found ? labelOfNode(found.node, s.ui.files.label) : stemOf(path.split(/[\\/:]/).at(-1) ?? path);
         return {
-          id: path, kind: "note", level: 1, label, title: path,
+          id: path, kind: "note", level: 1, label, title: (found && hoverOfNode(found.node, s.ui.files.label)) || path,
           current,
           description: "", detail: "", parent: "",
           expanded: false, hasChildren: false, selected: false,

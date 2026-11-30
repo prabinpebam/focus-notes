@@ -5,7 +5,11 @@ import { tokens } from "@focus-notes/tokens";
 const t = tokens.cmp.tabSwitcher;
 
 /** Covers the window so the rail and card place against its left edge; only they take the pointer. */
-export const root = style({ position: "fixed", inset: 0, pointerEvents: "none", zIndex: t.layer });
+export const root = style({
+  position: "fixed", inset: 0, pointerEvents: "none", zIndex: t.layer,
+  // The card shown (Ctrl+Tab or hover) floats above a docked Files panel; at rest the rail stays a note control.
+  selectors: { "&[data-card-shown]": { zIndex: t.layerOpen } },
+});
 
 /** Resolves the rail's clearance from the text to pixels; never seen. */
 export const probe = style({ position: "absolute", insetInlineStart: 0, top: 0, width: t.clearance, height: 0, visibility: "hidden", pointerEvents: "none" });
