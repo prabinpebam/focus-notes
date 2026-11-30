@@ -44,8 +44,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" \
             --jq '.jobs[] | select(.name | test("windows"; "i")) | [.name, .conclusion] | @tsv' > jobs.tsv
           cat jobs.tsv
-          # The Windows unit and build job, and the four journey shards.
-          if [ "$(wc -l < jobs.tsv)" -lt 5 ]; then echo "::error::Expected at least 5 Windows jobs."; exit 1; fi
+          # The Windows unit and build job, and the eight journey shards.
+          if [ "$(wc -l < jobs.tsv)" -lt 9 ]; then echo "::error::Expected at least 9 Windows jobs."; exit 1; fi
           if awk -F'\t' '$2 != "success" { bad = 1 } END { exit !bad }' jobs.tsv; then
             echo "::error::A Windows job didn't pass, so this commit isn't published."; exit 1
           fi

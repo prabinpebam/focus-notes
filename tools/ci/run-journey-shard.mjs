@@ -6,7 +6,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const SHARDS = 4;
+const SHARDS = 8;
 const UNKNOWN_SECONDS = 60;
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 
@@ -31,7 +31,7 @@ export function verifyCoverage(files, bins) {
       bins.some(bin => !Number.isInteger(bin.shard) || bin.shard < 1 || bin.shard > SHARDS) ||
       new Set(files).size !== files.length || new Set(assigned).size !== assigned.length ||
       assigned.length !== files.length || [...assigned].sort(compare).some((file, i) => file !== expected[i])) {
-    throw new Error("Journey shard coverage must contain every current spec exactly once across four shards");
+    throw new Error("Journey shard coverage must contain every current spec exactly once across eight shards");
   }
 }
 
@@ -60,8 +60,8 @@ export function playwrightArgs(files) {
 
 export function parseArgs(args) {
   if (args.length === 1 && args[0] === "--check") return { check: true };
-  const match = args.length === 1 && /^--shard=([1-4])\/4$/.exec(args[0]);
-  if (!match) throw new Error("Usage: node tools/ci/run-journey-shard.mjs --shard=<1..4>/4 | --check");
+  const match = args.length === 1 && /^--shard=([1-8])\/8$/.exec(args[0]);
+  if (!match) throw new Error("Usage: node tools/ci/run-journey-shard.mjs --shard=<1..8>/8 | --check");
   return { shard: Number(match[1]), check: false };
 }
 

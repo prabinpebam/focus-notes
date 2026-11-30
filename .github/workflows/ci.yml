@@ -183,8 +183,9 @@ jobs:
           path: test-results/web
 
   # The Windows desktop journeys gate every merge (D-112). One runner took about 18 minutes for
-  # them, which made CI the constraint on every merge; four shards in parallel take a few
-  # minutes each (D-113).
+  # them, which made CI the constraint on every merge; four shards in parallel took a few
+  # minutes each (D-113). The suite doubled by 30 November (644 journeys, four shards at 17–27
+  # minutes), so eight shards, balanced by measured file time (tools/ci/journey-durations.json).
   journeys-windows:
     needs: changes
     if: needs.changes.outputs.desktop == 'true'
@@ -193,7 +194,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # check:spacing and the spacing journey run the pinned agentic-craft kit's linter and probe; only that public submodule, never private/.
@@ -215,10 +216,10 @@ jobs:
       - run: node packages/tokens/build.mjs
       - name: Build the desktop app
         run: pnpm --filter @focus-notes/desktop run build
-      - name: Journey tests (shard ${{ matrix.shard }} of 4)
+      - name: Journey tests (shard ${{ matrix.shard }} of 8)
         timeout-minutes: 30
         working-directory: apps/desktop
-        run: node ../../tools/ci/run-journey-shard.mjs --shard=${{ matrix.shard }}/4
+        run: node ../../tools/ci/run-journey-shard.mjs --shard=${{ matrix.shard }}/8
       - name: Keep test results
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { DATA_FILES, DATA_FOLDERS } from "../../../packages/core/src/inventory.ts";
 import { test, expect } from "./fixtures.ts";
-import { fileRow, launch, quit, tempDirs, windowBox, type Launched } from "./helpers.ts";
+import { fileRow, launch, quit, retryCollected, tempDirs, windowBox, type Launched } from "./helpers.ts";
 import { configureSharing, git, instance, write } from "./instance.ts";
 import { picture } from "./fre-fakes.ts";
 import { card, existingInstance, start as startFirstRun, world } from "./github-world.ts";
@@ -196,7 +196,8 @@ test("A crashed native panel reloads locally and opens safe Feedback without los
     expect(await l.page.evaluate(() => performance.timeOrigin)).toBe(origin);
     await expect(editor).toContainText("First line.");
     expect(readFileSync(note)).toEqual(bytes);
-    const windowCount = await l.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length);
+    // A read just after the panel's renderer crashed: the inspector may drop its answer (CI 46408825466).
+    const windowCount = await retryCollected(() => l.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length));
     expect(windowCount).toBe(1);
   } finally { await closeTestApp(l); }
 });
