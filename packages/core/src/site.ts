@@ -147,6 +147,8 @@ export interface HelpPageOptions {
   labels: { help: string; separator: string; review: Record<"planned" | "draft" | "done", string> };
   /** Whether a help page is on the site: a link to one that isn't (an article not written yet) keeps its words, unlinked. */
   exists?: (id: string) => boolean;
+  /** Help's sections and articles, for the navigation. */
+  outline?: HelpOutline;
 }
 /**
  * A help page's model (`vm.sitePage`): breadcrumbs, the review banner in a review build, and the body,
@@ -156,6 +158,22 @@ export interface HelpPageOptions {
 /** A help page (`vm.siteHelp`, D-442): its title, breadcrumbs, the review banner and TL;DR as filled bands (never a one-sided rule), and the body. */
 export interface HelpPageModel extends Record<string, unknown> {
   title: PMNode[]; crumbs: PMNode[]; hasReview: boolean; review: PMNode[]; hasSummary: boolean; summary: PMNode[]; body: PMNode[];
+  /** The navigation (sections at level 0, their articles at 1) and On this page (headings at 2 and 3), D-443. */
+  nav: HelpLinkModel[]; toc: HelpLinkModel[];
+  /** The search index and the site's root, relative to the page. */
+  searchIndex: string; root: string;
+}
+export interface HelpLinkModel { id: string; label: string; href: string; level: number; current?: boolean; open?: boolean }
+/** Help's sections in order, each with its articles in order (D-443): from the home's and the section pages' links. */
+export interface HelpOutline { sections: { id: string; title: string; articles: { id: string; title: string }[] }[] }
+/** The IDs a help page's Markdown links to, in order (`](../<id>/)` or `](<id>/)`). */
+export const helpLinksIn = (markdown: string): string[] => [...markdown.matchAll(/\]\((?:\.\.\/)?([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:#[^)]*)?\)/g)].map((m) => m[1]!);
+/** One entry of Help's search index (HLP-09, D-443): built with the site, read by the site's script. */
+export interface HelpSearchEntry { id: string; title: string; section: string; href: string; headings: { anchor: string; text: string }[]; text: string }
+export function helpSearchEntry(id: string, sectionTitle: string, m: HelpPageModel): HelpSearchEntry {
+  const headings = m.toc.map((h) => ({ anchor: h.href.slice(1), text: h.label }));
+  const text = [...m.summary, ...m.body].map((b) => plain(b.content ?? (b.text ? [b] : []))).join(" ").replace(/\s+/g, " ").trim().slice(0, 6000);
+  return { id, title: plain(m.title[0]?.content).trim(), section: sectionTitle, href: helpPath(id), headings, text };
 }
 export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel {
   const depth = o.id === "index" ? 0 : 1;
@@ -193,7 +211,17 @@ export function helpPageModel(c: SiteContent, o: HelpPageOptions): HelpPageModel
   const body = c.body.map(fix);
   const at = body.findIndex((b) => b.type === "blockquote" && /^TL;DR\./.test(plain(b.content?.[0]?.content).trim()));
   const summary = at >= 0 ? body.splice(at, 1)[0]!.content ?? [] : [];
-  return { title: c.title, crumbs, hasReview: review.length > 0, review, hasSummary: summary.length > 0, summary, body };
+  const rel = (id: string) => `${up}${id === "index" ? "" : `${id}/`}`;
+  const nav: HelpLinkModel[] = (o.outline?.sections ?? []).flatMap((sec) => {
+    const open = sec.id === o.id || sec.articles.some((a) => a.id === o.id);
+    return [
+      { id: sec.id, label: sec.title, href: rel(sec.id), level: 0, ...(sec.id === o.id ? { current: true } : {}), ...(open ? { open: true } : {}) },
+      ...sec.articles.filter((a) => !o.exists || o.exists(a.id)).map((a) => ({ id: a.id, label: a.title, href: rel(a.id), level: 1, ...(a.id === o.id ? { current: true } : {}) })),
+    ];
+  });
+  const toc: HelpLinkModel[] = body.filter((b) => b.type === "heading" && (b.attrs?.level === 2 || b.attrs?.level === 3) && typeof b.attrs?.anchor === "string")
+    .map((b) => ({ id: String(b.attrs!.anchor), label: plain(b.content).trim(), href: `#${String(b.attrs!.anchor)}`, level: Number(b.attrs!.level) }));
+  return { title: c.title, crumbs, hasReview: review.length > 0, review, hasSummary: summary.length > 0, summary, body, nav, toc, searchIndex: `${up}search-index.json`, root: `${up}../` };
 }
 
 /**
@@ -277,13 +305,17 @@ export function landingModel(c: LandingContent): LandingModel {
 
 const BLOCKS = BLOCK_LIST_SCHEMA;
 const IMAGE: JsonSchema = { type: "object", properties: Object.fromEntries(["src", "srcSet", "avifSet", "sizes", "alt"].map((k) => [k, { type: "string" } as JsonSchema]).concat([["width", { type: "number" }], ["height", { type: "number" }]])) };
+const HELP_LINKS: JsonSchema = { type: "array", items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, href: { type: "string" }, level: { type: "number" }, current: { type: "boolean" }, open: { type: "boolean" } } } };
 const vm = (id: string, properties: Record<string, JsonSchema>) => ({ id, schema: { type: "object" as const, properties } });
 /** The site's view models, filled by the site's renderer (WP-10.1), not the app. */
 export const SITE_VIEW_MODELS = [
   vm("vm.site", Object.fromEntries([...Object.keys(SITE_PATHS), "source", "releases"].map((k) => [k, { type: "string", description: `The ${k} link, relative to the page.` } as JsonSchema])
     .concat([["currentDemo", { type: "boolean" }]]))),
   vm("vm.sitePage", { title: BLOCKS, body: BLOCKS }),
-  vm("vm.siteHelp", { title: BLOCKS, crumbs: BLOCKS, hasReview: { type: "boolean" }, review: BLOCKS, hasSummary: { type: "boolean" }, summary: BLOCKS, body: BLOCKS }),
+  vm("vm.siteHelp", {
+    title: BLOCKS, crumbs: BLOCKS, hasReview: { type: "boolean" }, review: BLOCKS, hasSummary: { type: "boolean" }, summary: BLOCKS, body: BLOCKS,
+    nav: HELP_LINKS, toc: HELP_LINKS, searchIndex: { type: "string" }, root: { type: "string" },
+  }),
   vm("vm.siteLanding", {
     heroAnchor: { type: "string" },
     headline: { type: "string" },

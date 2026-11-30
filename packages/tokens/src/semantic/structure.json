@@ -386,6 +386,12 @@
       "$value": "{ref.size.1200}",
       "$description": "The product site's widest column: its screenshots (D-174)."
     },
+    "helpMeasure": { "$value": "{ref.size.760}", "$description": "Support Help's reading column: about 80 characters of the content font's body (D-443)." },
+    "helpNav": { "$value": "{ref.size.280}", "$description": "Support Help's left navigation (D-443)." },
+    "helpToc": { "$value": "{ref.size.240}", "$description": "Support Help's On this page column (D-443)." },
+    "helpSearch": { "$value": "{ref.size.320}", "$description": "Support Help's search field (D-443)." },
+    "helpResults": { "$value": "{ref.size.480}", "$description": "Support Help's search results (D-443)." },
+    "helpResultsHeight": { "$value": "{ref.size.60vh}", "$description": "The tallest Support Help's search results get before they scroll (D-443)." },
     "siteTile": {
       "$value": "{ref.size.158}",
       "$description": "The narrowest tile in the product site's grid (D-174)."

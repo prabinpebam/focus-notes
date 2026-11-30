@@ -8,7 +8,7 @@
   ],
   "focus": "page",
   "root": {
-    "type": "SitePage",
+    "type": "HelpLayout",
     "id": "page",
     "props": {
       "skipLabel": {
@@ -16,6 +16,9 @@
       },
       "navLabel": {
         "t": "site.nav.label"
+      },
+      "menuLabel": {
+        "t": "site.help.menu"
       }
     },
     "slots": {
@@ -54,6 +57,57 @@
               "get": "vm.site.download"
             },
             "variant": "nav"
+          }
+        }
+      ],
+      "search": [
+        {
+          "type": "HelpSearch",
+          "props": {
+            "label": {
+              "t": "site.help.search"
+            },
+            "placeholder": {
+              "t": "site.help.searchPlaceholder"
+            },
+            "index": {
+              "get": "vm.siteHelp.searchIndex"
+            },
+            "root": {
+              "get": "vm.siteHelp.root"
+            },
+            "empty": {
+              "t": "site.help.searchEmpty"
+            },
+            "resultsLabel": {
+              "t": "site.help.searchResults"
+            }
+          }
+        }
+      ],
+      "nav": [
+        {
+          "type": "HelpNav",
+          "props": {
+            "label": {
+              "t": "site.help.nav"
+            },
+            "links": {
+              "get": "vm.siteHelp.nav"
+            }
+          }
+        }
+      ],
+      "aside": [
+        {
+          "type": "HelpToc",
+          "props": {
+            "label": {
+              "t": "site.help.toc"
+            },
+            "links": {
+              "get": "vm.siteHelp.toc"
+            }
           }
         }
       ],

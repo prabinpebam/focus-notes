@@ -1,0 +1,87 @@
+{
+  "cmp": {
+    "helpSearch": {
+      "$description": "Support Help's search (D-443, HLP-09): the field in the header and its results as you type, with the section and a snippet.",
+      "fieldWidth": {
+        "$type": "dimension",
+        "$value": "{layout.helpSearch}"
+      },
+      "fieldBackground": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "fieldBorder": {
+        "$type": "color",
+        "$value": "{color.border}"
+      },
+      "borderWidth": {
+        "$type": "dimension",
+        "$value": "{border.hairline}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.small}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.insetSm}"
+      },
+      "resultsBackground": {
+        "$type": "color",
+        "$value": "{color.surfaceRaised}"
+      },
+      "resultsRadius": {
+        "$type": "dimension",
+        "$value": "{radius.sheet}"
+      },
+      "resultsPadding": {
+        "$type": "dimension",
+        "$value": "{space.scale.xs}"
+      },
+      "resultsMaxHeight": {
+        "$type": "dimension",
+        "$value": "{layout.helpResultsHeight}"
+      },
+      "resultsWidth": {
+        "$type": "dimension",
+        "$value": "{layout.helpResults}"
+      },
+      "resultsLayer": {
+        "$type": "number",
+        "$value": "{layer.toast}"
+      },
+      "itemPadding": {
+        "$type": "dimension",
+        "$value": "{space.insetSm}"
+      },
+      "itemGap": {
+        "$type": "dimension",
+        "$value": "{space.scale.xs}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{color.selection}"
+      },
+      "activeText": {
+        "$type": "color",
+        "$value": "{color.onSelection}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.textMuted}"
+      },
+      "match": {
+        "$type": "color",
+        "$value": "{color.findMatch}"
+      },
+      "focusRing": {
+        "$type": "color",
+        "$value": "{color.focusRing}"
+      },
+      "focusWidth": {
+        "$type": "dimension",
+        "$value": "{border.focus}"
+      }
+    }
+  }
+}

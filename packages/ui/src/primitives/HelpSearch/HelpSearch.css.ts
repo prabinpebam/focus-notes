@@ -1,0 +1,21 @@
+import { globalStyle, style } from "@vanilla-extract/css";
+import { tokens } from "@focus-notes/tokens";
+
+const t = tokens.cmp.helpSearch;
+export const root = style({ position: "relative", width: "100%", maxWidth: t.fieldWidth });
+export const field = style({
+  width: "100%", font: "inherit", color: "inherit", backgroundColor: t.fieldBackground,
+  borderStyle: "solid", borderWidth: t.borderWidth, borderColor: t.fieldBorder, borderRadius: t.radius, padding: t.padding,
+  selectors: { "&:focus-visible": { outlineStyle: "solid", outlineWidth: t.focusWidth, outlineColor: t.focusRing } },
+});
+export const results = style({
+  position: "absolute", insetInlineEnd: 0, insetBlockStart: "100%", zIndex: t.resultsLayer, width: t.resultsWidth, maxWidth: "90vw", maxHeight: t.resultsMaxHeight, overflowY: "auto",
+  listStyle: "none", margin: 0, padding: t.resultsPadding, backgroundColor: t.resultsBackground, borderRadius: t.resultsRadius,
+  borderStyle: "solid", borderWidth: t.borderWidth, borderColor: t.fieldBorder,
+});
+globalStyle(`${results} [role="option"]`, { display: "flex", flexDirection: "column", gap: t.itemGap, padding: t.itemPadding, borderRadius: t.radius, cursor: "pointer" });
+globalStyle(`${results} [role="option"][aria-selected="true"]`, { backgroundColor: t.active, color: t.activeText });
+globalStyle(`${results} [data-part="where"], ${results} [data-part="snippet"]`, { color: t.muted, fontSize: "smaller" });
+globalStyle(`${results} [role="option"][aria-selected="true"] [data-part]`, { color: "inherit" });
+globalStyle(`${results} mark`, { backgroundColor: t.match, color: "inherit" });
+export const status = style({ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap", margin: 0 });

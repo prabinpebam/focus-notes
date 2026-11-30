@@ -6186,6 +6186,189 @@
       ]
     },
     {
+      "type": "HelpLayout",
+      "tier": "layout",
+      "description": "Support Help's page (D-443, IA-VIEW-HELP): a skip link, the site's header with its links and search, then on wide windows three zones: the navigation and On this page, each sticky with its own scroll, and the article between at about 80 characters. Below the wide breakpoint the navigation is behind a menu button (a disclosure; no script).",
+      "props": {
+        "skipLabel": {
+          "kind": "message",
+          "required": true,
+          "description": "The skip link to the content."
+        },
+        "navLabel": {
+          "kind": "message",
+          "required": true,
+          "description": "The site links' accessible name."
+        },
+        "menuLabel": {
+          "kind": "message",
+          "required": true,
+          "description": "The menu button for the navigation on narrow windows."
+        }
+      },
+      "events": {},
+      "slots": {
+        "default": {
+          "accepts": "any"
+        },
+        "header": {
+          "accepts": [
+            "SiteLink"
+          ]
+        },
+        "search": {
+          "accepts": [
+            "HelpSearch"
+          ],
+          "max": 1
+        },
+        "nav": {
+          "accepts": [
+            "HelpNav"
+          ],
+          "max": 1
+        },
+        "aside": {
+          "accepts": [
+            "HelpToc"
+          ],
+          "max": 1
+        },
+        "footer": {
+          "accepts": "any",
+          "max": 1
+        }
+      },
+      "states": [
+        "rest"
+      ],
+      "tokens": "cmp.helpLayout.*",
+      "a11y": {
+        "pattern": "landmarks",
+        "name": "banner with labelled navigation and search, complementary navigation, main, and contentinfo; the skip link is first."
+      },
+      "fixtures": [
+        "article"
+      ]
+    },
+    {
+      "type": "HelpNav",
+      "tier": "primitive",
+      "description": "Support Help's navigation (D-443, IA-VIEW-HELP): sections that open and close, with their articles; the section holding the current article starts open, and the current article is a fill. Disclosures and links only: it works with no script, from the keyboard.",
+      "props": {
+        "label": {
+          "kind": "message",
+          "required": true,
+          "description": "The navigation's accessible name."
+        },
+        "links": {
+          "kind": "list",
+          "of": "helpLinks",
+          "required": true,
+          "description": "Each section (level 0) followed by its articles (level 1)."
+        }
+      },
+      "events": {},
+      "slots": {},
+      "states": [
+        "rest",
+        "hover",
+        "focus",
+        "current"
+      ],
+      "tokens": "cmp.helpNav.*",
+      "a11y": {
+        "pattern": "navigation",
+        "name": "label; the current article has aria-current=page"
+      },
+      "fixtures": [
+        "sections"
+      ]
+    },
+    {
+      "type": "HelpToc",
+      "tier": "primitive",
+      "description": "An article's On this page (D-443): links to its headings, beside the article on wide windows; nothing when it has no headings.",
+      "props": {
+        "label": {
+          "kind": "message",
+          "required": true,
+          "description": "Its title and accessible name."
+        },
+        "links": {
+          "kind": "list",
+          "of": "helpLinks",
+          "required": true,
+          "description": "The article's headings (level 2, and 3 indented)."
+        }
+      },
+      "events": {},
+      "slots": {},
+      "states": [
+        "rest",
+        "hover",
+        "focus"
+      ],
+      "tokens": "cmp.helpToc.*",
+      "a11y": {
+        "pattern": "navigation",
+        "name": "label"
+      },
+      "fixtures": [
+        "headings"
+      ]
+    },
+    {
+      "type": "HelpSearch",
+      "tier": "primitive",
+      "description": "Support Help's search (D-443, HLP-09): a field whose results appear as you type, each article with its section and a snippet, from an index built with the site; no request leaves it. Arrow keys move through the results, Enter opens one at its heading, Escape closes them, and / moves to the field.",
+      "props": {
+        "label": {
+          "kind": "message",
+          "required": true,
+          "description": "The field's accessible name."
+        },
+        "placeholder": {
+          "kind": "message",
+          "required": true
+        },
+        "index": {
+          "kind": "text",
+          "required": true,
+          "description": "The search index's address, relative to the page."
+        },
+        "root": {
+          "kind": "text",
+          "required": true,
+          "description": "The site's root, relative to the page, for the results' links."
+        },
+        "empty": {
+          "kind": "message",
+          "required": true,
+          "description": "Said when nothing matches."
+        },
+        "resultsLabel": {
+          "kind": "message",
+          "required": true,
+          "description": "The results list's accessible name."
+        }
+      },
+      "events": {},
+      "slots": {},
+      "states": [
+        "rest",
+        "focus"
+      ],
+      "tokens": "cmp.helpSearch.*",
+      "a11y": {
+        "pattern": "combobox",
+        "name": "label; results are a listbox; their count is announced politely"
+      },
+      "fixtures": [
+        "field"
+      ]
+    },
+    {
       "type": "EditorSurface",
       "tier": "host",
       "description": "The writing surface (Tiptap and ProseMirror). It owns the note's DOM; views place it once.",
@@ -7242,6 +7425,12 @@
       "gutterCompact",
       "wideContent",
       "siteWide",
+      "helpMeasure",
+      "helpNav",
+      "helpToc",
+      "helpSearch",
+      "helpResults",
+      "helpResultsHeight",
       "siteTile",
       "sheetFiles",
       "sheetTheme",

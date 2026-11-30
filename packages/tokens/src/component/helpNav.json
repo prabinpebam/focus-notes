@@ -1,0 +1,59 @@
+{
+  "cmp": {
+    "helpNav": {
+      "$description": "Support Help's navigation (D-443): sections that open and close, their articles, and the current article as a fill, never a stripe.",
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.scale.xs}"
+      },
+      "sectionGap": {
+        "$type": "dimension",
+        "$value": "{space.scale.s}"
+      },
+      "itemPaddingBlock": {
+        "$type": "dimension",
+        "$value": "{space.scale.xs}"
+      },
+      "itemPaddingInline": {
+        "$type": "dimension",
+        "$value": "{space.scale.s}"
+      },
+      "indent": {
+        "$type": "dimension",
+        "$value": "{space.scale.m}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.small}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.textMuted}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.hover}"
+      },
+      "current": {
+        "$type": "color",
+        "$value": "{color.selection}"
+      },
+      "currentText": {
+        "$type": "color",
+        "$value": "{color.onSelection}"
+      },
+      "focusRing": {
+        "$type": "color",
+        "$value": "{color.focusRing}"
+      },
+      "focusWidth": {
+        "$type": "dimension",
+        "$value": "{border.focus}"
+      }
+    }
+  }
+}

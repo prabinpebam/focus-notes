@@ -1,0 +1,82 @@
+/**
+ * Support Help's script (D-443): the site's only script, on Help pages only, from the site itself.
+ * Search (HelpSearch, HLP-09) reads the index built with the site; nothing is sent anywhere.
+ */
+interface Entry { id: string; title: string; section: string; href: string; headings: { anchor: string; text: string }[]; text: string }
+
+const box = document.querySelector<HTMLElement>("[data-help-search]");
+if (box) search(box);
+
+function search(box: HTMLElement) {
+  const input = box.querySelector<HTMLInputElement>("input")!;
+  const list = box.querySelector<HTMLUListElement>("[role=listbox]")!;
+  const status = box.querySelector<HTMLElement>("[data-help-search-status]")!;
+  const root = box.dataset.root ?? "./";
+  let entries: Entry[] | undefined;
+  let results: { href: string }[] = [];
+  let active = -1;
+  const load = async () => { entries ??= await fetch(box.dataset.index!).then((r) => r.json() as Promise<Entry[]>).catch(() => []); return entries; };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const mark = (s: string, terms: string[]) => {
+    let out = esc(s);
+    for (const t of terms) out = out.replace(new RegExp(`\\b(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"), "<mark>$1</mark>");
+    return out;
+  };
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
+  const choose = (i: number) => {
+    active = i;
+    list.querySelectorAll("[role=option]").forEach((o, j) => o.setAttribute("aria-selected", String(j === i)));
+    const el = list.children[i] as HTMLElement | undefined;
+    if (el) { input.setAttribute("aria-activedescendant", el.id); el.scrollIntoView({ block: "nearest" }); }
+  };
+  const go = (i: number) => { const r = results[i]; if (r) location.href = root + r.href; };
+  const run = async () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { close(); status.textContent = ""; return; }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const scored = (await load()).map((e) => {
+      const title = e.title.toLowerCase(), text = e.text.toLowerCase();
+      let score = 0, heading: Entry["headings"][number] | undefined;
+      for (const t of terms) {
+        const h = e.headings.find((x) => x.text.toLowerCase().includes(t));
+        if (title.includes(t)) score += 10;
+        else if (h) { score += 5; heading ??= h; }
+        else if (text.includes(t)) score += 1;
+        else return undefined;
+      }
+      return { e, score, heading };
+    }).filter((x): x is NonNullable<typeof x> => Boolean(x)).sort((a, b) => b.score - a.score).slice(0, 8);
+    results = scored.map((s) => ({ href: s.e.href + (s.heading ? `#${s.heading.anchor}` : "") }));
+    list.innerHTML = scored.map((s, i) => {
+      const text = s.e.text, at = text.toLowerCase().indexOf(terms[0]!);
+      const snippet = at < 0 ? text.slice(0, 120) : `${at > 40 ? "…" : ""}${text.slice(Math.max(0, at - 40), at + 100)}…`;
+      const where = [s.e.section, s.heading?.text].filter(Boolean).join(" › ");
+      return `<li role="option" id="help-search-${i}" aria-selected="false"><span>${mark(s.e.title, terms)}</span>${where ? `<span data-part="where">${esc(where)}</span>` : ""}<span data-part="snippet">${mark(snippet, terms)}</span></li>`;
+    }).join("");
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    status.textContent = scored.length ? `${list.getAttribute("aria-label")}: ${scored.length}` : box.dataset.empty ?? "";
+    if (!scored.length) list.innerHTML = `<li role="option" aria-disabled="true" aria-selected="false">${esc(box.dataset.empty ?? "")}</li>`;
+    choose(scored.length ? 0 : -1);
+  };
+  input.addEventListener("focus", () => void load());
+  input.addEventListener("input", () => void run());
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" && results.length) { e.preventDefault(); choose(Math.min(results.length - 1, active + 1)); }
+    else if (e.key === "ArrowUp" && results.length) { e.preventDefault(); choose(Math.max(0, active - 1)); }
+    else if (e.key === "Enter" && active >= 0) { e.preventDefault(); go(active); }
+    else if (e.key === "Escape") { if (!list.hidden) { e.preventDefault(); close(); } else input.value = ""; }
+  });
+  list.addEventListener("mousedown", (e) => {
+    const li = (e.target as HTMLElement).closest<HTMLElement>("[role=option]");
+    if (!li || li.getAttribute("aria-disabled")) return;
+    e.preventDefault();
+    go([...list.children].indexOf(li));
+  });
+  input.addEventListener("blur", () => setTimeout(close, 150));
+  // "/" moves to search from anywhere but a field.
+  document.addEventListener("keydown", (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.isContentEditable) { e.preventDefault(); input.focus(); }
+  });
+}

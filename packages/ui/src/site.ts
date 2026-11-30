@@ -15,11 +15,15 @@ import { Stack } from "./layouts/Stack/Stack.tsx";
 import { Inline } from "./layouts/Inline/Inline.tsx";
 import { SitePage } from "./layouts/SitePage/SitePage.tsx";
 import { SiteSection } from "./layouts/SiteSection/SiteSection.tsx";
+import { HelpLayout } from "./layouts/HelpLayout/HelpLayout.tsx";
+import { HelpNav } from "./primitives/HelpNav/HelpNav.tsx";
+import { HelpToc } from "./primitives/HelpToc/HelpToc.tsx";
+import { HelpSearch } from "./primitives/HelpSearch/HelpSearch.tsx";
 import { NoteContent } from "./blocks/NoteContent/NoteContent.tsx";
 import { contractByType } from "./contracts.ts";
 import { defineRegistry } from "./register.ts";
 
-export const siteRegistry = defineRegistry({ Text, SiteLink, SiteText, SiteFigure, SiteThemeShowcase, Icon, Stack, Inline, SitePage, SiteSection, SiteGrid, NoteContent });
+export const siteRegistry = defineRegistry({ Text, SiteLink, SiteText, SiteFigure, SiteThemeShowcase, Icon, Stack, Inline, SitePage, SiteSection, SiteGrid, NoteContent, HelpLayout, HelpNav, HelpToc, HelpSearch });
 export const siteContracts: ReadonlyMap<string, Contract> = new Map(Object.keys(siteRegistry).map((type) => [type, contractByType.get(type)!]));
 
 /** No script and no other origin (PRV-01, HLP-08): the site's own styles, fonts and images, nothing else. */
@@ -34,6 +38,8 @@ export interface SiteDocument {
   stylesheets: readonly string[];
   /** Font files the first screen uses, preloaded (PRF-12). */
   preload: readonly string[];
+  /** The site's own scripts (D-443: Help's search, screenshots and code); the policy then allows them and requests to the site itself. */
+  scripts?: readonly string[];
   /** The rendered view document. */
   body: string;
   lang?: string;
@@ -49,7 +55,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export function renderSiteDocument(d: SiteDocument): string {
   const head = [
     `<meta charset="utf-8" />`,
-    `<meta http-equiv="Content-Security-Policy" content="${SITE_CSP}" />`,
+    `<meta http-equiv="Content-Security-Policy" content="${d.scripts?.length ? `${SITE_CSP}; script-src 'self'; connect-src 'self'` : SITE_CSP}" />`,
     `<meta name="viewport" content="width=device-width, initial-scale=1" />`,
     `<meta name="color-scheme" content="light dark" />`,
     `<meta name="referrer" content="no-referrer" />`,
@@ -58,6 +64,7 @@ export function renderSiteDocument(d: SiteDocument): string {
     ...(d.canonical ? [`<link rel="canonical" href="${esc(d.canonical)}" />`] : []),
     ...d.preload.map((f) => `<link rel="preload" href="${esc(f)}" as="font" type="font/woff2" crossorigin />`),
     ...d.stylesheets.map((s) => `<link rel="stylesheet" href="${esc(s)}" />`),
+    ...(d.scripts ?? []).map((s) => `<script type="module" src="${esc(s)}"></script>`),
   ];
   return `<!doctype html>\n<html lang="${esc(d.lang ?? "en")}" data-theme="auto" data-page="site">\n  <head>\n    ${head.join("\n    ")}\n  </head>\n  <body>${d.body}</body>\n</html>\n`;
 }

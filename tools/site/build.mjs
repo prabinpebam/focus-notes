@@ -87,7 +87,7 @@ export async function buildSite({ content = "site", out, renderer = "apps/web/di
   const assetFiles = built ? await readdir(join(renderer, "assets")) : [];
   await mkdir(out, { recursive: true });
   if (built) await cp(join(renderer, "assets"), join(out, "assets"), { recursive: true });
-  const assets = { css: assetFiles.filter((f) => f.endsWith(".css")), fonts: assetFiles.filter((f) => /\.woff2?$/.test(f)) };
+  const assets = { css: assetFiles.filter((f) => f.endsWith(".css")), fonts: assetFiles.filter((f) => /\.woff2?$/.test(f)), js: assetFiles.filter((f) => f.endsWith(".js")) };
 
   const files = render.renderSite(await readContent(content, { review }), { assets, ...(siteUrl ? { siteUrl } : {}), ...(review ? { review: true } : {}) });
   for (const f of files) {

@@ -1,0 +1,93 @@
+{
+  "cmp": {
+    "helpLayout": {
+      "$description": "Support Help's page (D-443, IA-VIEW-HELP): the left navigation, the reading column and On this page, each scrolling on its own on wide windows; a menu drawer below the wide breakpoint.",
+      "measure": {
+        "$type": "dimension",
+        "$value": "{layout.helpMeasure}",
+        "$description": "The reading column: about 80 characters of body text."
+      },
+      "navWidth": {
+        "$type": "dimension",
+        "$value": "{layout.helpNav}"
+      },
+      "tocWidth": {
+        "$type": "dimension",
+        "$value": "{layout.helpToc}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.gutter}"
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "{layout.gutter}"
+      },
+      "gutterCompact": {
+        "$type": "dimension",
+        "$value": "{layout.gutterCompact}"
+      },
+      "top": {
+        "$type": "dimension",
+        "$value": "{space.scale.xl}"
+      },
+      "bottom": {
+        "$type": "dimension",
+        "$value": "{space.stackSection}"
+      },
+      "sideInset": {
+        "$type": "dimension",
+        "$value": "{space.scale.m}",
+        "$description": "The navigation's and On this page's inset inside their own scroll."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border}"
+      },
+      "borderWidth": {
+        "$type": "dimension",
+        "$value": "{border.hairline}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{color.canvas}"
+      },
+      "drawerBackground": {
+        "$type": "color",
+        "$value": "{color.surface}"
+      },
+      "drawerRadius": {
+        "$type": "dimension",
+        "$value": "{radius.sheet}"
+      },
+      "drawerPadding": {
+        "$type": "dimension",
+        "$value": "{space.insetMd}"
+      },
+      "menuPadding": {
+        "$type": "dimension",
+        "$value": "{space.insetSm}"
+      },
+      "menuRadius": {
+        "$type": "dimension",
+        "$value": "{radius.small}"
+      },
+      "menuHover": {
+        "$type": "color",
+        "$value": "{color.hover}"
+      },
+      "focusRing": {
+        "$type": "color",
+        "$value": "{color.focusRing}"
+      },
+      "focusWidth": {
+        "$type": "dimension",
+        "$value": "{border.focus}"
+      },
+      "scrollbar": {
+        "$type": "color",
+        "$value": "{color.scrollbar}"
+      }
+    }
+  }
+}

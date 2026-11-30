@@ -281,6 +281,14 @@ export function registerGallery(app: App, contracts: readonly Contract[], naviga
     logoSrc: mockData.logoSrc,
     initials: "W",
     imageSrc: mockData.harbourSrc,
+    // Support Help's navigation and On this page (HelpNav, HelpToc, D-443): a section, its articles, the current one open.
+    helpLinks: [
+      { id: "get-started", label: "Get started", href: "#gallery", level: 0, open: true },
+      { id: "install", label: "Install Focus Notes on Windows", href: "#gallery", level: 1 },
+      { id: "start", label: "Start a project", href: "#gallery", level: 1, current: true },
+      { id: "write", label: "Write", href: "#gallery", level: 0 },
+      { id: "focus", label: "Use focus mode", href: "#gallery", level: 1 },
+    ],
     // The product site's theme swatches (SiteThemeShowcase, D-176).
     siteThemes: [
       { id: "paper", label: "Paper", scheme: "light", src: "#gallery", alt: "Paper" },
@@ -359,6 +367,7 @@ export function registerGallery(app: App, contracts: readonly Contract[], naviga
         logoSrc: { type: "string" },
         initials: { type: "string" },
         imageSrc: { type: "string" },
+        helpLinks: { type: "array", items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, href: { type: "string" }, level: { type: "number" }, current: { type: "boolean" }, open: { type: "boolean" } } } },
         siteThemes: { type: "array", items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, scheme: { type: "string" }, src: { type: "string" }, alt: { type: "string" } } } },
         colorValues: { type: "array", items: { type: "object", properties: { id: { type: "string" }, value: { type: "string" } } } },
         snapLayouts: { type: "array", items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, items: { type: "array", items: ITEM } } } },
