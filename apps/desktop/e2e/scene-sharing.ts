@@ -2,11 +2,11 @@
  * The site's and the Store's 1.1 scenes of a project in use (D-437): a named Private + Public project window in its
  * colour, the demo notes as private notes but one, which is public and so published (its globe mark, under Public),
  * and one private note shared with a link (its share mark), so Files, Opened files and Share details show what a
- * project looks like once it's shared (scene-fixtures.ts has the notes). Fakes only: no network, no real GitHub,
+ * project looks like once it's shared (showcase.ts has the notes, D-441). Fakes only: no network, no real GitHub,
  * and an in-memory clipboard.
  */
 import { expect, type Page } from "@playwright/test";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { DATA_FILES } from "../../../packages/core/src/inventory.ts";
@@ -18,14 +18,15 @@ import { configure, configureSharing, git, write } from "./instance.ts";
 import { repoRoot } from "./github-world.ts";
 import { scheme, mod } from "./surfaces.ts";
 import type { Size } from "./scene-capture.ts";
-import { PUBLISHED, SCENE_ACCOUNT as ACCOUNT, SCENE_NOTES, SCENE_PROJECT, SCENE_SITE, SHARED } from "./scene-fixtures.ts";
+import { DELETED_NOTES, DEMO_PICTURES, OTHER_PROJECTS, PUBLISHED, SCENE_ACCOUNT as ACCOUNT, SCENE_NOTES, SCENE_PROJECT, SCENE_SITE, SHARED } from "./showcase.ts";
 
 export { PUBLISHED, SCENE_PROJECT, SHARED };
 
 /** The folders a compact project leaves out. */
 const COMPACT_LEAVES_OUT = /^(Projects|Recipes)\//;
 
-export type SharedProject = { l: Launched; page: Page; close: () => Promise<void> };
+/** `privateRemote` is the private notes' bare remote: move it away for the offline problem (PROBLEMS in showcase.ts). */
+export type SharedProject = { l: Launched; page: Page; close: () => Promise<void>; privateRemote: string };
 
 /**
  * Where the project folders go: FOCUS_NOTES_SCENE_ROOT when set (a plain folder such as C:\Users\Public\Documents,
@@ -46,13 +47,6 @@ function fixtureFolders(parent: string, names: readonly string[]) {
   return () => { for (const folder of folders) if (existsSync(join(folder, MARKER))) rmSync(folder, { recursive: true, force: true }); };
 }
 
-/** Other projects on this computer, one kept on GitHub, for the Open dialog's Projects cards. */
-const OTHER_PROJECTS = [
-  { name: "Essays", notes: { "On beginnings.md": "# On beginnings\n\nEvery essay starts as a question.\n" } },
-  { name: "Book draft", notes: { "Chapter one.md": "# Chapter one\n\nThe harbour was quiet that winter.\n" }, github: "maya-chen/book-draft" },
-  { name: "Garden club", notes: { "Seed swap.md": "# Seed swap\n\nSaturday at ten, by the greenhouse.\n" }, github: "garden-club/notes" },
-];
-
 function otherProjects(dirs: { docs: string; userData: string }, root: string) {
   for (const p of OTHER_PROJECTS) {
     const folder = join(root, p.name);
@@ -63,7 +57,8 @@ function otherProjects(dirs: { docs: string; userData: string }, root: string) {
     const profile = join(dirs.userData, "project-profiles", p.name.toLowerCase().replace(/\s+/g, "-"));
     write(join(profile, "project-folder.txt"), folder);
     write(join(profile, "workspace.json"), JSON.stringify({ version: 1, folder, kind: "local" }));
-    write(join(profile, "state.json"), JSON.stringify({ version: 1, firstRun: "done", lastNotePath: "", projectIntroSeen: true }));
+    // Each card in its own colour and logo, as the project's window would be (keyed by the folder's real path).
+    write(join(profile, "state.json"), JSON.stringify({ version: 1, firstRun: "done", lastNotePath: "", projectIntroSeen: true, projectSettings: { [realpathSync(folder)]: { name: p.name, accent: p.accent, logo: p.logo, watermark: "off", font: "app", theme: "app" } } }));
   }
 }
 
@@ -72,9 +67,9 @@ function otherProjects(dirs: { docs: string; userData: string }, root: string) {
  * `private/` as a submodule, each a local bare remote behind FakeGitHub), so PUBLISHED sits under Public with its
  * globe and SHARED under Private, shared by link and access code (made the way the app makes it). `size` is the
  * window's outer bounds; `args` go to Electron; `compact` leaves two folders out, so a small window's Files shows
- * Opened files, Private and Public without scrolling.
+ * Opened files, Private and Public without scrolling; `deleted` adds DELETED_NOTES to Recently deleted.
  */
-export async function startSharedProject(opts: { theme: "light" | "dark"; size: Size; args?: string[]; first?: string; compact?: boolean }): Promise<SharedProject> {
+export async function startSharedProject(opts: { theme: "light" | "dark"; size: Size; args?: string[]; first?: string; compact?: boolean; deleted?: boolean }): Promise<SharedProject> {
   const temp = tempDirs();
   const parent = process.env.FOCUS_NOTES_SCENE_ROOT || temp.docs;
   const removeFolders = fixtureFolders(parent, [SCENE_PROJECT.name, ...OTHER_PROJECTS.map((p) => p.name)]);
@@ -88,10 +83,21 @@ export async function startSharedProject(opts: { theme: "light" | "dark"; size: 
   // The private notes, pushed first: the public repository records them as its `private` submodule.
   const seed = join(dirs.userData, "seed-private");
   for (const [path, text] of Object.entries(SCENE_NOTES.private)) if (!opts.compact || !COMPACT_LEAVES_OUT.test(path)) write(join(seed, "notes", ...path.split("/")), text);
+  for (const [path, make] of Object.entries(DEMO_PICTURES)) if (!opts.compact || !COMPACT_LEAVES_OUT.test(path)) { mkdirSync(join(seed, "notes", ...path.split("/"), ".."), { recursive: true }); writeFileSync(join(seed, "notes", ...path.split("/")), make()); }
   git(seed, "init", "-q", "-b", "main");
   configure(seed);
   git(seed, "add", "-A");
   git(seed, "commit", "-qm", "Start");
+  if (opts.deleted) {
+    for (const [path, text] of Object.entries(DELETED_NOTES)) write(join(seed, "notes", ...path.split("/")), text);
+    git(seed, "add", "-A");
+    git(seed, "commit", "-qm", "Add drafts");
+    git(seed, "rm", "-q", "-r", ...Object.keys(DELETED_NOTES).map((path) => `notes/${path}`));
+    // Deleted yesterday at 16:20, so Recently deleted reads the same every run (inside its 30 days).
+    const when = new Date(); when.setDate(when.getDate() - 1); when.setHours(16, 20, 0, 0);
+    process.env.GIT_AUTHOR_DATE = process.env.GIT_COMMITTER_DATE = when.toISOString();
+    try { git(seed, "commit", "-qm", "Delete drafts"); } finally { delete process.env.GIT_AUTHOR_DATE; delete process.env.GIT_COMMITTER_DATE; }
+  }
   git(seed, ...insteadOf, "push", "-q", url("notebook-private"), "main");
   git(root, "init", "-q", "-b", "main");
   configure(root);
@@ -121,7 +127,7 @@ export async function startSharedProject(opts: { theme: "light" | "dark"; size: 
   const first = `${title}.md` in SCENE_NOTES.public ? join(root, "notes", `${title}.md`) : join(priv, "notes", ...`${title}.md`.split("/"));
   write(join(dirs.userData, DATA_FILES.state), JSON.stringify({
     version: 1, firstRun: "done", projectIntroSeen: true, appearance: opts.theme, focusMode: false, lastNotePath: first,
-    projectSettings: { [root]: { name: SCENE_PROJECT.name, accent: SCENE_PROJECT.accent, logo: "book", watermark: "off", font: "app", theme: "app" } },
+    projectSettings: { [root]: { name: SCENE_PROJECT.name, accent: SCENE_PROJECT.accent, logo: SCENE_PROJECT.logo, watermark: "off", font: "app", theme: "app" } },
   }));
   write(join(dirs.userData, "window.json"), JSON.stringify({ version: 1, bounds: { x: 40, y: 40, width: opts.size.width, height: opts.size.height } }));
   otherProjects(dirs, parent);
@@ -162,7 +168,7 @@ export async function startSharedProject(opts: { theme: "light" | "dark"; size: 
     await expect(publishedRow(page).locator('[data-badge="published"]')).toBeVisible({ timeout: 15_000 });
     await expectNoGlobeUnderPrivate(page);
     await page.keyboard.press("Escape");
-    return { l, page, close };
+    return { l, page, close, privateRemote: bare("notebook-private") };
   } catch (error) {
     await close();
     throw error;

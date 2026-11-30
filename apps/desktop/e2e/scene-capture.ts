@@ -9,8 +9,8 @@ import { join } from "node:path";
 import { launch, tempDirs, windowBox, type Launched } from "./helpers.ts";
 import { scheme, mod } from "./surfaces.ts";
 
-export { DEMO_NOTES } from "./scene-fixtures.ts";
-import { DEMO_NOTES } from "./scene-fixtures.ts";
+export { DEMO_NOTES } from "./showcase.ts";
+import { DEMO_NOTES, DEMO_PICTURES } from "./showcase.ts";
 
 export type Size = { width: number; height: number };
 
@@ -49,6 +49,7 @@ export async function startDemo(opts: { size: Size; theme: "light" | "dark"; sta
     mkdirSync(join(file, ".."), { recursive: true });
     writeFileSync(file, text);
   }
+  for (const [path, make] of Object.entries(DEMO_PICTURES)) writeFileSync(join(dirs.docs, ...path.split("/")), make());
   writeFileSync(join(dirs.userData, "state.json"), JSON.stringify({ version: 1, firstRun: "done", lastNotePath: join(dirs.docs, "On writing slowly.md"), ...opts.state }));
   // Opened inactive like every journey window.
   writeFileSync(join(dirs.userData, "window.json"), JSON.stringify({ version: 1, bounds: { x: 40, y: 40, width: opts.size.width, height: opts.size.height } }));

@@ -12,7 +12,7 @@
  * window is WINDOW with its shadow margin inside.
  */
 import { test, expect, screenAllowed } from "./fixtures.ts";
-import { copyFileSync, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { DATA_FILES } from "../../../packages/core/src/inventory.ts";
@@ -24,7 +24,9 @@ import { configure, configureSharing, git, instance, write } from "./instance.ts
 import { repoRoot } from "./github-world.ts";
 import { captureWindow, exactSize, fullNote, openNote, startDemo } from "./scene-capture.ts";
 import { expectNoGlobeUnderPrivate, publishedRow, PUBLISHED, sharedRow, SHARED, startSharedProject } from "./scene-sharing.ts";
-import { SCENE_SITE } from "./scene-fixtures.ts";
+import { CASCADE, FIRST_LIGHT, HILLS, OTHER_PROJECTS, SCENE_SITE, SHOWCASE_ACCOUNT as ACCOUNT } from "./showcase.ts";
+/** Other projects on this computer, one of them backed up to GitHub, for the Open dialog's Projects: the first two of the showcase's. */
+const PROJECTS = OTHER_PROJECTS.slice(0, 2);
 import { publicNoteUrl } from "../../../packages/core/src/public-page.ts";
 import { readableLink } from "../../../packages/core/src/readable-link.ts";
 
@@ -39,37 +41,6 @@ const ARGS = [`--force-device-scale-factor=${SCALE}`];
 const OUT = process.env.FOCUS_NOTES_STORE_OUT ?? join(repoRoot, "test-results", "store-capture");
 const exact = screenAllowed() ? (l: Launched) => exactSize(l, WINDOW) : undefined;
 const capture = (l: Launched, name: string, opts?: { hover?: boolean }) => captureWindow(l, OUT, name, opts);
-/** A calm illustration (generated, nobody's photo) for the pictures and publishing scenes. */
-const HILLS = join(import.meta.dirname, "store-hills.jpg");
-const ACCOUNT = { login: "maya-chen", id: 4207, name: "Maya Chen" };
-
-/**
- * The cascade, back to front: one note in four themes and fonts (D-223). The front one is light,
- * so the composition sits on the light backdrop.
- */
-const CASCADE = [
-  { appearance: "dark", darkTheme: "dusk", contentFont: "mono" },
-  { appearance: "light", lightTheme: "sepia", contentFont: "hyperlegible" },
-  { appearance: "dark", darkTheme: "harbor-dark", contentFont: "sans" },
-  { appearance: "light", lightTheme: "paper", contentFont: "serif" },
-] as const;
-
-const FIRST_LIGHT = [
-  "# First light",
-  "",
-  "Up before the house woke, and out along the ridge path on a clear morning, while the valley was still blue.",
-  "",
-  "![Rolling hills under a pale morning sun](first-light.jpg \"The ridge path, a few minutes after sunrise.\")",
-  "",
-  "The pines on the far slope caught the light first. By the time I turned back, the mist had lifted off the lower fields.",
-  "",
-].join("\n");
-
-/** Other projects on this computer, one of them backed up to GitHub, for the Open dialog's Projects. */
-const PROJECTS = [
-  { name: "Essays", notes: { "On beginnings.md": "# On beginnings\n\nEvery essay starts as a question.\n" } },
-  { name: "Book draft", notes: { "Chapter one.md": "# Chapter one\n\nThe harbour was quiet that winter.\n" }, github: "book-draft" },
-];
 
 /**
  * Where the demo projects live: a plain public folder on CI, so no runner's user name or temporary
@@ -110,13 +81,13 @@ function demoExtras(dirs: { docs: string; userData: string }) {
     for (const [file, text] of Object.entries(p.notes)) write(join(folder, "notes", file), text);
     if (p.github) {
       git(folder, "init", "-q", "-b", "main");
-      git(folder, "remote", "add", "origin", `https://github.com/${ACCOUNT.login}/${p.github}.git`);
+      git(folder, "remote", "add", "origin", `https://github.com/${p.github}.git`);
     }
     const profile = join(dirs.userData, "project-profiles", p.name.toLowerCase().replace(/\s+/g, "-"));
     mkdirSync(profile, { recursive: true });
     writeFileSync(join(profile, "project-folder.txt"), folder);
     writeFileSync(join(profile, "workspace.json"), JSON.stringify({ version: 1, folder, kind: "local" }));
-    writeFileSync(join(profile, "state.json"), JSON.stringify({ version: 1, firstRun: "done", lastNotePath: "", projectIntroSeen: true }));
+    writeFileSync(join(profile, "state.json"), JSON.stringify({ version: 1, firstRun: "done", lastNotePath: "", projectIntroSeen: true, projectSettings: { [realpathSync(folder)]: { name: p.name, accent: p.accent, logo: p.logo, watermark: "off", font: "app", theme: "app" } } }));
   }
 }
 

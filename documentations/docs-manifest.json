@@ -572,6 +572,15 @@
       "group": "Architecture"
     },
     {
+      "path": "architecture/showcase-data.md",
+      "title": "Showcase data",
+      "order": 485,
+      "icon": "photo_library",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Architecture"
+    },
+    {
       "path": "plan/next-direction.md",
       "title": "Next direction: projects and sharing",
       "order": 499,

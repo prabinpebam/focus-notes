@@ -38,6 +38,9 @@ export const CATALOGS = {
   // dialog, copy, withdraw, invites, Turn off; light and dark, default and narrow window.
   // The recipient side is apps/web/e2e/share-reader-catalog.spec.ts (same variables, run from apps/web).
   share: { spec: "e2e/share-catalog.spec.ts", env: { FOCUS_NOTES_CAPTURE_SHARE: "1" }, outEnv: "FOCUS_NOTES_SHARE_OUT" },
+  // The showcase dataset in the app (D-441): a rich note, Files, Recently deleted, Projects, Themes and the problems
+  // Help shows, light and dark. apps/desktop/e2e/showcase.ts is the data; documentations/architecture/showcase-data.md.
+  showcase: { spec: "e2e/showcase-catalog.spec.ts", env: { FOCUS_NOTES_CAPTURE_SHOWCASE: "1" }, outEnv: "FOCUS_NOTES_SHOWCASE_OUT" },
 };
 
 /** Where a catalogue's files are collected and uploaded from, relative to the repository's root. */

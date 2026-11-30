@@ -10,13 +10,13 @@
  */
 import { test, expect, type Page } from "./fixtures.ts";
 import { writeFileSync } from "node:fs";
-import { createServer } from "node:http";
 import { join } from "node:path";
 import { DATA_FILES } from "../../../packages/core/src/inventory.ts";
 import { quit, type Launched } from "./helpers.ts";
 import { files, reset, mod } from "./surfaces.ts";
 import { repoRoot } from "./github-world.ts";
 import { captureWindow, fullNote, openNote, openThemes, startDemo } from "./scene-capture.ts";
+import { AI_REWRITE, aiSettings, fakeRewriteModel, OTHER_PROJECTS } from "./showcase.ts";
 import { expectNoGlobeUnderPrivate, publishedRow, PUBLISHED, sharedRow, SHARED, startSharedProject } from "./scene-sharing.ts";
 
 test.skip(process.env.FOCUS_NOTES_CAPTURE_SITE !== "1", "Opt in with FOCUS_NOTES_CAPTURE_SITE=1");
@@ -54,7 +54,7 @@ for (const theme of ["light", "dark"] as const) {
       await page.keyboard.press("Control+Alt+O");
       const open = page.getByRole("dialog", { name: "Open", exact: true });
       await expect(open).toBeVisible();
-      for (const name of ["Essays", "Book draft", "Garden club"]) await expect(open.getByText(name, { exact: true }).first()).toBeVisible({ timeout: 15_000 });
+      for (const { name } of OTHER_PROJECTS) await expect(open.getByText(name, { exact: true }).first()).toBeVisible({ timeout: 15_000 });
       await blur();
       await capture(l, `projects-${theme}`);
       await page.keyboard.press("Escape");
@@ -98,65 +98,32 @@ for (const theme of ["light", "dark"] as const) {
   // llama3.2"): the prompt, then the answer arriving in place of the paragraph.
   test(`D-437: AI rewrite, ${theme}`, async () => {
     test.setTimeout(180_000);
-    const fake = await fakeModel();
-    const l = await startDemo({ size: WINDOW, theme, setup: (dirs) => writeFileSync(join(dirs.userData, DATA_FILES.ai), JSON.stringify({
-      version: 2, writer: "local",
-      connections: [{ id: "local", provider: "ollama", name: "Ollama", endpoint: fake.endpoint, model: "llama3.2" }],
-    })) });
+    const fake = await fakeRewriteModel();
+    const l = await startDemo({ size: WINDOW, theme, setup: (dirs) => writeFileSync(join(dirs.userData, DATA_FILES.ai), JSON.stringify(aiSettings(fake.endpoint))) });
     const { page } = l;
     try {
       await fullNote(page);
-      await selectText(page, PARAGRAPH);
+      await selectText(page, AI_REWRITE.paragraph);
       await page.keyboard.press(`${mod}+Shift+R`);
       const rewrite = page.getByRole("region", { name: "Rewrite", exact: true });
       await expect(rewrite).toBeVisible();
-      await rewrite.getByRole("textbox", { name: "Prompt" }).fill("Make it warmer, and a little shorter");
+      await rewrite.getByRole("textbox", { name: "Prompt" }).fill(AI_REWRITE.prompt);
       await toTop(page);
       await capture(l, `ai-prompt-${theme}`);
       await rewrite.getByRole("button", { name: "Generate" }).click();
       const editor = page.getByRole("textbox", { name: "Note" });
-      await expect(editor).toContainText(ANSWER.slice(0, HOLD).join(""), { timeout: 30_000 });
+      await expect(editor).toContainText(AI_REWRITE.answer.slice(0, AI_REWRITE.hold).join(""), { timeout: 30_000 });
       await expect(editor).toHaveAttribute("aria-busy", "true");
       // The answer arriving in place of the paragraph, the model named in the status (a finished rewrite reads as plain text).
       await toTop(page);
       await capture(l, `ai-rewrite-${theme}`);
       fake.release();
-      await expect(editor).toContainText(ANSWER.join(""), { timeout: 30_000 });
+      await expect(editor).toContainText(AI_REWRITE.answer.join(""), { timeout: 30_000 });
     } finally {
       await quit(l);
       await fake.close();
     }
   });
-}
-
-const PARAGRAPH = "So I keep the screen quiet. One note, one line at a time, and the rest of the page fades back until I'm ready to read it again.";
-const HOLD = 5;
-const ANSWER = ["So I keep ", "the room quiet: ", "one note, ", "one gentle line at a time, ", "while the rest of the page ", "rests until I'm ready for it."];
-
-/** A model on this computer that speaks Ollama's API, streaming ANSWER and holding before chunk HOLD until `release`; nothing leaves the machine. */
-async function fakeModel() {
-  let release = () => {};
-  const held = new Promise<void>((r) => { release = r; });
-  const server = createServer((req, res) => {
-    if (req.url === "/api/tags") { res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ models: [{ name: "llama3.2" }] })); return; }
-    if (req.url !== "/api/chat") { res.writeHead(404).end(); return; }
-    req.resume();
-    req.on("end", async () => {
-      res.writeHead(200, { "content-type": "application/x-ndjson" });
-      for (const [i, content] of ANSWER.entries()) {
-        if (i === HOLD) await held;
-        res.write(`${JSON.stringify({ model: "llama3.2", message: { role: "assistant", content }, done: false })}\n`);
-        await new Promise((r) => setTimeout(r, 30));
-      }
-      res.end(`${JSON.stringify({ model: "llama3.2", message: { role: "assistant", content: "" }, done: true })}\n`);
-    });
-  });
-  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
-  return {
-    release,
-    endpoint: `http://127.0.0.1:${(server.address() as { port: number }).port}`,
-    close: () => new Promise<void>((resolve) => { release(); server.closeAllConnections(); server.close(() => resolve()); }),
-  };
 }
 
 /** The note scrolled to its top: the title whole below the status dot, nothing faded at the top edge. */
