@@ -59,7 +59,7 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 | `rename-move-and-delete` | Rename, move and delete notes and folders | how-to | Draft | UC-FILE-05, UC-FILE-06, UC-FILE-07, UC-FILE-08, UC-FILE-10 | `files.nameError.*`, `files.moveFailed`, `files.renameFailed`, `files.deleteFailed` (via `file-action-failed`) | `files-menu`, `move-to-picker`, `undo-toast` |
 | `restore-a-deleted-note` | Get a deleted note back | how-to | Draft | UC-FILE-09 | `deleted.failed`, `files.restoreFailed` | `recently-deleted` |
 | `see-earlier-versions` | See and restore an earlier version of a note | how-to | Draft | UC-SAFE-05 | `history.*` | `history-list`, `history-compare` |
-| `import-notes` | Bring files from other apps into a project | how-to | Planned | UC-FILE-11 | `files.importFailed`, `quick.import.*` | `import-picker` |
+| `import-notes` | Bring files from other apps into a project | how-to | Draft | UC-FILE-11 | `files.importFailed`, `quick.import.*` | `import-picker` |
 | `manage-projects` | Change, remove or delete a project | how-to | Planned | UC-PROJ-04, UC-PROJ-06, UC-PROJ-12, UC-PROJ-13 | `project.delete.problem.*` (via `delete-project-stopped`), `project.settings.upload*` | `settings-project`, `delete-project-review`, `delete-project-done` |
 
 <h3 id="plan-save">Save and back up</h3>
@@ -125,7 +125,7 @@ Each article starts from the message's exact words, gives the causes in order of
 | `focus-notes-links` | Open notes with focus-notes:// links | reference | Planned | UC-AGENT-05 | — | — |
 | `edit-with-other-tools` | Edit your notes with other tools | how-to | Planned | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 39 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 19 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 40 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 18 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 
