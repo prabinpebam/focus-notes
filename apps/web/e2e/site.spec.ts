@@ -93,10 +93,11 @@ test("the site's navigation reaches each address, the skip link goes to the cont
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
   const nav = page.getByRole("navigation", { name: "Focus Notes site" });
-  // Help is a section of the Slate docs (D-181); its old addresses on the site send visitors there.
-  await expect(nav.getByRole("link", { name: "Help" })).toHaveAttribute("href", "documentations/#help/index.md");
+  // Help is the site's own /help/, separate from the team docs (D-442).
+  await expect(nav.getByRole("link", { name: "Help" })).toHaveAttribute("href", "help/");
   await page.goto(`${origin}/help/fix-a-problem/`);
-  await expect(page).toHaveURL(`${origin}/documentations/#help/fix-a-problem.md`);
+  await expect(page).toHaveURL(`${origin}/help/fix-a-problem/`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fix a problem");
   await page.goto(`${origin}/`);
   // Downloads are the landing page's last section (D-184); the old page's address goes there.
   await nav.getByRole("link", { name: "Download" }).click();
