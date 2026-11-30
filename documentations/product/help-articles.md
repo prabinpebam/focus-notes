@@ -113,7 +113,7 @@ Each article starts from the message's exact words, gives the causes in order of
 | --- | --- | --- | --- | --- | --- | --- |
 | `keyboard-shortcuts` | Keyboard shortcuts | reference | Draft | UC-KEY-01, UC-KEY-02, UC-KEY-03 | `keyboard.*` (conflicts, edit failed) | `settings-keyboard`, `keyboard-conflict` |
 | `settings-explained` | Settings explained | reference | Draft | UC-THEME-02, UC-PROJ-04, UC-SHARE-10 | `toast.settingsFailed`, `toast.previewCarryOverFailed` | one per section: `settings-account`, `settings-project`, `settings-sharing`, `settings-ai-list`, `settings-agents`, `settings-file`, `settings-appearance`, `settings-keyboard`, `settings-about` |
-| `where-files-are-kept` | Where Focus Notes keeps your files | reference | Planned | UC-OWN-01, UC-OWN-02, UC-OWN-03 | — | `files-in-explorer` |
+| `where-files-are-kept` | Where Focus Notes keeps your files | reference | Draft | UC-OWN-01, UC-OWN-02, UC-OWN-03 | — | `files-in-explorer` |
 | `whats-new` | What's new | what's new | Planned | UC-HELP-03 | — | the release's own scenes |
 
 <h3 id="plan-developers">For developers and AI agents</h3>
@@ -125,7 +125,7 @@ Each article starts from the message's exact words, gives the causes in order of
 | `focus-notes-links` | Open notes with focus-notes:// links | reference | Planned | UC-AGENT-05 | — | — |
 | `edit-with-other-tools` | Edit your notes with other tools | how-to | Planned | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 52 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 6 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 53 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 5 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 
