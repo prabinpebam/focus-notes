@@ -813,6 +813,8 @@ export interface AppStateFile {
   filesWidth?: number;
   /** The Files tree sorted by last change (FIL-11, D-175); absent: by name. */
   filesSort?: "changed";
+  /** Files rows named by their file name, hovering showing their first words (vq-files-label); absent: the other way round. */
+  filesLabel?: "name";
   filesPins?: string[];
   filesRecent?: string[];
   /** The opened-files tabs outside any private root, the fallback for a launch record from before D-420; all tabs live in the protected launch record. */

@@ -6,6 +6,8 @@ import { useWindowBoundary } from "../../layouts/AppRoot/in-window.tsx";
 import { Icon } from "../Icon/Icon.tsx";
 import { IconButton } from "../IconButton/IconButton.tsx";
 import { FileGlyph, SiteMarksDescription, SiteMarksName, hasSiteDescription } from "./SiteMarks.tsx";
+import { DescriptionTooltip } from "../Tooltip/Tooltip.tsx";
+import { useRowTip } from "./rowTip.ts";
 import { Spinner } from "../Spinner/Spinner.tsx";
 import { BorderProgress } from "../CommitMark/BorderProgress.tsx";
 import * as popoverStyles from "../PopoverPanel/PopoverPanel.css.ts";
@@ -76,6 +78,7 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
   const focused = byId.has(focusId ?? "") ? focusId! : items[0]?.id ?? "";
   const editing = items.find((i) => i.editing);
   const [windowStart, setWindowStart] = useState(0);
+  const tip = useRowTip();
   const bounded = windowed && !editing && !items.some((item) => item.draggable);
   const indices = useMemo(() => {
     if (!bounded) return items.map((_, i) => i);
@@ -298,6 +301,7 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
 
   const dragStart = (e: DragEvent, item: TreeItem) => {
     const ids = item.selected ? items.filter((x) => x.selected && x.draggable).map((x) => x.id) : [item.id];
+    tip.hide();
     if (!item.selected) select(item.id, "replace");
     drag.current = { source: item.id, ids };
     e.dataTransfer.effectAllowed = "move";
@@ -356,6 +360,10 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
         const detailId = item.detail && !item.editing ? `${treeRowId(id, item.id)}-detail` : undefined;
         const marksId = labelId && marked ? `${treeRowId(id, item.id)}-marks` : undefined;
         const aboutId = hasSiteDescription(item) ? `${treeRowId(id, item.id)}-about` : undefined;
+        // The hover text is the row's description too: what the tip shows, read the same way.
+        const hoverText = item.deleting || item.editing ? "" : item.title ?? "";
+        const hoverId = hoverText ? `${treeRowId(id, item.id)}-hover` : undefined;
+        const tipProps = item.deleting ? undefined : tip.props(item.id);
         return (
           <Fragment key={item.id}>
           {bounded ? spacer(`before-${item.id}`, index - (indices[n - 1] ?? -1) - 1) : null}
@@ -368,9 +376,8 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
               if (el && cardId === item.id) cardAnchor.current = el;
             }}
             role="treeitem"
-            aria-labelledby={labelId ? [labelId, marksId, descriptionId, detailId].filter(Boolean).join(" ") : undefined}
-            aria-description={detailId && !aboutId ? item.title || undefined : undefined}
-            aria-describedby={aboutId}
+            aria-labelledby={labelId ? [labelId, item.countLabel && item.count ? `${treeRowId(id, item.id)}-count` : undefined, marksId, descriptionId, detailId].filter(Boolean).join(" ") : undefined}
+            aria-describedby={[hoverId, aboutId].filter(Boolean).join(" ") || undefined}
             aria-level={item.level}
             aria-posinset={bounded ? siblings.get(index)?.position : undefined}
             aria-setsize={bounded ? siblings.get(index)?.size : undefined}
@@ -378,7 +385,6 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
             aria-expanded={folder ? item.expanded : undefined}
             aria-busy={item.pending || item.deleting === "pending" ? true : undefined}
             tabIndex={item.id === focused && !item.editing ? 0 : -1}
-            title={item.deleting ? undefined : item.title || undefined}
             className={`${s.row} ${item.kind === "section" ? s.section : ""}`}
             data-current={item.current ? "" : undefined}
             data-deleting={item.deleting}
@@ -386,15 +392,17 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
             data-kind={item.kind}
             data-menu-open={menuAt?.id === item.id ? "" : undefined}
             onPointerEnter={item.deleting ? (e) => { if (e.pointerType !== "touch") showCard(item); } : undefined}
-            onPointerLeave={item.deleting ? hideCardSoon : undefined}
-            onFocus={item.deleting ? (e) => { if (e.target === e.currentTarget) showCard(item); } : undefined}
-            onBlur={item.deleting ? hideCardSoon : undefined}
-            onKeyDownCapture={item.deleting ? (e) => {
+            onPointerMove={tipProps?.onPointerMove}
+            onPointerDownCapture={tipProps?.onPointerDown}
+            onPointerLeave={item.deleting ? hideCardSoon : tipProps?.onPointerLeave}
+            onFocus={item.deleting ? (e) => { if (e.target === e.currentTarget) showCard(item); } : tipProps?.onFocus}
+            onBlur={item.deleting ? hideCardSoon : tipProps?.onBlur}
+            onKeyDownCapture={!item.deleting ? tipProps?.onKeyDownCapture : (e) => {
               // Tab goes into the open card first, to its Retry (as the save-status card's trigger does).
               if (e.key !== "Tab" || e.shiftKey || cardId !== item.id) return;
               const first = cardPanel.current?.querySelector<HTMLElement>('button:not([aria-disabled="true"]), [tabindex="0"]');
               if (first) { e.preventDefault(); e.stopPropagation(); first.focus(); }
-            } : undefined}
+            }}
             onContextMenu={(e) => contextMenu(e, item)}
             draggable={item.draggable && !item.editing}
             onClick={(e) => click(e, item)}
@@ -440,11 +448,14 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
                 {editError ? <span id={errorId} className={s.error}>{editError}</span> : null}
               </span>
             ) : (
-              <span className={s.label} id={labelId} dir="auto">{item.label}{item.description || marked ? <span className={s.srOnly}>,</span> : null}</span>
+              <span className={s.label} id={labelId} dir="auto" ref={item.id === tip.id ? (el) => { tip.anchor.current = el; } : undefined}>{item.label}{item.description || marked ? <span className={s.srOnly}>,</span> : null}</span>
             )}
+            {hoverId ? <span id={hoverId} hidden>{hoverText}</span> : null}
             {/* The name is the row's text: "About, public" (Files → Accessibility). */}
             {item.description && !item.editing ? <span id={descriptionId} className={s.description}> {item.description}</span> : null}
             {item.detail && !item.editing ? <span id={detailId} className={s.description}> {item.detail}</span> : null}
+            {item.countLabel && item.count && !item.editing ? <span className={s.count} aria-hidden="true">{item.count}</span> : null}
+            {item.countLabel && item.count && !item.editing ? <span className={s.srOnly} id={labelId ? `${treeRowId(id, item.id)}-count` : undefined}>, {item.countLabel}</span> : null}
             {marked ? <SiteMarksName item={item} lead="" trail={item.description ? "," : ""} {...(marksId ? { nameId: marksId } : {})} /> : null}
             {aboutId ? <SiteMarksDescription item={item} id={aboutId} /> : null}
             {item.pinLabel && !item.editing ? (
@@ -509,6 +520,13 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
         );
       })}
       {bounded ? spacer("after", items.length - (indices.at(-1) ?? -1) - 1) : null}
+      {(() => {
+        const t = tip.id ? byId.get(tip.id) : undefined;
+        if (!t?.title || t.deleting || t.editing || menuAt) return null;
+        // On keyboard focus a marked row's badges show their own tip below it; this one goes above.
+        return <DescriptionTooltip key={tip.id} label={t.title} anchor={tip.anchor} hovered={tip.hovered} focused={tip.focused}
+          placement={tip.focused && hasSiteDescription(t) ? "top" : "bottom"} />;
+      })()}
       {menuAt && menu.length ? (
         <Popover
           triggerRef={anchor}

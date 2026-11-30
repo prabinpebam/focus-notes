@@ -16,7 +16,7 @@ import { blocksOf, groupByDay, type DeletedNote } from "./history.ts";
 import { followImages, planLinkWrites, rewriteLinks, sameRootOf, type LinkWrite, type PathMove } from "./links.ts";
 import {
   actedOn, ancestorsOf, copyTitle, destinations, importedNote, isRootRow, keepShowing, NO_SELECTION, rebase, rootRowId, rowMenu, select, selectAll, targetFolder, titleOfNode,
-  topLevel, visibleRows, withoutNoteId, type FileRow, type FilesSort, type Selection,
+  topLevel, visibleRows, withoutNoteId, labelOfNode, hoverOfNode, type FileRow, type FilesLabel, type FilesSort, type Selection,
 } from "./files.ts";
 import { copyPublicLink, publicLinkReason } from "./public-link-app.ts";
 import { publishPathOf, publishStatus } from "./publish-status.ts";
@@ -44,6 +44,8 @@ export interface FilesState {
   filter: string;
   /** How the tree is sorted (FIL-11, D-175): by name, or by last change. */
   sort: FilesSort;
+  /** What names a note in the tree, and what hovering shows (vq-files-label): first words or file name. */
+  label: FilesLabel;
   pins: readonly string[];
   visits: readonly string[];
   /** Notes currently open as tabs in this window (D-410, FIL-20). */
@@ -84,7 +86,7 @@ export interface FilesState {
   newNote: { open: boolean; query: string; activeId: string; expanded: readonly string[]; focus: number; busy: boolean; error: string };
 }
 export const FILES_CLOSED: FilesState = {
-  open: false, pinned: false, fits: true, expanded: [], collapsed: [], selection: NO_SELECTION, filter: "", sort: "name", pins: [], visits: [], opened: [], switcher: { open: false, order: [], active: 0 }, focusRequest: 0, pending: [], unsaved: [],
+  open: false, pinned: false, fits: true, expanded: [], collapsed: [], selection: NO_SELECTION, filter: "", sort: "name", label: "words", pins: [], visits: [], opened: [], switcher: { open: false, order: [], active: 0 }, focusRequest: 0, pending: [], unsaved: [],
   move: { open: false, query: "", activeId: "", paths: [], focus: 0 },
   recent: { open: false, loading: false, focus: 0 },
   recovered: { open: false, loading: false },
@@ -146,13 +148,13 @@ export function registerFiles(ctx: Ctx) {
 
   // ---- rows ----
   // Worked out only when the tree, the open folders, the filter, or the order change: never per keystroke (D-175).
-  let rowsMemo: { tree: WorkspaceTree; expanded: readonly string[]; collapsed: readonly string[]; filter: string; sort: FilesSort; rows: FileRow[] } | undefined;
+  let rowsMemo: { tree: WorkspaceTree; expanded: readonly string[]; collapsed: readonly string[]; filter: string; sort: FilesSort; label: FilesLabel; rows: FileRow[] } | undefined;
   const rowsOf = (s: AppState): FileRow[] => {
     const f = s.ui.files;
     const t = s.workspace.tree;
-    if (rowsMemo && rowsMemo.tree === t && rowsMemo.expanded === f.expanded && rowsMemo.collapsed === f.collapsed && rowsMemo.filter === f.filter && rowsMemo.sort === f.sort) return rowsMemo.rows;
-    const rows = visibleRows(t, { expanded: new Set(f.expanded), collapsed: new Set(f.collapsed) }, f.filter, f.sort);
-    rowsMemo = { tree: t, expanded: f.expanded, collapsed: f.collapsed, filter: f.filter, sort: f.sort, rows };
+    if (rowsMemo && rowsMemo.tree === t && rowsMemo.expanded === f.expanded && rowsMemo.collapsed === f.collapsed && rowsMemo.filter === f.filter && rowsMemo.sort === f.sort && rowsMemo.label === f.label) return rowsMemo.rows;
+    const rows = visibleRows(t, { expanded: new Set(f.expanded), collapsed: new Set(f.collapsed) }, f.filter, f.sort, f.label);
+    rowsMemo = { tree: t, expanded: f.expanded, collapsed: f.collapsed, filter: f.filter, sort: f.sort, label: f.label, rows };
     return rows;
   };
   const rowById = (id: string) => rowsOf(store.state).find((r) => r.id === id);
@@ -271,6 +273,15 @@ export function registerFiles(ctx: Ctx) {
       },
     });
   }
+  // What names a note in the tree (vq-files-label): its first words or its file name; hovering shows the other. Per device.
+  commands.register<{ value: string }>({
+    id: "files.setLabel", title: "command.files.setLabel", group: "files",
+    run: async ({ value }) => {
+      const label: FilesLabel = value === "name" ? "name" : "words";
+      setFiles(() => ({ label }));
+      await ctx.persistAppState({ filesLabel: label === "name" ? "name" : undefined });
+    },
+  });
   // Esc in the panel: docked, the caret goes back to the note and the panel stays (D-161).
   commands.register({ id: "files.close", title: "command.files.close", run: () => (docked() ? ctx.editorAction("edit.focus") : close()) });
   // Mod+O in the panel: back to the note when docked; closes it otherwise, as Mod+O always has.
@@ -1726,7 +1737,8 @@ export function registerFiles(ctx: Ctx) {
   const TREE_ITEM = {
     type: "object" as const,
     properties: Object.fromEntries([
-      ...["id", "label", "description", "detail", "title", "parent", "pinLabel"].map((k) => [k, { type: "string" as const }]),
+      ...["id", "label", "description", "detail", "title", "parent", "pinLabel", "countLabel"].map((k) => [k, { type: "string" as const }]),
+      ["count", { type: "number" as const }],
       ["pinCommit", { type: "string" as const, enum: ["rest", "pending", "confirmed", "failed"] }],
       ["deleting", { type: "string" as const, enum: ["pending", "failed"] }],
       ["shared", { type: "boolean" as const }],
@@ -1758,7 +1770,7 @@ export function registerFiles(ctx: Ctx) {
       if (p.open && !p.busy && edit?.kind === "newFolder") {
         const parent = rows.find((r) => r.path === edit.parent);
         if (parent) items.splice(items.findIndex((r) => r.id === parent.id) + 1, 0, {
-          id: edit.id, path: edit.parent, name: "", kind: "folder", rootId: parent.rootId, level: parent.level + 1, label: edit.value, parent: parent.id,
+          id: edit.id, path: edit.parent, name: "", kind: "folder", rootId: parent.rootId, level: parent.level + 1, label: edit.value, hover: "", count: 0, parent: parent.id,
           expanded: false, hasChildren: false, published: false, selected: false, current: false, pending: false, readOnly: p.busy, draggable: false, droppable: false, editing: true,
         });
       }
@@ -1881,10 +1893,10 @@ export function registerFiles(ctx: Ctx) {
         const entries = paths.flatMap((path) => {
           const found = findNode(s.workspace.tree, path);
           if (!found || (section === "recent" && found.node.kind !== "note")) return [];
-          const label = titleOfNode(found.node);
-          if (f.filter && !label.toLocaleLowerCase().includes(f.filter.toLocaleLowerCase())) return [];
+          const label = labelOfNode(found.node, f.label);
+          if (f.filter && ![label, hoverOfNode(found.node, f.label)].some((t) => t.toLocaleLowerCase().includes(f.filter.toLocaleLowerCase()))) return [];
           return [{ id: path, kind: found.node.kind, label, level: 2, parent: id, ...pinState(path, label), ...siteMarksOf(s, path, catalog),
-            detail: dirOf(path).slice(found.root.path.length).replace(/^[\\/]+/, "") || catalog.format("files.location.root"), description: "", title: path,
+            detail: dirOf(path).slice(found.root.path.length).replace(/^[\\/]+/, "") || catalog.format("files.location.root"), description: "", title: hoverOfNode(found.node, f.label) || path,
             selected: selected.has(path), current: path === s.note.path, expanded: false, hasChildren: false }];
         });
         shortcuts.push({ id, kind: "section", label: catalog.format(section === "pinned" ? "project.pinned" : "recent.title"), level: 1, expanded, hasChildren: entries.length > 0 });
@@ -1900,8 +1912,10 @@ export function registerFiles(ctx: Ctx) {
           : r.readOnly ? catalog.format("files.readOnly") : r.kind === "note" && unsaved.has(r.path) ? catalog.format("files.unsaved")
           : r.rootId === "public" && r.kind === "note" ? publicDescription(s, r.path) : r.kind === "note" ? siteMark(s, r.path) : "",
         ...(job ? { deleting: job.failed ? "failed" : "pending" } : {}),
-        detail: r.kind === "note" && stemOf(r.name) !== r.label ? r.name : "",
-        title: r.kind === "note" ? r.path : "", parent: r.parent ?? "",
+        detail: "",
+        // vq-files-label: hovering a note shows the half its label doesn't (its file name, or its first words).
+        title: r.kind === "note" ? r.hover || r.path : "", parent: r.parent ?? "",
+        ...(r.kind === "folder" && r.count ? { count: r.count, countLabel: catalog.format("files.folderCount", { count: r.count }) } : {}),
         expanded: r.expanded, hasChildren: r.hasChildren, selected: selected.has(r.id), current: r.path === s.note.path && r.kind === "note",
         pending: pending.has(r.id), readOnly: r.readOnly,
         ...(r.kind !== "root" ? pinState(r.id, r.label) : {}),
@@ -1981,7 +1995,7 @@ export function registerFiles(ctx: Ctx) {
         menu: { type: "array", items: { type: "object", properties: { id: { type: "string" }, items: { type: "array", items: ctx.itemSchema } } } },
       },
     },
-    reads: ["ui.files.open", "ui.files.opened", "ui.files.filter", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
+    reads: ["ui.files.open", "ui.files.opened", "ui.files.filter", "ui.files.label", "workspace.tree", "note.path", "ui.share.listing", "ui.share.publication"],
     select: (s) => {
       const f = s.ui.files;
       if (!f.open || f.opened.length === 0) return { items: [], menu: [] };
@@ -1991,10 +2005,10 @@ export function registerFiles(ctx: Ctx) {
         const found = findNode(s.workspace.tree, path);
         if (found && found.node.kind !== "note") return [];
         if (!found && hasTree && path !== s.note.path) return [];
-        const label = found ? titleOfNode(found.node) : stemOf(path.split(/[\\/:]/).at(-1) ?? path);
-        if (query && !label.toLocaleLowerCase().includes(query)) return [];
+        const label = found ? labelOfNode(found.node, f.label) : path.split(/[\\/:]/).at(-1) ?? path;
+        if (query && ![label, found ? hoverOfNode(found.node, f.label) : ""].some((t) => t.toLocaleLowerCase().includes(query))) return [];
         return [{
-          id: path, kind: "note", level: 1, label, title: path,
+          id: path, kind: "note", level: 1, label, title: (found && hoverOfNode(found.node, f.label)) || path,
           current: path === s.note.path,
           description: "", detail: "", parent: "",
           expanded: false, hasChildren: false, selected: false,
@@ -2267,6 +2281,9 @@ export function registerFiles(ctx: Ctx) {
     /** At launch: the order chosen on this device (D-175). */
     restoreSort(sort: unknown): void {
       if (sort === "changed") setFiles(() => ({ sort: "changed" }));
+    },
+    restoreLabel(label: unknown): void {
+      if (label === "name") setFiles(() => ({ label: "name" }));
     },
     /** At launch: a panel docked on this device opens, without taking the caret, at its width (D-161, D-187). */
     restorePinned(pinned: boolean | undefined, width?: number): void {

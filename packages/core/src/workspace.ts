@@ -21,6 +21,8 @@ export interface NoteNode {
   readonly published: boolean;
   /** Its first H1, when the shell read it: the Files panel shows titles, not file names (D-94). */
   readonly title?: string;
+  /** Its first words (`leadOfMarkdown`), when the shell read them: the Files panel's default label (vq-files-label). */
+  readonly lead?: string;
   /** When it last changed (ms), as the shell read it when listing the workspace: for sorting by last change (D-175). */
   readonly changed?: number;
 }
@@ -54,6 +56,8 @@ export interface WorkspaceEntry {
   kind: "note" | "folder";
   published?: boolean;
   title?: string;
+  /** A note's first words (`leadOfMarkdown`). */
+  lead?: string;
   /** A note's modification time (ms), for sorting by last change (D-175). */
   changed?: number;
 }
@@ -64,6 +68,8 @@ export interface WorkspaceChange {
   exists: boolean;
   /** A note's title as it is now, when the shell read it. */
   title?: string;
+  /** A note's first words as they are now, when the shell read them. */
+  lead?: string;
 }
 
 export type RefusalReason = "notFound" | "readOnly" | "invalid" | "taken" | "intoItself";
@@ -150,6 +156,39 @@ export function titleOfMarkdown(markdown: string): string | undefined {
   return findTitle(markdown.replace(/^\uFEFF/, "").split(/\r?\n/))?.text;
 }
 
+/** How many words, and characters at most, a note's first words keep (vq-files-label). */
+export const LEAD_WORDS = 6;
+export const LEAD_CHARS = 48;
+/**
+ * A note's first words, the Files panel's default label (vq-files-label): its first line of text
+ * after front matter (a heading's text, a list item's or a quote's), skipping code, HTML and lines
+ * that are only images or rules, with Markdown marks removed, cut to `LEAD_WORDS` words or
+ * `LEAD_CHARS` characters with an ellipsis. `undefined` for a note with no text: its file name shows.
+ */
+export function leadOfMarkdown(markdown: string): string | undefined {
+  const lines = markdown.replace(/^\uFEFF/, "").split(/\r?\n/);
+  let fence = "";
+  for (let i = frontMatterEnd(lines); i < lines.length; i++) {
+    const line = lines[i]!;
+    const f = /^ {0,3}(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      if (f && f[0] === fence[0] && f.length >= fence.length && line.trim() === f) fence = "";
+      continue;
+    }
+    if (f) { fence = f; continue; }
+    if (/^ {0,3}(<[!/a-zA-Z]|([-*_])( *\2){2,} *$|=+ *$|-+ *$|\|?[ :|-]+\|[ :|-]*$)/.test(line)) continue;
+    const bare = line.replace(/^ {0,3}(#{1,6}(?=\s|$)|>\s?)+/, "").replace(/^\s*([-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/, "").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\s#+\s*$/, "").replace(/\|/g, " ");
+    const text = inline(bare);
+    if (!text) continue;
+    const words = text.split(" ");
+    let out = words.slice(0, LEAD_WORDS).join(" ");
+    let cut = words.length > LEAD_WORDS;
+    if (out.length > LEAD_CHARS) { out = out.slice(0, LEAD_CHARS).replace(/\s+\S*$/, "") || out.slice(0, LEAD_CHARS); cut = true; }
+    return cut ? `${out.replace(/[\s.,;:!?…-]+$/, "")}…` : out;
+  }
+  return undefined;
+}
+
 /**
  * A note's text with a new title (Files → Renaming): its first H1 is replaced, or one is added at
  * the top (after front matter) when it has none. Everything else stays byte for byte.
@@ -231,7 +270,7 @@ export function buildTree(scan: WorkspaceScan): WorkspaceTree {
       at = next;
     }
     const name = parts.at(-1)!;
-    if (e.kind === "note") at.children.set(name, { kind: "note", name, published: Boolean(e.published), ...(e.title ? { title: e.title } : {}), ...(typeof e.changed === "number" ? { changed: e.changed } : {}) });
+    if (e.kind === "note") at.children.set(name, { kind: "note", name, published: Boolean(e.published), ...(e.title ? { title: e.title } : {}), ...(e.lead ? { lead: e.lead } : {}), ...(typeof e.changed === "number" ? { changed: e.changed } : {}) });
     else if (at.children.get(name)?.kind !== "folder") at.children.set(name, { kind: "folder", name, children: new Map() });
   }
   return { roots: tops.map(({ root, top }) => ({ id: root.id, path: root.path, readOnly: root.readOnly, children: freeze(top) })) };
@@ -325,9 +364,11 @@ export function applyChanges(tree: WorkspaceTree, changes: readonly WorkspaceCha
     }
     t = edit(t, root, dir, (list) => {
       const old = list.find((n) => n.name === name);
-      if (old?.kind === "note" && c.kind === "note" && c.title !== undefined && c.title !== old.title) return withNode({ ...old, title: c.title })(list);
+      if (old?.kind === "note" && c.kind === "note" && ((c.title !== undefined && c.title !== old.title) || (c.lead !== undefined && c.lead !== old.lead))) {
+        return withNode({ ...old, ...(c.title !== undefined ? { title: c.title } : {}), ...(c.lead !== undefined ? { lead: c.lead } : {}) })(list);
+      }
       if (old?.kind === c.kind) return list;
-      return withNode(c.kind === "note" ? { kind: "note", name, published: false, ...(c.title ? { title: c.title } : {}) } : { kind: "folder", name, children: [] })(list);
+      return withNode(c.kind === "note" ? { kind: "note", name, published: false, ...(c.title ? { title: c.title } : {}), ...(c.lead ? { lead: c.lead } : {}) } : { kind: "folder", name, children: [] })(list);
     }, true);
   }
   return t;

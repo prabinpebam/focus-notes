@@ -6,8 +6,9 @@ import { useWindowBoundary } from "../../layouts/AppRoot/in-window.tsx";
 import { anchor as anchorStyle, anchorX, anchorY } from "../FileTree/FileTree.css.ts";
 import { Icon } from "../Icon/Icon.tsx";
 import { MenuButton } from "../MenuButton/MenuButton.tsx";
-import { Tooltip } from "../Tooltip/Tooltip.tsx";
+import { DescriptionTooltip, Tooltip } from "../Tooltip/Tooltip.tsx";
 import { FileGlyph, SiteMarksDescription, SiteMarksName, hasSiteDescription } from "../FileTree/SiteMarks.tsx";
+import { useRowTip } from "../FileTree/rowTip.ts";
 import type { MenuSection, TreeItem } from "../../data.ts";
 import * as s from "./OpenedFiles.css.ts";
 
@@ -57,6 +58,7 @@ export function OpenedFiles({ label, items, menu = [], menuLabel = "", closeLabe
   /** Open now, before the render that shows it: a key's echoed context-menu event finds it open. */
   const menuOpen = useRef(false);
   const hasTabMenu = Boolean(closeTabLabel && onClose);
+  const tip = useRowTip();
   if (items.length === 0) return null;
   const activateEl = (itemId: string) => document.querySelector<HTMLElement>(`#${CSS.escape(id)} [data-tab-id="${CSS.escape(itemId)}"]`);
   const openTabMenu = (itemId: string, point = false, x = 0, y = 0) => {
@@ -103,9 +105,13 @@ export function OpenedFiles({ label, items, menu = [], menuLabel = "", closeLabe
           const aboutId = `${base}-d${i}`;
           const marked = Boolean(item.siteLabel && (item.shared || item.published));
           const about = hasSiteDescription(item);
+          const hoverId = item.title ? `${base}-h${i}` : undefined;
+          const tipProps = tip.props(item.id);
           return (
             <li key={item.id} className={s.tab} data-current={item.current ? "" : undefined} data-menu-open={menuAt?.id === item.id ? "" : undefined}
               ref={(el) => { if (el && menuAt?.id === item.id && !menuAt.point) anchor.current = el; }}
+              onPointerMove={tipProps.onPointerMove} onPointerDownCapture={tipProps.onPointerDown} onPointerLeave={tipProps.onPointerLeave}
+              onFocus={tipProps.onFocus} onBlur={tipProps.onBlur} onKeyDownCapture={tipProps.onKeyDownCapture}
               onKeyDown={(e) => tabKeyDown(e, item.id)}
               onContextMenu={(e) => tabContextMenu(e, item.id)}>
               <AriaButton
@@ -113,13 +119,14 @@ export function OpenedFiles({ label, items, menu = [], menuLabel = "", closeLabe
                 data-tab-id={item.id}
                 aria-current={item.current ? "page" : undefined}
                 aria-labelledby={marked ? `${nameId} ${marksId}` : nameId}
-                aria-describedby={about ? aboutId : undefined}
+                aria-describedby={[hoverId, about ? aboutId : undefined].filter(Boolean).join(" ") || undefined}
                 onPress={() => onActivate?.({ id: item.id })}
               >
                 <FileGlyph item={item} className={s.icon}><Icon name="document" size="s" /></FileGlyph>
-                <span className={s.name} id={nameId} dir="auto" title={item.title || item.label}>{item.label}</span>
+                <span className={s.name} id={nameId} dir="auto" ref={item.id === tip.id ? (el) => { tip.anchor.current = el; } : undefined}>{item.label}</span>
                 {marked ? <SiteMarksName item={item} nameId={marksId} /> : null}
               </AriaButton>
+              {hoverId ? <span id={hoverId} hidden>{item.title}</span> : null}
               {/* Referenced by id, so it stays out of the tab's own text (D-436). */}
               {about ? <SiteMarksDescription item={item} id={aboutId} /> : null}
               <Tooltip label={closeLabel}>
@@ -139,6 +146,12 @@ export function OpenedFiles({ label, items, menu = [], menuLabel = "", closeLabe
           );
         })}
       </ul>
+      {(() => {
+        const t = tip.id ? items.find((x) => x.id === tip.id) : undefined;
+        if (!t?.title || menuAt) return null;
+        return <DescriptionTooltip key={tip.id} label={t.title} anchor={tip.anchor} hovered={tip.hovered} focused={tip.focused}
+          placement={tip.focused && hasSiteDescription(t) ? "top" : "bottom"} />;
+      })()}
       {menuAt && menuItem ? (
         <Popover triggerRef={anchor} isOpen onOpenChange={(open) => { if (!open) tabMenuClosed(menuAt.id); }}
           placement="bottom start" offset={4} className={menuStyles.popover} {...boundary}

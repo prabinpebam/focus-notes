@@ -51,7 +51,7 @@ export const SETTINGS_CLOSED: SettingsState = {
 
 interface S {
   note: { path?: string };
-  ui: { settings: SettingsState; toolbarOpen: boolean; share: ShareManageState };
+  ui: { settings: SettingsState; toolbarOpen: boolean; share: ShareManageState; files?: { label: "words" | "name" } };
   account: AccountState;
   sync: SyncState;
   workspace: { folder?: string; repo?: string };
@@ -299,13 +299,13 @@ export function registerSettings<St extends S>({ store, bridge, catalog, command
         file: { type: "object", properties: { path: { type: "string" }, plainText: { type: "boolean" } } },
         appearance: {
           type: "object",
-          properties: { summary: { type: "string" }, scale: { type: "string" }, scales: { type: "array", items: OPTION }, canSync: { type: "boolean" }, syncOn: { type: "boolean" }, syncCommit: { type: "string", enum: ["rest", "pending", "confirmed", "failed"] } },
+          properties: { summary: { type: "string" }, scale: { type: "string" }, scales: { type: "array", items: OPTION }, filesLabel: { type: "string" }, filesLabels: { type: "array", items: OPTION }, canSync: { type: "boolean" }, syncOn: { type: "boolean" }, syncCommit: { type: "string", enum: ["rest", "pending", "confirmed", "failed"] } },
         },
       },
     },
-    setters: { section: "settings.setSection", "appearance.scale": "ui.setScale" },
-    commits: ["appearance.scale"],
-    reads: ["ui.settings", "account", "sync.git", "workspace.folder", "workspace.repo", "note.path", "appearance", "settingsSync", "commits"],
+    setters: { section: "settings.setSection", "appearance.scale": "ui.setScale", "appearance.filesLabel": "files.setLabel" },
+    commits: ["appearance.scale", "appearance.filesLabel"],
+    reads: ["ui.settings", "ui.files.label", "account", "sync.git", "workspace.folder", "workspace.repo", "note.path", "appearance", "settingsSync", "commits"],
     select: (s) => {
       const st = s.ui.settings;
       const a = st.account;
@@ -352,6 +352,9 @@ export function registerSettings<St extends S>({ store, bridge, catalog, command
           }),
           scale: String(s.appearance.uiScale),
           scales: UI_SCALES.map((v) => ({ id: String(v), label: catalog.format("settings.appearance.percent", { value: Math.round(v * 100) }) })),
+          // How Files names a note (vq-files-label); hovering a row shows the other.
+          filesLabel: s.ui.files?.label ?? "words",
+          filesLabels: (["words", "name"] as const).map((id) => ({ id, label: catalog.format(`settings.appearance.filesLabel.${id}`) })),
           canSync: s.settingsSync !== "unavailable", syncOn: s.settingsSync === "on",
           syncCommit: s.commits.find(c => c.target === "settings.sync")?.phase ?? "rest",
         },

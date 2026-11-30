@@ -38,7 +38,7 @@ import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } 
 import { randomUUID } from "node:crypto";
 import { release as osRelease } from "node:os";
 import { readWorkspaceFormat } from "@focus-notes/core/workspace-format";
-import { titleOfMarkdown } from "@focus-notes/core/workspace";
+import { leadOfMarkdown, titleOfMarkdown } from "@focus-notes/core/workspace";
 import { BUNDLE_MAX_BYTES, parseBundle, planImport, safeWorkspacePath, type Bundle } from "@focus-notes/core/notes";
 import { parseSettings } from "@focus-notes/core/settings";
 import { restorePlace, titleOrName } from "@focus-notes/core/history";
@@ -962,28 +962,36 @@ async function assertWritable(p: string): Promise<void> {
  * A note's title from its first 16 KB, so the Files panel shows titles without reading whole notes.
  * Kept in the snapshot, so a note that hasn't changed isn't opened again (PRF-10).
  */
-async function readTitle(p: string, seen?: (changed: number) => void): Promise<string | undefined> {
+async function readTitle(p: string, seen?: (changed: number) => void): Promise<Head> {
   const st = await stat(p).catch(() => undefined);
-  if (!st) return undefined;
+  if (!st) return {};
   // When it last changed, for sorting the tree by last change (D-175): from the stat this read makes anyway.
   seen?.(Math.round(st.mtimeMs));
   const key = { path: p, size: st.size, mtimeMs: st.mtimeMs };
-  const known = localTracesCleared ? undefined : titles.get(key) ?? parsed.get(key);
-  if (known) return known.title;
+  const known = localTracesCleared ? undefined : titles.get(key);
+  // An entry from before first words were kept has no `lead`: the note's head is read again.
+  if (known && known.lead !== undefined) return headOf(known);
+  const whole = localTracesCleared ? undefined : parsed.get(key);
+  if (whole) return headOf({ title: whole.title, lead: leadOfMarkdown(whole.text) ?? "" });
   const h = await open(p, "r").catch(() => undefined);
-  if (!h) return undefined;
+  if (!h) return {};
   try {
     const buf = Buffer.alloc(16 * 1024);
     const { bytesRead } = await h.read(buf, 0, buf.length, 0);
-    const title = titleOfMarkdown(buf.subarray(0, bytesRead).toString("utf8"));
-    if (!localTracesCleared) titles.set(key, title ? { title } : {});
-    return title;
+    const text = buf.subarray(0, bytesRead).toString("utf8");
+    const title = titleOfMarkdown(text);
+    const lead = leadOfMarkdown(text) ?? "";
+    if (!localTracesCleared) titles.set(key, { ...(title ? { title } : {}), lead });
+    return headOf({ title, lead });
   } catch {
-    return undefined;
+    return {};
   } finally {
     await h.close();
   }
 }
+/** A note's title and first words for the Files panel (vq-files-label); an empty `lead` is a note with no text. */
+type Head = { title?: string; lead?: string };
+const headOf = (h: { title?: string | undefined; lead?: string | undefined }): Head => ({ ...(h.title ? { title: h.title } : {}), ...(h.lead ? { lead: h.lead } : {}) });
 type Entry = { path: string; kind: "note" | "folder"; title?: string; changed?: number };
 /** Every note (with its title) and folder under a root; folders and files starting with a dot are skipped. */
 async function listTree(dir: string, out: Entry[] = []): Promise<Entry[]> {
@@ -997,7 +1005,7 @@ async function listTree(dir: string, out: Entry[] = []): Promise<Entry[]> {
       await listTree(p, out);
     } else if (d.isFile() && isMarkdown(d.name)) {
       let changed: number | undefined;
-      notes.push(readTitle(p, (t) => (changed = t)).then((title) => ({ path: p, kind: "note" as const, ...(title ? { title } : {}), ...(changed !== undefined ? { changed } : {}) })));
+      notes.push(readTitle(p, (t) => (changed = t)).then((head) => ({ path: p, kind: "note" as const, ...head, ...(changed !== undefined ? { changed } : {}) })));
     }
   }
   out.push(...(await Promise.all(notes)));
@@ -1010,7 +1018,7 @@ async function listTree(dir: string, out: Entry[] = []): Promise<Entry[]> {
 type ParsedNote = { text: string; hash: string; title?: string };
 const parsed = new SnapshotCache<ParsedNote>({ maxBytes: 32 * 1024 * 1024, sizeOf: (n) => 2 * n.text.length + 96 });
 let localTracesCleared = false;
-const titles = new SnapshotCache<{ title?: string }>({ maxBytes: 4 * 1024 * 1024, sizeOf: (t) => 2 * (t.title?.length ?? 0) + 96 });
+const titles = new SnapshotCache<{ title?: string; lead?: string }>({ maxBytes: 4 * 1024 * 1024, sizeOf: (t) => 2 * ((t.title?.length ?? 0) + (t.lead?.length ?? 0)) + 96 });
 const parseNote = (text: string): ParsedNote => {
   const title = titleOfMarkdown(text);
   return { text, hash: textHash(text), ...(title ? { title } : {}) };
@@ -3634,8 +3642,8 @@ function watchWorkspace(win: () => Iterable<BrowserWindow>): TreeWatcher | undef
         changes.push({ path: p, kind: "folder", exists: true });
         for (const e of await listTree(p)) changes.push({ ...e, exists: true });
       } else if (isMarkdown(p) || isText(p)) {
-        const title = isText(p) ? undefined : await readTitle(p);
-        changes.push({ path: p, kind: "note", exists: true, ...(title ? { title } : {}) });
+        const head = isText(p) ? {} : await readTitle(p);
+        changes.push({ path: p, kind: "note", exists: true, ...head });
       }
     }
     if (!changes.length) return;
