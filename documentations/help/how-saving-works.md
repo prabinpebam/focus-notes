@@ -39,7 +39,7 @@ A change to a note's line endings only (for example after another editor opened 
 
 <h2 id="details">See the backup details</h2>
 
-Choose the status to open **Backup**. It shows the **Last backup** time and how many changes are waiting, for your private and your public notes separately. **Backup to GitHub** backs up now instead of waiting.
+Choose the status in the corner to open the **Backup** card. It shows the **Last backup** time and how many changes are waiting, for your private and your public notes separately. **Backup to GitHub** backs up now instead of waiting.
 
 <figure class="slate-figure" data-scene="help-backup-details">
   <picture>
@@ -55,7 +55,7 @@ A project kept on this computer only is saved and has its history, but it isn't 
 
 <h2 id="history">Earlier versions</h2>
 
-Every project keeps each version of each note. To see or restore one, open the note's menu and choose its history.
+Every project kept with Git keeps each version of each note. To see one, type *history* in **Actions** and choose **Note history**; choose a version, then **Restore this version** to bring it back. **Undo restoring a version** puts it back as it was.
 
 ## If something goes wrong
 

@@ -80,7 +80,7 @@ Right-click one image:
 
 <h2 id="print">Print images</h2>
 
-Open the toolbar, then **More → Print…**, and choose a printer or **Save as PDF**. Pictures fit inside the margins, stay on one page and keep their captions. While they're prepared, **Preparing images for print…** shows with **Cancel**. A missing picture prints its description in italic, or **Image unavailable** if it has none. Printing never changes your note.
+Choose **More → Print…** on the toolbar, or type *print* in **Actions** and choose **Print this note…**. Then choose a printer or **Save as PDF**. Pictures fit inside the margins, stay on one page and keep their captions. While they're prepared, **Preparing images for print…** shows with **Cancel**. A missing picture prints its description in italic, or **Image unavailable** if it has none. Printing never changes your note.
 
 ## If something goes wrong
 

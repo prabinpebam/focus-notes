@@ -39,7 +39,7 @@ The AI services Focus Notes can use, which one rewrites, and **Find on this PC**
 
 <h2 id="agents">Agents</h2>
 
-**What agents can do** (read public notes, read private notes, make changes), **Connect an agent** through MCP (a standard way for AI agents to use apps), **Recent agent changes** with undo, and the **Command-line tool**.
+**What agents can do**: the switches **Agents can connect**, **Read public notes**, **Read private and shared notes**, **Create and edit notes** and **Create public notes**. Then **Connect an agent** through MCP (a standard way for AI agents to use apps), **Recent agent changes** with undo, and the **Command-line tool**.
 
 <h2 id="file">This file</h2>
 
