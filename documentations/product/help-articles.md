@@ -45,7 +45,7 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 | `add-images` | Add, edit and describe images | how-to | Draft | UC-IMG-01, UC-IMG-02, UC-IMG-03, UC-IMG-05, UC-BLOCK-04 | `image.*` | `image-in-note`, `image-menu`, `image-edit`, `image-caption-ai` |
 | `find-and-replace` | Find and replace, in one note or all notes | how-to | Draft | UC-FIND-02, UC-FIND-04, UC-FIND-05, UC-FIND-06 | `findAll.*` | `find-in-note`, `find-all-notes` |
 | `use-actions` | Find anything and run any action with Actions | how-to | Draft | UC-ACT-01, UC-ACT-02, UC-ACT-07, UC-FIND-01, UC-FIND-03 | `actions.contentMissing`, `spotlight.reason.*`, `actions.reason.*`, `spotlight.copyFailed` | `actions-search`, `actions-help-mode` |
-| `change-the-look` | Change the theme, font and text size | how-to | Planned | UC-THEME-01, UC-THEME-02, UC-THEME-03, UC-THEME-06, UC-THEME-08 | `colors.failing` | `theme-gallery`, `settings-appearance`, `themes-light`, `themes-dark` |
+| `change-the-look` | Change the theme, font and text size | how-to | Draft | UC-THEME-01, UC-THEME-02, UC-THEME-03, UC-THEME-06, UC-THEME-08 | `colors.failing` | `theme-gallery`, `settings-appearance`, `themes-light`, `themes-dark` |
 | `customize-the-toolbar` | Choose the actions on your toolbar | how-to | Planned | UC-CANVAS-05 | `toolbar.customize.*` | `toolbar-customize` |
 | `rewrite-with-ai` | Rewrite selected text with AI | how-to | Draft | UC-RWR-01, UC-RWR-02, UC-RWR-07, UC-RWR-10, UC-RWR-12, HLP-10 | `rewrite.error.*` | `rewrite-prompt`, `rewrite-result` |
 | `connect-an-ai-service` | Connect an AI service | how-to | Draft | UC-RWR-05, UC-RWR-08, UC-RWR-09, HLP-10 | — (failures go to `ai-service-problem`) | `settings-ai-list`, `settings-ai-find`, `settings-ai-test-ok` |
@@ -125,7 +125,7 @@ Each article starts from the message's exact words, gives the causes in order of
 | `focus-notes-links` | Open notes with focus-notes:// links | reference | Planned | UC-AGENT-05 | — | — |
 | `edit-with-other-tools` | Edit your notes with other tools | how-to | Planned | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 33 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 25 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 34 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 24 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 
