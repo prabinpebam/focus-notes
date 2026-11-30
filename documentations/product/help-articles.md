@@ -120,12 +120,12 @@ Each article starts from the message's exact words, gives the causes in order of
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `connect-an-ai-agent` | Connect an AI agent with MCP | how-to | Planned | UC-AGENT-01, UC-AGENT-02, UC-AGENT-03 | `agents.*` | `settings-agents`, `agent-changes` |
+| `connect-an-ai-agent` | Connect an AI agent with MCP | how-to | Draft | UC-AGENT-01, UC-AGENT-02, UC-AGENT-03 | `agents.*` | `settings-agents`, `agent-changes` |
 | `use-the-command-line` | Use the command-line tool | reference | Planned | UC-AGENT-04 | `agents.cli.failed` | — (terminal text, no screenshot) |
 | `focus-notes-links` | Open notes with focus-notes:// links | reference | Planned | UC-AGENT-05 | — | — |
 | `edit-with-other-tools` | Edit your notes with other tools | how-to | Planned | UC-OWN-01, UC-AGENT-06 | `conflict.titleOutside`, `conflict.outsideAt` | `conflict-outside` |
 
-**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 54 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 4 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
+**Totals:** Get started 5, Write 11, Organize 6, Save and back up 6, Private notes and sharing 7, Fix a problem 15, Reference 4, For developers 4: **58 articles**, of which 55 are *Draft* (2 kept from before, 14 in the first batch, 14 *Fix a problem* in the second, 3 in the third) and 3 *Planned*. Every problem message family in the catalogue is in exactly one *Fixes* cell; a message added later without a row fails the Help check ([the DoD](../plan/definition-of-done.md#help-article-definition-of-done)).
 
 <h2 id="link-map">In-app link map</h2>
 
