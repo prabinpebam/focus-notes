@@ -301,9 +301,8 @@ for (const theme of ["light", "dark"] as const) {
         await share.getByText("Access code", { exact: true }).click();
         await expect(share.getByRole("switch", { name: "Access code", exact: true })).toBeChecked();
         await s.window("share-ways-in");
-        await share.getByRole("button", { name: "Copy share information", exact: true }).click();
-        await expect(share.getByText("Share information copied.", { exact: true })).toBeVisible({ timeout: 90_000 });
-        await s.window("share-copied");
+        // A new share's Copy waits until the share is live, which needs GitHub; share-copied comes from an
+        // existing share in "batch two problems" (D-433).
         await page.keyboard.press("Escape");
       });
     } finally {

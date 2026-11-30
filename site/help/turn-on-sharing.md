@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 Make your project's website so you can share and publish, invite someone to the whole project, or turn sharing off.
 
-> **TL;DR.** The first **Share…** or **Publish** in a project asks *Turn on sharing?* and shows what it creates: a public copy on GitHub and a website. Your other notes stay private. To let someone write in the whole project, use **Invite…** in **Settings → Project**.
+> **TL;DR.** The first **Share…** or **Publish** in a project asks *Turn on sharing for “Notebook”?*, with your project's name, and shows what it creates: a public copy on GitHub and a website. Your other notes stay private. To let someone write in the whole project, use **Invite…** in **Settings → Project**.
 
 **Applies to:** the desktop app on Windows, in a project on GitHub.
 
