@@ -368,7 +368,7 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
               if (el && cardId === item.id) cardAnchor.current = el;
             }}
             role="treeitem"
-            aria-labelledby={labelId ? [labelId, marksId, descriptionId, detailId].filter(Boolean).join(" ") : undefined}
+            aria-labelledby={labelId ? [labelId, item.countLabel && item.count ? `${treeRowId(id, item.id)}-count` : undefined, marksId, descriptionId, detailId].filter(Boolean).join(" ") : undefined}
             aria-description={detailId && !aboutId ? item.title || undefined : undefined}
             aria-describedby={aboutId}
             aria-level={item.level}
@@ -445,6 +445,8 @@ export function FileTree({ label, items, focusId, focusRequest, windowed = false
             {/* The name is the row's text: "About, public" (Files → Accessibility). */}
             {item.description && !item.editing ? <span id={descriptionId} className={s.description}> {item.description}</span> : null}
             {item.detail && !item.editing ? <span id={detailId} className={s.description}> {item.detail}</span> : null}
+            {item.countLabel && item.count && !item.editing ? <span className={s.count} aria-hidden="true">{item.count}</span> : null}
+            {item.countLabel && item.count && !item.editing ? <span className={s.srOnly} id={labelId ? `${treeRowId(id, item.id)}-count` : undefined}>, {item.countLabel}</span> : null}
             {marked ? <SiteMarksName item={item} lead="" trail={item.description ? "," : ""} {...(marksId ? { nameId: marksId } : {})} /> : null}
             {aboutId ? <SiteMarksDescription item={item} id={aboutId} /> : null}
             {item.pinLabel && !item.editing ? (

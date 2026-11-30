@@ -80,6 +80,13 @@ export const label = style({ flexGrow: 1, minWidth: 0, overflow: "hidden", textO
 // It gives way after the label, ending in an ellipsis, so the row keeps its end inset in a narrow window (spacing SP-4).
 export const description = style({ flexShrink: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: t.textMuted, fontSize: t.captionSize, fontWeight: t.weight, textTransform: "none" });
 globalStyle(`${row}[aria-selected="true"] :is(${chevron}, ${icon}, ${description})`, { color: t.selectionTextMuted });
+/** vq-files-label: a folder's note count, a subtle filled pill at its row's end; no border inside the panel. */
+export const count = style({
+  flexShrink: 0, paddingInline: t.countPaddingInline, borderRadius: t.countRadius, background: t.countFill,
+  color: t.countText, fontSize: t.captionSize, fontWeight: t.weight, fontVariantNumeric: "tabular-nums",
+});
+globalStyle(`${row}:hover ${count}`, { "@media": { "(hover: hover)": { background: t.countFillHover } } });
+globalStyle(`${row}[aria-selected="true"] ${count}`, { color: t.selectionTextMuted });
 /**
  * D-431 (owner, 26 November): the shared and published badges on the file icon's bottom-right corner.
  * The icon is masked away around each badge by the knockout, so no border or fill separates them.

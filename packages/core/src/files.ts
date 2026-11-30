@@ -17,8 +17,12 @@ export interface FileRow {
   level: number;
   /** The file or folder name; empty for a root. */
   name: string;
-  /** A note's title (its first H1, else its file name without the extension) or a folder's name. */
+  /** A note's label as the Files panel shows it (`labelOfNode`), or a folder's name. */
   label: string;
+  /** What hovering shows: the label's other half (`hoverOfNode`); empty for folders and roots. */
+  hover?: string;
+  /** A folder's notes, at any depth inside it (vq-files-label); 0 for notes and roots. */
+  count?: number;
   readOnly: boolean;
   published: boolean;
   /** Folders and roots: shown open. */
@@ -31,6 +35,24 @@ export interface FileRow {
 export const rootRowId = (id: RootId) => `root:${id}`;
 export const isRootRow = (id: string) => id.startsWith("root:");
 export const titleOfNode = (node: TreeNode) => (node.kind === "note" ? node.title || stemOf(node.name) : node.name);
+/** What names a note in the Files panel (vq-files-label): its first words (default), or its file name. */
+export type FilesLabel = "words" | "name";
+/** A row's label: a note's first words (else its title, else its file name), or its file name; a folder's name. */
+export const labelOfNode = (node: TreeNode, mode: FilesLabel = "words") =>
+  node.kind === "note" && mode === "words" ? node.lead || node.title || stemOf(node.name) : node.name;
+/** What hovering a note's row shows: the half its label doesn't. */
+export const hoverOfNode = (node: TreeNode, mode: FilesLabel = "words") =>
+  node.kind !== "note" ? "" : mode === "words" ? node.name : node.lead || node.title || "";
+/** A folder's notes at any depth inside it, worked out once per folder object. */
+const counts = new WeakMap<TreeNode, number>();
+export function notesIn(node: TreeNode): number {
+  if (node.kind === "note") return 1;
+  const known = counts.get(node);
+  if (known !== undefined) return known;
+  const n = node.children.reduce((sum, c) => sum + notesIn(c), 0);
+  counts.set(node, n);
+  return n;
+}
 
 /** Which folders are open: folder paths in `expanded`, and roots unless their row is in `collapsed`. */
 export interface Openness {
@@ -62,11 +84,11 @@ function sorted(nodes: readonly TreeNode[], order: FilesSort): readonly TreeNode
     .map((x) => x.n);
 }
 
-export function visibleRows(tree: WorkspaceTree, open: Openness, filter = "", order: FilesSort = "name"): FileRow[] {
+export function visibleRows(tree: WorkspaceTree, open: Openness, filter = "", order: FilesSort = "name", mode: FilesLabel = "words"): FileRow[] {
   const q = filter.trim().toLocaleLowerCase();
   const rows: FileRow[] = [];
   const matches = (node: TreeNode, path: string): boolean => {
-    if (titleOfNode(node).toLocaleLowerCase().includes(q)) return true;
+    if ([titleOfNode(node), labelOfNode(node, mode), hoverOfNode(node, mode)].some((t) => t.toLocaleLowerCase().includes(q))) return true;
     return node.kind === "folder" && node.children.some((c) => matches(c, joinPath(path, c.name)));
   };
   const add = (root: WorkspaceRoot, nodes: readonly TreeNode[], dir: string, level: number, parent: string) => {
@@ -75,7 +97,8 @@ export function visibleRows(tree: WorkspaceTree, open: Openness, filter = "", or
       if (q && !matches(node, path)) continue;
       const expanded = node.kind === "folder" && (q ? node.children.some((c) => matches(c, joinPath(path, c.name))) : open.expanded.has(path));
       rows.push({
-        id: path, path, kind: node.kind, rootId: root.id, level, name: node.name, label: titleOfNode(node), readOnly: root.readOnly,
+        id: path, path, kind: node.kind, rootId: root.id, level, name: node.name, label: labelOfNode(node, mode), hover: hoverOfNode(node, mode),
+        count: node.kind === "folder" ? notesIn(node) : 0, readOnly: root.readOnly,
         published: node.kind === "note" && node.published, expanded, hasChildren: node.kind === "folder" && node.children.length > 0, parent,
       });
       if (node.kind === "folder" && expanded) add(root, node.children, path, level + 1, path);
@@ -84,7 +107,7 @@ export function visibleRows(tree: WorkspaceTree, open: Openness, filter = "", or
   for (const root of tree.roots) {
     const id = rootRowId(root.id);
     const expanded = !open.collapsed.has(id);
-    rows.push({ id, path: root.path, kind: "root", rootId: root.id, level: 1, name: "", label: "", readOnly: root.readOnly, published: false, expanded, hasChildren: root.children.length > 0 });
+    rows.push({ id, path: root.path, kind: "root", rootId: root.id, level: 1, name: "", label: "", hover: "", count: 0, readOnly: root.readOnly, published: false, expanded, hasChildren: root.children.length > 0 });
     if (expanded) add(root, root.children, root.path, 2, id);
   }
   return rows;

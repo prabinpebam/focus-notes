@@ -59,8 +59,12 @@ export interface TreeItem {
   label: string;
   /** Said after the label and shown muted: "read-only", "public". */
   description?: string;
-  /** The tooltip: a note's file name. */
+  /** The tooltip: what the label doesn't show (a note's file name, or its first words when named by file name). */
   title?: string;
+  /** vq-files-label: a folder's notes at any depth, shown as a subtle pill at its row's end, with `countLabel`. */
+  count?: number;
+  /** The count in words ("4 notes"), read after the folder's name; the pill shows only with it. */
+  countLabel?: string;
   /** Muted supplementary text, such as a file name that differs from the title. */
   detail?: string;
   /** The ID of the row it's in. */

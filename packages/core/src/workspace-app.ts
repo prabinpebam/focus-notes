@@ -11,7 +11,7 @@ import type { TaskTracker } from "./tasks.ts";
 import type { AppState, ToastState } from "./app.ts";
 import { isReadOnlyPath, sourceOf } from "./notes.ts";
 import {
-  applyChanges, buildTree, EMPTY_TREE, isWithin, planRename, stemOf, titleOfMarkdown,
+  applyChanges, buildTree, EMPTY_TREE, isWithin, leadOfMarkdown, planRename, stemOf, titleOfMarkdown,
   type WorkspaceChange, type WorkspaceTree,
 } from "./workspace.ts";
 import { planLinkWrites, rewriteLinks } from "./links.ts";
@@ -225,13 +225,15 @@ export function registerWorkspaceFeatures(ctx: Ctx) {
     if (!ws || store.state.workspace.access !== "write") return;
     // Notes the app creates are in the tree before the watcher (if any) reports them, with their titles.
     const next = /\.txt$/i.test(path) ? undefined : titleOfMarkdown(markdown);
+    // Its first words follow what's written too, so its Files label stays current (vq-files-label).
+    const lead = /\.txt$/i.test(path) ? "" : leadOfMarkdown(markdown) ?? "";
     if (queued) {
-      queued.push({ path, kind: "note", exists: true, title: next ?? "" });
+      queued.push({ path, kind: "note", exists: true, title: next ?? "", lead });
       // The name needs the tree: a first save that lands while it's still listed is named once it's ready.
       if (follows) namingDeferred = path;
       return;
     }
-    setTree(applyChanges(store.state.workspace.tree, [{ path, kind: "note", exists: true, title: next ?? "" }]));
+    setTree(applyChanges(store.state.workspace.tree, [{ path, kind: "note", exists: true, title: next ?? "", lead }]));
     if (!follows || !markdown.trim()) return;
     const date = new Date();
     const stamp = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;

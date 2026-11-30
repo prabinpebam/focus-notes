@@ -72,6 +72,28 @@
         "$type": "dimension",
         "$value": "{space.scale.xxs}"
       },
+      "countFill": {
+        "$type": "color",
+        "$value": "{color.hover}",
+        "$description": "vq-files-label: a folder's note count, a subtle pill at its row's end. A fill, never a border, inside the enclosed panel; muted caption text, no colour of its own."
+      },
+      "countFillHover": {
+        "$type": "color",
+        "$value": "{color.pressed}",
+        "$description": "The count pill's fill while its row is hovered (the row then has the hover fill), so the pill still reads."
+      },
+      "countText": {
+        "$type": "color",
+        "$value": "{color.textMuted}"
+      },
+      "countRadius": {
+        "$type": "dimension",
+        "$value": "{radius.round}"
+      },
+      "countPaddingInline": {
+        "$type": "dimension",
+        "$value": "{space.insetSm}"
+      },
       "paddingInline": {
         "$type": "dimension",
         "$value": "{space.insetSm}"

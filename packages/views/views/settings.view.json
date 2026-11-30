@@ -3260,6 +3260,20 @@
                             }
                           },
                           {
+                            "type": "SegmentedControl",
+                            "props": {
+                              "label": {
+                                "t": "settings.appearance.filesLabel"
+                              },
+                              "options": {
+                                "get": "vm.settings.appearance.filesLabels"
+                              },
+                              "value": {
+                                "bind": "vm.settings.appearance.filesLabel"
+                              }
+                            }
+                          },
+                          {
                             "type": "Stack",
                             "when": {
                               "get": "vm.settings.appearance.canSync"

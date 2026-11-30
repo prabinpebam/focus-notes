@@ -1960,6 +1960,7 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
       else if (bridge.windows?.initialOpen || !(await firstRun.begin(appState))) {
         // A panel pinned on this device is there from the first frame, so the text never jumps aside (D-161).
         files.restoreSort(appState.filesSort);
+        files.restoreLabel(appState.filesLabel);
         files.restoreShortcuts(appState.filesPins, appState.filesRecent);
         files.restorePinned(appState.filesPinned, appState.filesWidth);
         // Restore the person's last note, including a blank Markdown note (D-397).
