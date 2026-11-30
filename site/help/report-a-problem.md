@@ -31,10 +31,10 @@ Use any of these:
 
 ## Send it
 
-- **Signed in to GitHub:** choose **Send**. It becomes a public issue at [prabinpebam/focus-notes](https://github.com/prabinpebam/focus-notes/issues), posted as you, and the app shows its number.
+- **Signed in to GitHub:** choose **Send**. It becomes a public issue at [prabinpebam/focus-notes](https://github.com/prabinpebam/focus-notes/issues), posted as you: *Feedback sent* shows its number, **Open on GitHub** opens it, and **Done** closes the form.
 - **Signed out:** choose **Continue on GitHub**. GitHub's new-issue page opens with your title and details filled in. If you attached the report, it's on your clipboard: paste it into the issue.
 
-![The form after sending, showing the new issue's number with a link to open it on GitHub.](media/help-feedback-sent-light.png "The issue's number links to it on GitHub.")
+![Send feedback after sending: Feedback sent, Issue #128, with Open on GitHub and Done.](media/help-feedback-sent-light.png "Open on GitHub opens the new issue.")
 
 ## If sending fails {#if-sending-fails}
 

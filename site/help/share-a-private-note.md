@@ -38,9 +38,11 @@ At least one must be on to share.
 2. Wait while each step shows: the first copy saves the share and puts its sealed copy on your website. Nothing is copied before it can actually be opened.
 3. Paste it into a message to the person.
 
-**Result:** the **Share information** shows the message as the person will get it, ready to paste. Whoever gets it can pass it on, and copies they download stay after the share ends.
+**Result:** *Copied.* shows under the share, and the message, written to the person you send it to, is on your clipboard, ready to paste. Whoever gets it can pass it on, and copies they download stay after the share ends.
 
-![The Share information message, written to the reader, with the link and access code, and Copied shown on the button.](media/help-share-copied-light.png "The message is written to the person you send it to.")
+To copy an existing share again, open **Share details…** and choose **Copy**: it copies at once, with nothing uploaded. See [See, extend and withdraw your shares](../manage-shares/).
+
+![Share details for Lisbon trip, its link and access code share Active and expiring Dec 30, with Copied. under it after Copy → Copy share information.](media/help-share-copied-light.png "Copied: the message is on your clipboard, ready to paste.")
 
 ## Share a published note {#published-note}
 

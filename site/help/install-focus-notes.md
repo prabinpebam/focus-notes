@@ -14,7 +14,7 @@ Download Focus Notes, install it, and open it for the first time.
 ## Download
 
 1. Go to the [latest release](https://github.com/prabinpebam/focus-notes/releases/latest).
-2. Under **Assets**, download `Focus-Notes-<version>-win-x64.exe`.
+2. Under **Assets**, download `Focus-Notes-<version>-win-x64.exe`. The `…-store-x64.msix` file above it is the Microsoft Store package; you don't need it.
 
 The release also lists `SHA256SUMS`, the checksums that let you confirm the file wasn't changed on the way.
 

@@ -46,7 +46,7 @@ The notes you have open are listed under **Opened files** at the top of Files. R
 
 **Local notes** is a folder on this computer for quick notes that don't belong to a project yet. Choose it in **Open…** (`Ctrl+Alt+O`). Notes there aren't backed up to GitHub.
 
-![A quick note in Local notes, with the location pill saying it's on this computer.](media/help-quick-note-light.png "Local notes stay on this computer.")
+![A quick note, Groceries, in Local notes, with the location pill at the bottom showing its Local notes folder on this computer.](media/help-quick-note-light.png "Local notes stay on this computer.")
 
 ## If something goes wrong
 

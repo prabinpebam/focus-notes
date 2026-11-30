@@ -40,7 +40,7 @@ Undo restores both. To type a caption directly under the image, choose **Add cap
 
 Only a smaller, location-free copy of this image and your instruction are sent, never the note or its name. Undo restores the previous caption. If the service can't read images, the dialog shows what it said; choose another service or **Write caption**. To connect one, see [Connect an AI service](../connect-an-ai-service/).
 
-![The Auto caption with AI dialog with a local service chosen and a suggested caption ready to use.](media/help-image-caption-ai-light.png "You review every caption before it's used.")
+![Auto caption with AI for the seedlings picture, with Ollama · llava · This computer chosen, the caption Pea and tomato seedlings in a tray on a sunny windowsill., the instruction Write a short caption for this image., and Cancel, Generate caption and Use caption.](media/help-image-caption-ai-light.png "You review every caption before it's used.")
 
 ## Copy, replace or save an image {#copy-replace-save}
 

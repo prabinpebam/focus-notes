@@ -39,9 +39,9 @@ Point to a project or a file in **Open…** and choose its pin. Pinned items sta
 1. In **Open…**, choose **Open file…**.
 2. Pick a Markdown (`.md`) or text (`.txt`) file.
 
-**Result:** the file opens with writing, find, theme and print. It saves in place, but it isn't backed up and has no version history while it's open on its own. A `.txt` file stays plain text when you save it; **Settings → This file → Save as Markdown…** makes a Markdown copy that can hold formatting and images.
+**Result:** the file opens with writing, find, theme and print. It saves in place, but it isn't backed up and has no version history while it's open on its own. A `.txt` file stays plain text when you save it, and **Insert image…** is off for it. **Settings → This file → Save as Markdown…** makes a Markdown copy that can hold formatting and images. A file on its own has only **This file** in Settings, with no **Project** or **Sharing**.
 
-![A text file open on its own, with Settings, This file showing Not in a project and its location.](media/help-file-on-its-own-light.png "A file on its own says where it lives.")
+![Settings, This file, for Seed order.txt open on its own: Not in a project, Edited in place. No version history., its location, and Save as Markdown…](media/help-file-on-its-own-light.png "A file on its own says where it lives.")
 
 ## If something goes wrong
 
