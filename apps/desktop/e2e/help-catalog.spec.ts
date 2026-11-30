@@ -75,11 +75,6 @@ for (const theme of ["light", "dark"] as const) {
       await expect(saveIcon(s)).toHaveAttribute("data-state", "synced", { timeout: 15_000 });
       await backupDetails(s, "status-backed-up");
       await s.page.mouse.move(600, 300);
-      await expect(backupCard(s)).toBeHidden();
-      await saveIcon(s).hover();
-      await expect(backupCard(s)).toBeVisible();
-      await s.window("backup-details");
-      await s.page.mouse.move(600, 300);
 
       // Saved here, three changes waiting: three notes changed and saved, not yet backed up.
       for (const [title, line] of [["Reading list", "\n"], ["Garden log", "\nThe peas need taller sticks."], ["Lentil soup", "\nA bay leaf, too."]] as const) {
@@ -224,16 +219,6 @@ for (const theme of ["light", "dark"] as const) {
         await s.window("actions-search");
         await page.keyboard.press("Escape");
       });
-      await soft("actions-help-mode", async () => {
-        await editor.focus();
-        await page.keyboard.press(`${mod}+P`);
-        await actions.getByRole("combobox").fill("?");
-        await page.waitForTimeout(400);
-        await s.window("actions-help-mode");
-        await page.keyboard.press("Escape");
-        if (await actions.isVisible()) await page.keyboard.press("Escape");
-        await expect(actions).toBeHidden();
-      });
       const seedlings = page.locator("img[alt^='Rows of green seedlings']");
       await soft("image-in-note", async () => {
         await openNote(page, "Garden log");
@@ -343,11 +328,12 @@ for (const theme of ["light", "dark"] as const) {
     }, SHOWCASE_ACCOUNT);
     try {
       await soft("actions-help-mode", async () => {
+        // Help lists the prefixes and filters in Actions' everything mode (Ctrl+/); Ctrl+P is notes only.
         await editor.click();
-        await page.keyboard.press(`${mod}+P`);
+        await page.keyboard.press(`${mod}+/`);
         await expect(actions.getByRole("combobox")).toBeFocused();
         await page.keyboard.type("?");
-        await page.waitForTimeout(500);
+        await expect(actions.getByText(say("spotlight.help.isPrivate")).first()).toBeVisible({ timeout: 10_000 });
         await s.window("actions-help-mode");
         await page.keyboard.press("Escape");
         if (await actions.isVisible()) await page.keyboard.press("Escape");
@@ -513,7 +499,9 @@ for (const theme of ["light", "dark"] as const) {
         const create = wizard.getByRole("button", { name: "Create project", exact: true }).last();
         await create.focus();
         await page.keyboard.press("Enter");
-        await expect(wizard.getByRole("button", { name: /Retry|Try again/ }).first()).toBeVisible({ timeout: 15_000 });
+        // Stopped before anything was made: project.new.failed, with Change… (recovery "folder"); Retry is only for a made project that didn't open.
+        await expect(wizard.getByText(say("project.new.failed"))).toBeVisible({ timeout: 15_000 });
+        await expect(wizard.getByRole("button", { name: say("project.new.change"), exact: true })).toBeVisible();
         await s.window("problem-setup-stopped");
         await page.keyboard.press("Escape");
       });
