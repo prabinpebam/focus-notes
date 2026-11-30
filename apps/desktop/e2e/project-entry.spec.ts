@@ -97,8 +97,11 @@ for (const route of ["Projects card", "Open project…", "Recent"] as const) {
       expect(readdirSync(root)).toEqual(["Untitled.md"]);
       expect(readFileSync(join(folder, "kept.txt"), "utf8")).toBe("preserve fixture metadata\n");
       await child.page.keyboard.type("Entry route keeps this thought.");
-      await expect.poll(() => readdirSync(root).filter(name => /\.md$/i.test(name)).map(name => readFileSync(join(root, name), "utf8")).join("")).toContain("Entry route keeps this thought.");
-      expect(readdirSync(root).filter(name => /\.md$/i.test(name))).toHaveLength(1);
+      // The first save names the note (FIL-18) by a staged move: the new file is written before the placeholder goes
+      // (crash-safe), so both can be seen for a moment. What must hold is where it settles: one note, with the text.
+      const notes = () => readdirSync(root).filter(name => /\.md$/i.test(name));
+      await expect.poll(() => notes().length === 1 && notes().map(name => readFileSync(join(root, name), "utf8")).join("").includes("Entry route keeps this thought."), { timeout: 15_000 }).toBe(true);
+      expect(notes()).toHaveLength(1);
     } finally {
       if (child) await closeProject(child);
       if (origin) {

@@ -30,7 +30,7 @@ export function buildListing(landing, privacyMd, store) {
   const privacy = privacyText(privacyMd);
   const appPrivacy = privacy.split("\n").find((l) => l.startsWith("- The app "))?.slice(2) ?? "";
   const description = [lead, ...featureLines, ...store.about, appPrivacy, landing.closing].join("\n\n");
-  const features = [...landing.features.map((f) => storeLine(`${f.eyebrow}: ${f.headline} ${f.line}`)), ...store.features];
+  const features = [...landing.features.map((f) => storeLine(`${f.eyebrow ? `${f.eyebrow}: ` : ""}${f.headline} ${f.line}`)), ...store.features];
   return { description, shortDescription: landing.line, features, keywords: store.keywords, privacy };
 }
 

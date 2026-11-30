@@ -109,6 +109,17 @@
                   "type": "SiteLink",
                   "props": {
                     "label": {
+                      "t": "site.footer.store"
+                    },
+                    "href": {
+                      "get": "vm.site.store"
+                    }
+                  }
+                },
+                {
+                  "type": "SiteLink",
+                  "props": {
+                    "label": {
                       "t": "site.footer.docs"
                     },
                     "href": {
@@ -173,26 +184,77 @@
             }
           },
           {
-            "type": "Inline",
-            "props": {
-              "gap": "inlineItem",
-              "wrap": true,
-              "justify": "center"
+            "switch": {
+              "get": "vm.siteLanding.hasStore"
             },
-            "children": [
-              {
-                "type": "SiteLink",
+            "cases": {
+              "true": {
+                "type": "Inline",
                 "props": {
-                  "label": {
-                    "t": "site.cta.download"
+                  "gap": "inlineGroup",
+                  "wrap": true,
+                  "justify": "center"
+                },
+                "children": [
+                  {
+                    "type": "SiteBadge",
+                    "props": {
+                      "label": {
+                        "t": "site.download.store"
+                      },
+                      "href": {
+                        "get": "vm.siteLanding.storeUrl"
+                      },
+                      "src": {
+                        "get": "vm.siteLanding.storeBadge.src"
+                      },
+                      "darkSrc": {
+                        "get": "vm.siteLanding.storeBadge.darkSrc"
+                      },
+                      "width": {
+                        "get": "vm.siteLanding.storeBadge.width"
+                      },
+                      "height": {
+                        "get": "vm.siteLanding.storeBadge.height"
+                      }
+                    }
                   },
-                  "href": {
-                    "get": "vm.site.download"
-                  },
-                  "variant": "primary"
-                }
+                  {
+                    "type": "SiteLink",
+                    "props": {
+                      "label": {
+                        "t": "site.download.orGitHub"
+                      },
+                      "href": {
+                        "get": "vm.site.releases"
+                      }
+                    }
+                  }
+                ]
+              },
+              "false": {
+                "type": "Inline",
+                "props": {
+                  "gap": "inlineItem",
+                  "wrap": true,
+                  "justify": "center"
+                },
+                "children": [
+                  {
+                    "type": "SiteLink",
+                    "props": {
+                      "label": {
+                        "t": "site.cta.download"
+                      },
+                      "href": {
+                        "get": "vm.site.download"
+                      },
+                      "variant": "primary"
+                    }
+                  }
+                ]
               }
-            ]
+            }
           },
           {
             "type": "SiteFigure",
@@ -206,6 +268,12 @@
               "avifSet": {
                 "get": "vm.siteLanding.hero.avifSet"
               },
+              "darkSrcSet": {
+                "get": "vm.siteLanding.hero.darkSrcSet"
+              },
+              "darkAvifSet": {
+                "get": "vm.siteLanding.hero.darkAvifSet"
+              },
               "sizes": {
                 "get": "vm.siteLanding.hero.sizes"
               },
@@ -218,7 +286,10 @@
               "height": {
                 "get": "vm.siteLanding.hero.height"
               },
-              "priority": true
+              "priority": true,
+              "tone": {
+                "get": "vm.siteLanding.hero.tone"
+              }
             }
           }
         ]
@@ -326,6 +397,12 @@
                     "avifSet": {
                       "get": "feature.image.avifSet"
                     },
+                    "darkSrcSet": {
+                      "get": "feature.image.darkSrcSet"
+                    },
+                    "darkAvifSet": {
+                      "get": "feature.image.darkAvifSet"
+                    },
                     "sizes": {
                       "get": "feature.image.sizes"
                     },
@@ -337,6 +414,9 @@
                     },
                     "height": {
                       "get": "feature.image.height"
+                    },
+                    "tone": {
+                      "get": "feature.image.tone"
                     }
                   }
                 }
@@ -354,6 +434,16 @@
           "tone": "hero"
         },
         "children": [
+          {
+            "type": "SiteText",
+            "props": {
+              "value": {
+                "get": "vm.siteLanding.closing"
+              },
+              "look": "headline",
+              "as": "h2"
+            }
+          },
           {
             "type": "SiteGrid",
             "children": [
@@ -441,31 +531,6 @@
                   {
                     "type": "Icon",
                     "props": {
-                      "name": "lock",
-                      "size": "l"
-                    }
-                  },
-                  {
-                    "type": "SiteText",
-                    "props": {
-                      "value": {
-                        "t": "site.tile.private"
-                      },
-                      "look": "tile",
-                      "as": "h3"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "SiteSection",
-                "props": {
-                  "tone": "tile"
-                },
-                "children": [
-                  {
-                    "type": "Icon",
-                    "props": {
                       "name": "check",
                       "size": "l"
                     }
@@ -483,16 +548,6 @@
                 ]
               }
             ]
-          },
-          {
-            "type": "SiteText",
-            "props": {
-              "value": {
-                "get": "vm.siteLanding.closing"
-              },
-              "look": "headline",
-              "as": "h2"
-            }
           },
           {
             "type": "Inline",
@@ -559,15 +614,66 @@
             }
           },
           {
-            "type": "SiteLink",
-            "props": {
-              "label": {
-                "t": "site.download.cta"
+            "switch": {
+              "get": "vm.siteLanding.hasStore"
+            },
+            "cases": {
+              "true": {
+                "type": "Inline",
+                "props": {
+                  "gap": "inlineGroup",
+                  "wrap": true,
+                  "justify": "center"
+                },
+                "children": [
+                  {
+                    "type": "SiteBadge",
+                    "props": {
+                      "label": {
+                        "t": "site.download.store"
+                      },
+                      "href": {
+                        "get": "vm.siteLanding.storeUrl"
+                      },
+                      "src": {
+                        "get": "vm.siteLanding.storeBadge.src"
+                      },
+                      "darkSrc": {
+                        "get": "vm.siteLanding.storeBadge.darkSrc"
+                      },
+                      "width": {
+                        "get": "vm.siteLanding.storeBadge.width"
+                      },
+                      "height": {
+                        "get": "vm.siteLanding.storeBadge.height"
+                      }
+                    }
+                  },
+                  {
+                    "type": "SiteLink",
+                    "props": {
+                      "label": {
+                        "t": "site.download.orGitHub"
+                      },
+                      "href": {
+                        "get": "vm.site.releases"
+                      }
+                    }
+                  }
+                ]
               },
-              "href": {
-                "get": "vm.site.releases"
-              },
-              "variant": "primary"
+              "false": {
+                "type": "SiteLink",
+                "props": {
+                  "label": {
+                    "t": "site.download.cta"
+                  },
+                  "href": {
+                    "get": "vm.site.releases"
+                  },
+                  "variant": "primary"
+                }
+              }
             }
           },
           {
@@ -578,6 +684,17 @@
               },
               "look": "caption",
               "as": "p"
+            }
+          },
+          {
+            "type": "SiteLink",
+            "props": {
+              "label": {
+                "t": "site.download.install"
+              },
+              "href": {
+                "get": "vm.siteLanding.installHelp"
+              }
             }
           }
         ]

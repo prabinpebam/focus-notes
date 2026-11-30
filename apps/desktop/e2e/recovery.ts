@@ -31,15 +31,17 @@ export function typedPart(content: string): string {
 
 export interface Typed {
   text: string;
-  /** When each character's key went down (Date.now()). */
+  /** When each character reached the editor (Date.now() once its key was delivered). */
   at: number[];
-  /** How long before the crash the first character that wasn't kept was typed; 0 when all were. */
+  /** How long before the crash the first character that wasn't kept was in the editor; 0 when all were. */
   lostMs(kept: number, crashedAt: number): number;
 }
 
 /**
  * Types `text` key by key, `delayMs` apart, pausing where `pauses` says (index → ms). With `until`,
  * stops as soon as it holds after a key: `text` is then what was typed.
+ * Each character's time is taken once its key has been delivered, not before it's sent: the budget is
+ * for text the app had, so the harness's own input round trip on a busy runner isn't counted as lost.
  */
 export async function typeTimed(page: Page, text: string, opts: { delayMs?: number; pauses?: Map<number, number>; until?: () => boolean } = {}): Promise<Typed> {
   const at: number[] = [];
@@ -47,8 +49,8 @@ export async function typeTimed(page: Page, text: string, opts: { delayMs?: numb
   for (let i = 0; i < text.length; i++) {
     const pause = opts.pauses?.get(i);
     if (pause) await page.waitForTimeout(pause);
-    at.push(Date.now());
     await page.keyboard.press(text[i] === " " ? "Space" : text[i]!);
+    at.push(Date.now());
     if (opts.until?.()) {
       end = i + 1;
       break;

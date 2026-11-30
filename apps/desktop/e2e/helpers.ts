@@ -202,16 +202,7 @@ export async function launch(dirs: { userData: string; docs: string }, extraEnv:
   });
   // The main process's inspector can drop a call's answer ("Promise was collected") while Chromium
   // attaches a new worker just after start; asking again is safe (DEF-32, as in quit()).
-  let pid = 0;
-  for (let attempt = 0; ; attempt++) {
-    try {
-      pid = await app.evaluate(() => process.pid);
-      break;
-    } catch (e) {
-      if (attempt >= 2 || !/garbage collected|Promise was collected/.test(String(e))) throw e;
-      await new Promise((r) => setTimeout(r, 250));
-    }
-  }
+  const pid = await retryCollected(() => app.evaluate(() => process.pid));
   running.set(app, pid);
   if (process.env.FOCUS_NOTES_E2E_PID_LOG) appendFileSync(process.env.FOCUS_NOTES_E2E_PID_LOG, `${pid}\n`);
   // Every window the journey uses; one that closes at once (a page that went away) needs none.
@@ -380,6 +371,22 @@ async function processExited(pid: number, ms = 5_000): Promise<boolean> {
 }
 
 /** Closes through the window's close path so pending saves are flushed (QLT-03). */
+/**
+ * An idempotent call into the main process (a read, never an action), asked again when the inspector
+ * drops its answer ("Promise was collected", DEF-32): at most three tries, 250 ms apart. Any other
+ * error is the call's own and is thrown. Actions with effects keep their own handling, as quit() does.
+ */
+export async function retryCollected<T>(call: () => Promise<T>): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await call();
+    } catch (e) {
+      if (attempt >= 2 || !/garbage collected|Promise was collected/.test(String(e))) throw e;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+}
+
 export async function quit(l: Launched): Promise<void> {
   const closed = l.app.waitForEvent("close", { timeout: 10_000 }).then(() => true, () => false);
   for (let attempt = 0; ; attempt++) {

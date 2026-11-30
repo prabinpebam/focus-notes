@@ -1,85 +1,55 @@
 {
-  "$comment": "The landing page (D-174, D-176): visual first, a few words each. The hero, up to five featured sections, and the closing line; the tiles and the buttons are in the view document (packages/views/views/siteLanding.view.json). Each image is the app's own window (apps/desktop/e2e/site-catalog.spec.ts, cut out by tools/site/scenes.py), light mode unless a section says otherwise. The Themes section shows the same note in every built-in theme, chosen by swatches with a Light / Dark switch. WP-10.5 writes the final words.",
+  "$comment": "The landing page (D-174, D-176), in the owner's 1.1.0 framing and order (D-437): the hero, up to five featured sections, and the closing line, which opens the open-source section; the tiles and the buttons are in the view document (packages/views/views/siteLanding.view.json). Each image is the app's own window (apps/desktop/e2e/site-catalog.spec.ts, cut out by tools/site/scenes.py), or the author's website for the publish section, each with a light scene and a dark one (`dark`) shown by the visitor's setting (D-437). No eyebrows, 140 words at most (D-434).",
   "draft": "WP-10.5",
   "headline": "Write. Nothing else.",
-  "line": "A calm writing app. Plain files on your computer or in your own GitHub.",
+  "line": "Distraction-free writing. Lightweight and fast.",
   "hero": {
     "scene": "note-light",
+    "dark": "note-dark",
     "alt": "Focus Notes with an essay, “On writing slowly”, open in the quiet, full-window editor."
   },
   "features": [
     {
-      "id": "spotlight",
-      "eyebrow": "Spotlight",
-      "headline": "Find anything. Instantly.",
-      "line": "Notes, commands and settings, one keystroke away.",
+      "id": "projects",
+      "headline": "Keep it simple. Or scale.",
+      "line": "Just type your notes. Or add projects, Git version control and GitHub collaboration.",
       "image": {
-        "scene": "spotlight-light",
-        "alt": "Spotlight open over a note, finding the Garden folder and its notes as you type."
+        "scene": "projects-light",
+        "dark": "projects-dark",
+        "alt": "Open projects in Focus Notes: each project as a card with its colour, ready to open in its own window."
       }
     },
     {
-      "id": "themes",
-      "eyebrow": "Themes",
-      "headline": "Make it yours.",
-      "line": "Ten built-in themes, light and dark. Pick a swatch to see one.",
-      "themes": {
-        "light": [
-          {
-            "id": "paper",
-            "label": "Paper"
-          },
-          {
-            "id": "sepia",
-            "label": "Sepia"
-          },
-          {
-            "id": "harbor-light",
-            "label": "Harbor"
-          },
-          {
-            "id": "forest-light",
-            "label": "Forest"
-          },
-          {
-            "id": "contrast-light",
-            "label": "High contrast"
-          }
-        ],
-        "dark": [
-          {
-            "id": "ink",
-            "label": "Ink"
-          },
-          {
-            "id": "dusk",
-            "label": "Dusk"
-          },
-          {
-            "id": "harbor-dark",
-            "label": "Harbor"
-          },
-          {
-            "id": "forest-dark",
-            "label": "Forest"
-          },
-          {
-            "id": "contrast-dark",
-            "label": "High contrast"
-          }
-        ]
+      "id": "share",
+      "headline": "Share a note, privately.",
+      "line": "With a link and an access code. Free with GitHub Pages.",
+      "image": {
+        "scene": "share-details-light",
+        "dark": "share-details-dark",
+        "alt": "Share details over a note: one share with its expiry, and Copy, Extend and Withdraw."
       }
     },
     {
-      "id": "files",
-      "eyebrow": "Files",
-      "headline": "Your notes, in folders.",
-      "line": "Plain Markdown files you can see, move and keep.",
+      "id": "publish",
+      "headline": "Publish notes as a website.",
+      "line": "Free with GitHub Pages, in your own theme and font.",
       "image": {
-        "scene": "files-light",
-        "alt": "The Files panel beside a note, with folders for a garden, a journal, projects and recipes."
+        "scene": "website-light",
+        "dark": "website-dark",
+        "alt": "A published note on the author's own website, in the Sepia theme, or Dusk when dark, with a serif font."
+      }
+    },
+    {
+      "id": "ai",
+      "headline": "AI editing, your way.",
+      "line": "Use local AI models or APIs. Only what you select is sent.",
+      "image": {
+        "scene": "ai-prompt-light",
+        "dark": "ai-prompt-dark",
+        "alt": "Rewrite with AI over a note: the selected words and a prompt for the AI."
       }
     }
   ],
-  "closing": "Start writing."
+  "closing": "Open source. Free to adapt and use.",
+  "storeUrl": "https://apps.microsoft.com/detail/9p8klfpdmhk3"
 }

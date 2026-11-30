@@ -9,6 +9,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createServer, type Server } from "node:http";
 import { cp, mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
 import { publish } from "../../../packages/seal/src/publish.ts";
@@ -23,6 +24,7 @@ const TYPES: Record<string, string> = {
 const web = join(import.meta.dirname, "..");
 const repo = join(web, "..", "..");
 const PAGES = ["", "privacy/"];
+const landing = JSON.parse(readFileSync(join(repo, "site", "landing.json"), "utf8")) as { storeUrl?: string; features: { id: string }[] };
 let site = "";
 let server: Server;
 let origin = "";
@@ -93,16 +95,22 @@ test("the site's navigation reaches each address, the skip link goes to the cont
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
   const nav = page.getByRole("navigation", { name: "Focus Notes site" });
-  // Help is a section of the Slate docs (D-181); its old addresses on the site send visitors there.
-  await expect(nav.getByRole("link", { name: "Help" })).toHaveAttribute("href", "documentations/#help/index.md");
+  // Help is the site's own /help/, separate from the team docs (D-442).
+  await expect(nav.getByRole("link", { name: "Help" })).toHaveAttribute("href", "help/");
   await page.goto(`${origin}/help/fix-a-problem/`);
-  await expect(page).toHaveURL(`${origin}/documentations/#help/fix-a-problem.md`);
+  await expect(page).toHaveURL(`${origin}/help/fix-a-problem/`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fix a problem");
   await page.goto(`${origin}/`);
   // Downloads are the landing page's last section (D-184); the old page's address goes there.
   await nav.getByRole("link", { name: "Download" }).click();
   await expect(page).toHaveURL(`${origin}/#download`);
   await expect(page.locator("#download")).toBeInViewport();
-  await expect(page.getByRole("link", { name: "Download from GitHub" })).toHaveAttribute("href", "https://github.com/prabinpebam/focus-notes/releases/latest");
+  // D-445: the Microsoft Store's badge leads, the GitHub installer follows, and the downloads link to Help's install section.
+  const download = page.locator("#download");
+  await expect(download.getByRole("link", { name: "Or download the installer from GitHub" })).toHaveAttribute("href", "https://github.com/prabinpebam/focus-notes/releases/latest");
+  await expect(download.getByRole("link", { name: "Download from the Microsoft Store" })).toHaveCount(landing.storeUrl ? 1 : 0);
+  if (landing.storeUrl) await expect(download.getByRole("link", { name: "Download from the Microsoft Store" })).toHaveAttribute("href", landing.storeUrl);
+  await expect(download.getByRole("link", { name: "How to install" })).toHaveAttribute("href", "help/install-focus-notes/#install");
   await page.goto(`${origin}/download/`);
   await expect(page).toHaveURL(`${origin}/#download`);
   // The browser demo is retired (D-292): its old address reaches the downloads, with no editor.
@@ -113,8 +121,8 @@ test("the site's navigation reaches each address, the skip link goes to the cont
   await expect(page).toHaveURL(`${origin}/privacy/`);
   await page.getByRole("link", { name: "Focus Notes", exact: true }).click();
   await expect(page).toHaveURL(`${origin}/`);
-  // The landing page's sections, in the specification's order, each with its anchor.
-  expect(await page.locator("main section[id]").evaluateAll((s) => s.map((e) => e.id))).toEqual(["start", "spotlight", "themes", "files", "get-focus-notes", "download"]);
+  // The landing page's sections, in landing.json's order, each with its anchor.
+  expect(await page.locator("main section[id]").evaluateAll((s) => s.map((e) => e.id))).toEqual(["start", ...landing.features.map((f) => f.id), "get-focus-notes", "download"]);
 });
 
 test("PRF-12: the landing page's LCP, INP and CLS on a throttled profile", async ({ page }) => {
@@ -170,37 +178,25 @@ test("D-167: public note pages stay at /n/ and the share reader at /s/, where th
   expect(others).toEqual([]);
 });
 
-test("D-176: the scenes are light, even on a dark page, and every theme shows by its swatch, from the keyboard, with no script", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
+test("D-437: every scene follows the visitor's setting, light on a light page and dark on a dark one, with no script", async ({ page }) => {
+  const shown = () => page.locator("main picture[data-tone] img").evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).currentSrc.split("/").at(-1)!.replace(/-\d+\.\w+$/, "")));
+  const load = async () => { for (const img of await page.locator("main img").all()) await img.scrollIntoViewIfNeeded(); };
+  const all = JSON.parse(await readFile(join(repo, "site", "landing.json"), "utf8")) as { hero: { scene: string; dark: string }; features: { image: { scene: string; dark: string } }[] };
+  const images = [all.hero, ...all.features.map((f) => f.image)];
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto(`${origin}/`);
-  const shown = () => page.locator("main img").evaluateAll((imgs) => imgs.filter((i) => (i as HTMLImageElement).offsetParent !== null).map((i) => (i as HTMLImageElement).currentSrc.split("/").at(-1)!.replace(/-\d+\.\w+$/, "")));
-  const load = async () => { for (const img of await page.locator("main img").all()) if (await img.isVisible()) await img.scrollIntoViewIfNeeded(); };
   await load();
-  expect(await shown()).toEqual(["note-light", "spotlight-light", "theme-paper", "files-light"]);
-  const scheme = page.getByRole("group", { name: "Show the app in" });
-  const light = page.getByRole("group", { name: "Light themes" });
-  const dark = page.getByRole("group", { name: "Dark themes" });
-  await expect(dark).toBeHidden();
-  // A light swatch, by arrow key: its theme's screenshot shows.
-  await light.getByRole("radio", { name: "Paper" }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(light.getByRole("radio", { name: "Sepia" })).toBeChecked();
+  expect(await shown()).toEqual(images.map((i) => i.scene));
+  // D-445: the Store badge, Microsoft's dark artwork on a light page, from the site itself.
+  const badges = () => page.getByRole("link", { name: "Download from the Microsoft Store" }).locator("img").evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).currentSrc.split("/").at(-1)));
+  expect(await badges()).toEqual(["store-badge-dark.svg", "store-badge-dark.svg"]);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
   await load();
-  expect(await shown()).toContain("theme-sepia");
-  // Dark: the dark swatches and their first theme; a dark window on this dark page glows.
-  await scheme.getByRole("radio", { name: "Light" }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(scheme.getByRole("radio", { name: "Dark" })).toBeChecked();
-  await expect(dark).toBeVisible();
-  await expect(light).toBeHidden();
-  await load();
-  expect(await shown()).toContain("theme-ink");
-  await dark.getByRole("radio", { name: "Ink" }).focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(dark.getByRole("radio", { name: "Dusk" })).toBeChecked();
-  await load();
-  expect(await shown()).toContain("theme-dusk");
-  const glow = await page.locator('picture[data-tone="dark"]').filter({ visible: true }).first().evaluate((e) => getComputedStyle(e).boxShadow);
-  expect(glow).toMatch(/rgba\(255, 255, 255/);
-  expect(await axeViolations(page)).toEqual([]);
+  expect(await shown()).toEqual(images.map((i) => i.dark));
+  expect(await badges()).toEqual(["store-badge-light.svg", "store-badge-light.svg"]);
+  expect(await page.locator("main img").evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  // A dark window on this dark page glows.
+  const glow = await page.locator('picture[data-tone="dark"]').first().evaluate((e) => getComputedStyle(e).boxShadow);
+  expect(glow).toMatch(/rgba\(255, 255, 255/);  expect(await axeViolations(page)).toEqual([]);
 });

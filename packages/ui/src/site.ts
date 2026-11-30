@@ -8,6 +8,7 @@ import { Text } from "./primitives/Text/Text.tsx";
 import { SiteLink } from "./primitives/SiteLink/SiteLink.tsx";
 import { SiteText } from "./primitives/SiteText/SiteText.tsx";
 import { SiteFigure } from "./primitives/SiteFigure/SiteFigure.tsx";
+import { SiteBadge } from "./primitives/SiteBadge/SiteBadge.tsx";
 import { Icon } from "./primitives/Icon/Icon.tsx";
 import { SiteGrid } from "./layouts/SiteGrid/SiteGrid.tsx";
 import { SiteThemeShowcase } from "./primitives/SiteThemeShowcase/SiteThemeShowcase.tsx";
@@ -19,7 +20,7 @@ import { NoteContent } from "./blocks/NoteContent/NoteContent.tsx";
 import { contractByType } from "./contracts.ts";
 import { defineRegistry } from "./register.ts";
 
-export const siteRegistry = defineRegistry({ Text, SiteLink, SiteText, SiteFigure, SiteThemeShowcase, Icon, Stack, Inline, SitePage, SiteSection, SiteGrid, NoteContent });
+export const siteRegistry = defineRegistry({ Text, SiteLink, SiteText, SiteFigure, SiteBadge, SiteThemeShowcase, Icon, Stack, Inline, SitePage, SiteSection, SiteGrid, NoteContent });
 export const siteContracts: ReadonlyMap<string, Contract> = new Map(Object.keys(siteRegistry).map((type) => [type, contractByType.get(type)!]));
 
 /** No script and no other origin (PRV-01, HLP-08): the site's own styles, fonts and images, nothing else. */
