@@ -47,6 +47,8 @@ Sharing follow-ons come after WP-P.9: **WP-P.10**, **WP-P.18**, **WP-P.11**, the
 
 ### Current state
 
+**30 November 2026: Help made complete (D-441).** The owner asked for every support article, with screenshots from invented showcase data and links from the app. The [Help articles plan](../product/help-articles.md) lists 58 articles, every problem message's fix and every in-app link; the [Help definition of done](definition-of-done.md#help-article-definition-of-done) is the bar. Next: the showcase dataset and its capture catalogue (WP-10.4), the articles (WP-10.3), and the `help:` links (WP-10.7).
+
 **28 November 2026, 1.1.0 release candidate.** Everything the owner asked for in 1.1.0 is built and on `main` (last updated at `e3dc67af`), each batch landed after its own exact-head Windows CI was seven of seven green; the last fixes are landing one at a time. What's left is the owner's: the first real-account runs, MAI acceptance, Partner Center, and the tag, release and Store upload ([below](#waiting-on-the-owner)). All runtime evidence uses fakes; no agent made a real repository, invitation, share, publication or deletion. Statuses live in [`work-graph.json`](work-graph.json); verifying isn't formal stage sign-off. The stage-by-stage history further down is historical.
 
 **Landed 23–28 November** ([gate evidence](gate-evidence.md#batches-1012-25-november)):

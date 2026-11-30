@@ -5,7 +5,7 @@ The public face of Focus Notes: the page a person lands on before installing, sc
 > [!NOTE]
 > **TL;DR.** The project repository's GitHub Pages site becomes the product site (D-167).
 > - **`/` is the landing page,** visual first (D-174): a short headline, a large app scene, featured screenshots, small tiles and downloads. The explanations live in Help.
-> - **Help is a section of these docs** (D-181): [Help](../help/index.md), about 40 articles in eight sections named by what the reader wants to do, each one a single content type from the [writing guide](../design/help-writing.md). `/help/` on the site sends visitors there.
+> - **Help is a section of these docs** (D-181): [Help](../help/index.md), 58 planned articles in eight sections ([Help articles and in-app links](help-articles.md), D-441) named by what the reader wants to do, each one a single content type from the [writing guide](../design/help-writing.md). `/help/` on the site sends visitors there.
 > - **No browser writing demo** (D-292). `/demo/` and `/app/` retire to the clean website; preserve existing drafts through local recovery first.
 > - **The app links into the help centre** by article ID (*Learn more*, *How to fix this*). CI fails on any ID or anchor that doesn't exist.
 > - **Screenshots are captured from the release build in CI** with the demo workspace, in light and dark (D-169).
@@ -61,7 +61,7 @@ Help is a section of these docs, built with Slate like every other page (D-181):
 
 ### Categories
 
-Eight categories, named by what the reader is trying to do (NN/g: five to eight top-level groups by user goal):
+Eight categories, named by what the reader is trying to do (NN/g: five to eight top-level groups by user goal). The complete list, with each article's traces, the problem messages it fixes, its screenshots and its in-app links, is the [article plan](help-articles.md#article-plan) (D-441); the table below is the original first set, kept for history.
 
 | Category | Articles (first set) |
 | --- | --- |
@@ -90,6 +90,7 @@ The app links into the help centre wherever a setting, a step or a message needs
 - **Desktop:** links open in the system browser. **In the browser:** links open in a new tab. Both carry no query string, no referrer and no identifier.
 - **Every problem message** the app can show gets a *How to fix this* link to its troubleshooting article (HLP-06).
 - **Help → Help centre** in the ⋯ menu and Spotlight opens the help centre's home.
+- **Every ID, its anchor and the surfaces that carry it** are in the [link map](help-articles.md#link-map) (D-441). Links sit only on existing surfaces; nothing is added to the writing window.
 - **The check:** CI fails when a view document names an ID that isn't in the registry, the registry names an article or anchor that doesn't exist, or a link anywhere on the site is broken (HLP-03).
 
 <h2 id="the-demo">The demo</h2>
@@ -107,7 +108,7 @@ The app links into the help centre wherever a setting, a step or a message needs
 
 ## Screenshots
 
-Desktop scenes of the app with the demo workspace (D-169, D-176):
+Desktop scenes of the app with the demo workspace (D-169, D-176). From D-441 the demo workspace is the one **showcase dataset** shared by Help, this site, the Store and the screenshot tests; what Help needs from it is in [Screenshots and the showcase data](help-articles.md#screenshots-and-the-showcase-data).
 
 - **The window alone:** the app's own window at its real size, its rounded corners kept, shown large, with a soft shadow under it, or a soft glow for a dark window on a dark page (D-176).
 - **No banding:** served as AVIF 4:4:4 with a WebP fallback, at 1440 and 720 pixels wide, with width and height set. Quality wins over size.
@@ -133,4 +134,4 @@ As built in WP-10.1 (HLP-08). The landing page's words are a draft for WP-10.5, 
 
 ## Quality and done
 
-Each article meets the [help article definition of done](../plan/definition-of-done.md#help-article-definition-of-done) before it's published. The site as a whole meets HLP-01 to HLP-09, PRV-01, A11Y-01 and PRF-12 in CI. A usability check with five people who have never used Git, who must complete *Get started* and *Can't connect to GitHub* using only the articles, closes the stage.
+Each article meets the [help article definition of done](../plan/definition-of-done.md#help-article-definition-of-done) before it's published, and Help as a whole meets the [Help set definition of done](../plan/definition-of-done.md#help-set-definition-of-done) (D-441). The site as a whole meets HLP-01 to HLP-09, PRV-01, A11Y-01 and PRF-12 in CI. A usability check with five people who have never used Git, who must complete *Get started* and *Can't connect to GitHub* using only the articles, closes the stage.

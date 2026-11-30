@@ -1407,7 +1407,7 @@ The owner's next changes (live Markdown while streaming, platform key names: WP-
 | **Stage definition of done** | Each stage, M0 to M8 | The owner, at the stage gate | The stage gate issue on GitHub |
 | **Release definition of done** | Each public release, starting with 1.0 at M5 | The owner | The release checklist issue |
 | **Project definition of done** | Focus Notes as a whole, after M8 | The owner | The final release checklist |
-| **Help article definition of done** | Each article on the product site (stage MH onward) | CI for the automated checks, then a reviewer who has never used Git | The article's pull request |
+| **Help article definition of done** | Each Help article and the Help set as a whole (stage MH onward, D-441) | CI for the automated checks, then a reviewer who has never used Git | The article's commit and the [Help articles plan](../product/help-articles.md) |
 
 Evidence records live with the work on GitHub (pull requests and issues), not in these docs. These docs change only to describe what was actually built, and a page's manifest status becomes `stable` when the stage that builds it passes its gate.
 
@@ -1441,20 +1441,39 @@ A work package can start only when all of these are true:
 
 <h2 id="help-article-definition-of-done" data-reader-personas="product design">Help article definition of done</h2>
 
-An article in the help centre is done when every row holds. CI checks the rows marked *automated*, and a person checks the rest ([Writing help articles](../design/help-writing.md), D-168).
+An article in Help is done when every row holds (D-441, strengthening D-168). The [Help articles plan](../product/help-articles.md#article-plan) names each article, what it traces to, the messages it fixes, its scenes and its in-app links; the [writing guide](../design/help-writing.md) holds the voice and templates. *Automated* rows become checks in `pnpm check` as WP-10.2, WP-10.4 and WP-10.7 build them; until a row's check exists, the reviewer checks it by hand and the evidence says so.
 
-| Check | Done means | How |
-| --- | --- | --- |
-| **One task, one type** | The title is verb-first, in sentence case, 10 words or fewer, and names a real task or question. The article is one content type and has that type's parts in order. | Automated (front matter and template parts), then review |
-| **Plain words** | About grade 8 or below (fails above 9). Every technical word is explained on first use. No "simply", "just", "click here" or Latin abbreviations. | Automated reading level and word list, then review |
-| **Steps that work** | Numbered steps, one action each, the verb first, the result stated. A reviewer follows them on the current release, on each system *Applies to* names, and gets the result. | Review on the release build |
-| **Troubleshooting from the reader's side** | Starts from the message's exact words. Causes are in order of likelihood, with the simplest fix first. Ends with *Still stuck?* | Automated (the message text matches the app's message catalogue), then review |
-| **Applies to, and current** | *Applies to*, prerequisites if any, last-updated date and release in the front matter and the footer. | Automated |
-| **Screenshots** | From the screenshot pipeline only, light and dark, fresh (no view they show changed since), with alt text, and one highlight at most. | Automated (freshness, alt text), then review |
-| **Links** | Every link and anchor resolves. Link text describes the target. Every app *Learn more* ID that points here exists. | Automated |
-| **Accessible** | Zero axe violations in light and dark. Headings in order with no skipped levels. | Automated |
-| **No tracking** | *Was this helpful?* opens a pre-filled GitHub issue. The page makes no request to another origin. | Automated |
-| **Understood** | A person who has never used Git completes the article's task using only the article (sampled for each category at the stage gate). | Usability check |
+| # | Check | Done means | Evidence | Try it |
+| --- | --- | --- | --- | --- |
+| H1 | **One task, task-first title** | One article per task in the plan, never two tasks in one page. The title is verb-first (troubleshooting: the reader's words), sentence case, 10 words or fewer, and matches the plan row. One H1, a TL;DR that gives the answer, one content type with its parts in order. | Automated: the article's ID, title and type match its plan row; template parts in order | Read only the title and the TL;DR: you know whether this page answers your question and roughly how. |
+| H2 | **Steps that work on the current build** | Numbered steps, one action each, verb first, the app's exact labels in bold, keys in key style, and the result stated after them. A reviewer follows every step on the current release build and gets the result. | Review on the build named in the footer: commit, date, pass or the step that failed | Follow the steps in the owner's Preview without any other help; you reach the stated result. |
+| H3 | **Screenshots wherever they help** | Every step whose control isn't obvious from its label, every result, and every problem article's message has a screenshot. Each is from the capture catalogue, in light and dark (the reader's theme picks one), 2× where the site uses it, cropped to the window or one region with the standard frame, at rest, no scrollbar, at most one highlight. | Automated: each image referenced exists in both themes and is from the catalogue; review of framing | Switch the docs between light and dark: every picture switches with them and shows exactly what the step describes. |
+| H4 | **Showcase data only** | Every screenshot shows the [showcase dataset](../product/help-articles.md#screenshots-and-the-showcase-data): invented projects, notes, account and people. No real person, no owner note, no real token, path with a real user name, or private content. | Automated: captures come only from showcase scenes; review | Look at any screenshot: every name, note and account in it is from the showcase set. |
+| H5 | **Alt text** | Every image has alt text that says what it shows and why it matters for the step (not "screenshot of…"), and a caption only when it adds something. | Automated: no image without alt text, no alt text that starts with "Screenshot"; review | Read the article with images off: the steps still make sense. |
+| H6 | **Fresh** | Every screenshot was captured from a build no older than the views it shows: a view document, component or message it shows changed later fails the check, and regeneration is one command. The footer names the release and last-updated date. | Automated freshness check (WP-10.4); footer present | Change a label a screenshot shows: the check fails until the scene is captured again. |
+| H7 | **Plain words** | About grade 8 or below (fails above 9). Every technical word explained on first use. No "simply", "just", "easy", "click here", "see below" or Latin abbreviations. | Automated reading level and word list; review | Give it to someone who has never used Git: they don't stop on a word. |
+| H8 | **A troubleshooting part** | Every how-to and getting-started article ends with *If something goes wrong*: the likely problems for its task, each one line with a link to its *Fix a problem* anchor. | Automated: the section exists and every link resolves | Make the task fail (go offline, for example): the article's troubleshooting part names what you see. |
+| H9 | **Every problem message has its fix** | Each *Fix a problem* article starts from the message's exact words, gives causes in order of likelihood with the simplest fix first, puts each cause under a stable `<h2 id>` anchor, and ends with *Still stuck?* (Report a problem). Every message family in the catalogue maps to exactly one article in the plan. | Automated: quoted messages match `packages/views/messages/en.json`; every problem key family has a plan row | Trigger any problem in the app, choose *How to fix this*: the page opens at the cause you have, in the same words. |
+| H10 | **Linked from the app where applicable** | Every surface the [link map](../product/help-articles.md#link-map) names for this article carries its `help:` ID, and the ID, page and anchor exist. Links open in the system browser through the external-link policy. Nothing is added to the writing window. | Automated: the registry, the view documents and the anchors agree (WP-10.7) | Open the Settings section or dialog the link map names, choose *Learn more*: this article opens at the right section. |
+| H11 | **Links and anchors resolve** | Every link and anchor resolves, in Help and to the app's own pages; link text names the target. | Automated: Slate runtime check and the link check | Use every link in the article: none is broken or lands at the top of the wrong page. |
+| H12 | **Related articles** | Two to four *Related* articles, each from the same task family or its *Fix a problem* article. | Automated count; review | From the end of the article you can reach the next thing you'd want to do. |
+| H13 | **Applies to, and current** | *Applies to* (desktop, system) and prerequisites where needed under the TL;DR; last-updated date and release in the footer. | Automated | The top of the page tells you whether it's for your computer before you read the steps. |
+| H14 | **Accessible** | Zero axe violations in light and dark. Headings in order with no skipped levels. Keys and labels are text, never only in pictures. | Automated | Tab through the page and use a screen reader's heading list: the steps are all reachable and in order. |
+| H15 | **No tracking** | *Was this helpful?* opens a pre-filled GitHub issue. The page makes no request to another origin. | Automated | Open the page with the network panel: nothing goes anywhere but the docs site. |
+| H16 | **Understood** | A person who has never used Git completes the article's task using only the article (sampled for each section at the stage gate). | Usability check record | Hand the article to a new writer: they finish without asking you anything. |
+
+<h3 id="help-set-definition-of-done">Help set definition of done</h3>
+
+Help as a whole is done ("120%", the owner, 30 November) when every article in the [plan](../product/help-articles.md#article-plan) meets the rows above and:
+
+| # | Done means | Evidence | Try it |
+| --- | --- | --- | --- |
+| HS1 | All 58 planned articles are published, registered in `docs-manifest.json`, and listed on their section's page; no section says *Coming soon*. | Manifest diff; the section pages | Open [Help](../help/index.md): every section lists only real articles. |
+| HS2 | Every problem message family in the catalogue reaches a fix article and anchor through *How to fix this*. | The link check's coverage report: 0 unmapped families | Search the app's messages for any problem: each has its article. |
+| HS3 | Every row of the [link map](../product/help-articles.md#link-map) is wired in the app and opens the right section. | The link check (WP-10.7); one journey per link family | Open each Settings section, wizard and dialog in the map: *Learn more* opens its article. |
+| HS4 | Every scene the articles name is in the capture catalogue, regenerates from the showcase data with one command, and is fresh. | Catalogue run log; freshness check | Run the Help catalogue: every image in Help is rewritten, none is left over. |
+| HS5 | The docs' search finds each article from everyday words and synonyms ("log in", "sign in", "login"; "backup", "save"). | Search spot-check of 20 queries | Search Help for *login*: *Connect your GitHub account* is first. |
+| HS6 | The usability check: five people who have never used Git complete *Start a project* and *Can't sign in to GitHub* using only the articles. | Usability record | — |
 
 <h2 id="stage-definition-of-done" data-reader-personas="product engineering">Stage definition of done</h2>
 

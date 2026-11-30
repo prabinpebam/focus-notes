@@ -676,7 +676,16 @@
       "order": 165,
       "icon": "support",
       "status": "draft",
-      "updated": "2026-10-16",
+      "updated": "2026-11-30",
+      "group": "Product"
+    },
+    {
+      "path": "product/help-articles.md",
+      "title": "Help articles and in-app links",
+      "order": 166,
+      "icon": "support",
+      "status": "draft",
+      "updated": "2026-11-30",
       "group": "Product"
     },
     {

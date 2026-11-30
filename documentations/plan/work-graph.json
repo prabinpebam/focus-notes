@@ -1,7 +1,7 @@
 {
   "$comment": "The implementation plan in machine-readable form. Agents read this file to choose ready work. Keep it in step with implementation-plan.md; the plan check (WP-0.1) fails CI if they disagree.",
   "version": 1,
-  "updated": "2026-11-24",
+  "updated": "2026-11-30",
   "stages": [
     {
       "id": "M0",
@@ -316,10 +316,10 @@
     },
     {
       "id": "WP-AI.9", "stage": "MAI", "title": "Rewrite gate evidence and Help",
-      "summary": "Close the cross-cutting rows on the built design: a Windows journey against a fake local service (no live services or keys in CI), the security review, wait measures, keyboard and screen-reader pass, contrast of every gradient frame and the focus band, gallery states and VVS, and Help.",
+      "summary": "Close the cross-cutting rows on the built design: a Windows journey against a fake local service (no live services or keys in CI), the security review, wait measures, keyboard and screen-reader pass, contrast of every gradient frame and the focus band, gallery states and VVS, and Help. Help part (D-441): the AI service problem article (ai-service-problem), and Rewrite and Connect an AI service brought to the strengthened Help DoD.",
       "requirements": ["QLT-08", "HLP-10", "DOC-03", "SEC-09", "PRF-15", "A11Y-03", "DSY-14", "FOC-07"],
       "dependsOn": ["WP-AI.11", "WP-AI.12", "WP-AI.13", "WP-AI.14"], "touches": ["tests", "help", "spec", "ui"],
-      "reviews": ["code", "security", "design-system", "accessibility"], "specs": ["plan/rewrite-acceptance.md", "experience/rewrite-with-ai.md", "architecture/perceived-performance.md"],
+      "reviews": ["code", "security", "design-system", "accessibility"], "specs": ["plan/rewrite-acceptance.md", "experience/rewrite-with-ai.md", "architecture/perceived-performance.md", "product/help-articles.md"],
       "lookahead": false, "status": "planned"
     },
     {
@@ -2185,7 +2185,7 @@
       "id": "WP-10.2",
       "stage": "MH",
       "title": "Help centre",
-      "summary": "Article front matter and content-type checks, reading level, link and anchor checks, help home, category and article pages, Was this helpful?, What's new, in-browser search.",
+      "summary": "Article front matter and content-type checks, reading level, link and anchor checks, help home, category and article pages, Was this helpful?, What's new, in-browser search. Checks for the automated rows of the Help article and Help set definitions of done (D-441).",
       "requirements": [
         "HLP-02",
         "HLP-07",
@@ -2205,7 +2205,8 @@
       ],
       "specs": [
         "product/site-and-help.md#the-help-centre",
-        "design/help-writing.md"
+        "design/help-writing.md",
+        "product/help-articles.md"
       ],
       "lookahead": false,
       "status": "building"
@@ -2214,7 +2215,7 @@
       "id": "WP-10.3",
       "stage": "MH",
       "title": "Articles",
-      "summary": "The first set of about 40 articles in eight categories, troubleshooting for every problem message, each meeting the help article definition of done.",
+      "summary": "The 58 articles of the Help articles plan in eight categories (2 kept, 11 rewritten from section pages, 45 new), troubleshooting for every problem message family, each meeting the strengthened help article definition of done (D-441).",
       "requirements": [
         "HLP-06"
       ],
@@ -2230,7 +2231,8 @@
         "accessibility"
       ],
       "specs": [
-        "design/help-writing.md"
+        "design/help-writing.md",
+        "product/help-articles.md"
       ],
       "lookahead": false,
       "status": "planned"
@@ -2239,7 +2241,7 @@
       "id": "WP-10.4",
       "stage": "MH",
       "title": "Screenshots from the app",
-      "summary": "The site capture catalogue on the release build with the demo workspace, light and dark at 2x, framing, alt text, the screen-level CI job, and the freshness check.",
+      "summary": "The capture catalogue for Help, the site and the Store on the release build with the one showcase dataset (D-441): every scene the Help articles plan names, light and dark at 2x, framing, alt text, the screen-level CI job, and the freshness check.",
       "requirements": [
         "HLP-04"
       ],
@@ -2256,7 +2258,8 @@
         "design-system"
       ],
       "specs": [
-        "product/site-and-help.md#screenshots"
+        "product/site-and-help.md#screenshots",
+        "product/help-articles.md"
       ],
       "lookahead": false,
       "status": "building"
@@ -2265,7 +2268,7 @@
       "id": "WP-10.5",
       "stage": "MH",
       "title": "Landing page and downloads",
-      "summary": "The pitch, trust strip, how it works, features, Is it for you?, built in the open, questions, and downloads for each system.",
+      "summary": "The pitch, trust strip, how it works, features, Is it for you?, built in the open, questions, and downloads for each system. Its screenshots come from the showcase dataset shared with Help (D-441).",
       "requirements": [
         "HLP-01"
       ],
@@ -2281,7 +2284,8 @@
         "accessibility"
       ],
       "specs": [
-        "product/site-and-help.md#the-landing-page"
+        "product/site-and-help.md#the-landing-page",
+        "product/help-articles.md"
       ],
       "lookahead": false,
       "status": "building"
@@ -2318,7 +2322,7 @@
       "id": "WP-10.7",
       "stage": "MH",
       "title": "Learn more links",
-      "summary": "help: links in view documents, the ID registry, How to fix this on every problem message, Help > Help centre, and the CI check.",
+      "summary": "help: links on every surface of the Help link map (D-441), the ID registry, How to fix this on every problem message, Help > Help centre, and the CI check. Existing surfaces only; nothing is added to the writing window.",
       "requirements": [
         "HLP-03"
       ],
@@ -2336,7 +2340,8 @@
         "accessibility"
       ],
       "specs": [
-        "product/site-and-help.md#learn-more-links"
+        "product/site-and-help.md#learn-more-links",
+        "product/help-articles.md"
       ],
       "lookahead": false,
       "status": "planned"
