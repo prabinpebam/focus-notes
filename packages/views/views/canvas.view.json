@@ -1414,6 +1414,7 @@
             { "type": "Stack", "props": { "padding": "insetLg", "gap": "stackGroup" }, "children": [
               { "type": "Text", "props": { "value": { "t": "image.safe" }, "tone": "muted" } },
               { "type": "Text", "when": { "expr": { "!=": [{ "get": "vm.images.error" }, ""] } }, "props": { "value": { "get": "vm.images.error" }, "tone": "danger" } },
+              { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.images.error" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "file-action-failed#images" } } } },
               { "type": "Inline", "props": { "justify": "end", "gap": "inlineItem", "wrap": true }, "children": [
                 { "type": "Button", "props": { "label": { "t": "image.edit.cancel" }, "variant": "subtle", "disabled": { "get": "vm.images.saving" }, "disabledReason": { "t": "image.edit.saving" } }, "on": { "press": { "run": "image.edit.close" } } },
                 { "type": "Button", "props": { "label": { "t": "image.edit.save" }, "variant": "primary", "busy": { "get": "vm.images.saving" }, "disabled": { "get": "vm.images.invalid" }, "disabledReason": { "get": "vm.images.invalidReason" } }, "on": { "press": { "run": "image.edit.save" } } }
@@ -4039,7 +4040,8 @@
                             "disabledReason": { "get": "vm.saveState.backupReason" }
                           },
                           "on": { "press": { "run": "note.save" } }
-                        }
+                        },
+                        { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.saveState.helpTopic" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.saveState.helpTopic" } } } } }
                         ]
                       },
                       "children": [
@@ -5147,6 +5149,7 @@
                               "tone": "danger"
                             }
                           },
+                          { "type": "Button", "when": { "get": "vm.deleting.failed" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "file-action-failed#other" } } } },
                           {
                             "type": "Text",
                             "when": {
@@ -6406,6 +6409,7 @@
                           }
                         }
                       },
+                      { "type": "Button", "when": { "get": "vm.recover.hasError" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "notes-folder-missing" } } } },
                       {
                         "type": "Stack",
                         "when": {
@@ -7154,6 +7158,7 @@
                                           }
                                         ]
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.gitHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.gitHelp" } } } } },
                                       {
                                         "type": "Inline",
                                         "props": {
@@ -7339,6 +7344,7 @@
                                           }
                                         }
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.problemHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.problemHelp" } } } } },
                                       {
                                         "type": "ItemCard",
                                         "props": {
@@ -8240,6 +8246,7 @@
                                           }
                                         }
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.errorHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.errorHelp" } } } } },
                                       {
                                         "type": "Inline",
                                         "when": {
@@ -8425,6 +8432,7 @@
                                           }
                                         }
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.errorHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.errorHelp" } } } } },
                                       {
                                         "type": "Text",
                                         "props": {
@@ -8582,6 +8590,7 @@
                                           }
                                         }
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.errorHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.errorHelp" } } } } },
                                       {
                                         "type": "ItemCard",
                                         "props": {
@@ -8722,6 +8731,7 @@
                                           }
                                         }
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.errorHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.errorHelp" } } } } },
                                       {
                                         "type": "Inline",
                                         "when": {
@@ -8854,6 +8864,7 @@
                                           }
                                         }
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.errorHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.errorHelp" } } } } },
                                       {
                                         "type": "Inline",
                                         "props": {
@@ -8997,6 +9008,7 @@
                                           }
                                         }
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.progressHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.progressHelp" } } } } },
                                       {
                                         "type": "StatusRow",
                                         "when": {
@@ -9008,6 +9020,7 @@
                                           }
                                         }
                                       },
+                                      { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.firstRun.errorHelp" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": { "get": "vm.firstRun.errorHelp" } } } } },
                                       {
                                         "type": "Inline",
                                         "when": {
@@ -10463,7 +10476,8 @@
               "tone": "danger",
               "announce": true
             }
-          }
+          },
+          { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.imageCaption.error" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "ai-service-problem#caption" } } } }
         ]
       }
     ]

@@ -22,6 +22,7 @@
       "message": { "get": "vm.sharingPreview.problem" }, "tone": "danger",
       "actionLabel": { "t": "commit.retry" }, "actionBusy": { "get": "vm.sharingPreview.busy" }, "actionBusyLabel": { "t": "uiStates.recovery.retrying" }
     }, "on": { "action": { "run": "sharing.operationRetry" } } },
+    { "type": "Button", "when": { "get": "vm.sharingPreview.failed" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped#step-stopped" } } } },
     { "type": "StatusRow", "when": { "get": "vm.sharingPreview.stillPublishing" }, "props": {
       "message": { "t": "sharing.publish.stillDetail" }, "tone": "info", "icon": "info"
     } },

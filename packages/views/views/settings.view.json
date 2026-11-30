@@ -1191,6 +1191,7 @@
                               }
                             }
                           },
+                          { "type": "Button", "when": { "get": "vm.sharingPeople.canRetry" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped#invitation" } } } },
                           {
                             "type": "Stack",
                             "when": {
@@ -3540,7 +3541,8 @@
                                         "run": "sharing.appearanceRetry"
                                       }
                                     }
-                                  }
+                                  },
+                                  { "type": "Button", "when": { "get": "vm.siteAppearance.failed" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "publishing-stopped#other" } } } }
                                 ]
                               }
                             ]
@@ -5480,6 +5482,7 @@
                   "announce": true
                 }
               },
+              { "type": "Button", "when": { "get": "vm.shareEditor.hasProblem" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped" } } } },
               {
                 "type": "Inline",
                 "props": {
@@ -6549,6 +6552,7 @@
                   "tone": "danger"
                 }
               },
+              { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.sharingSettings.problem" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped" } } } },
               {
                 "type": "Inline",
                 "props": {
@@ -6742,7 +6746,8 @@
                   },
                   "tone": "danger"
                 }
-              }
+              },
+              { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.sharingSettings.problem" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped" } } } }
             ]
           }
         ]
@@ -7050,7 +7055,8 @@
                   },
                   "tone": "danger"
                 }
-              }
+              },
+              { "type": "Button", "when": { "get": "vm.sharingSettings.setupProblem" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped" } } } }
             ]
           }
         ]

@@ -24,6 +24,7 @@
             },
             "on": { "action": { "run": "app.reloadPanel", "args": { "view": { "get": "local.view" } } } }
           },
+          { "type": "Button", "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "report-a-problem#something-didnt-finish" } } } },
           {
             "type": "Button",
             "id": "reportPanel",

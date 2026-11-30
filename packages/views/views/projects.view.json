@@ -411,6 +411,7 @@
          "tone": "danger"
         }
        },
+       { "type": "Button", "when": { "expr": { "and": [{ "!=": [{ "get": "vm.projects.githubError" }, ""] }, { "!": [{ "get": "vm.projects.githubCanRetry" }] }] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "project-setup-stopped#open-failed" } } } },
        {
         "type": "StatusRow",
         "when": {
@@ -451,6 +452,7 @@
          }
         }
        },
+       { "type": "Button", "when": { "expr": { "and": [{ "!=": [{ "get": "vm.projects.githubError" }, ""] }, { "get": "vm.projects.githubCanRetry" }] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "project-setup-stopped#open-failed" } } } },
        {
         "type": "Inline",
         "props": {

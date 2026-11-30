@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Locator } from "@playwright/test";
 import { mod, settings } from "./surfaces.ts";
+import { quit } from "./helpers.ts";
 import { captureWindow, startDemo } from "./scene-capture.ts";
 import { quit } from "./helpers.ts";
 

@@ -66,7 +66,7 @@ import { registerThemeManager, THEME_MANAGER_CLOSED, kindOf, projectAppearance, 
 import { customThemesOf, isCustomId } from "./custom-themes.ts";
 import { headingCount } from "./outline.ts";
 import { registerImages, IMAGES_CLOSED, type ImagesState } from "./images-app.ts";
-import { HELP_URL, helpUrl } from "./site.ts";
+import { HELP_URL, helpUrl, syncHelp } from "./site.ts";
 
 export type SaveState = "saved" | "saving" | "unsaved" | "error";
 export type Scheme = "light" | "dark";
@@ -1839,6 +1839,7 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
         backingUp: { type: "boolean" }, canBackUp: { type: "boolean" },
         backupTime: { type: "string" }, waitingText: { type: "string" }, backupReason: { type: "string" },
         icon: { type: "string" }, tone: { type: "string", enum: ["neutral", "accent", "warning", "danger", "success"] },
+        helpTopic: { type: "string", description: "How to fix this: the backup problem's cause in Couldn't back up (WP-10.7), or empty." },
       },
     },
     reads: ["sync", "recoveryAlert", "note.saveState", "note.path", "note.status", "workspace"],
@@ -1880,6 +1881,7 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
         backupReason: catalog.format(backingUp ? "save.backup.progress" : "save.backup.local"),
         icon: alert.active ? alert.icon : state === "error" ? "warning" : noRemote ? "hardDrive" : state === "offline" ? "cloudOff" : backingUp ? "cloudUp" : state === "synced" ? "cloudCheck" : "cloud",
         tone: alert.active ? alert.tone : state === "error" || state === "offline" ? "danger" : backingUp ? "accent" : state === "synced" ? "success" : "neutral",
+        helpTopic: !alert.active && (state === "error" || state === "offline") ? syncHelp(s.sync.problem ?? (state === "offline" ? "offline" : "failed")) : "",
       };
     },
   });

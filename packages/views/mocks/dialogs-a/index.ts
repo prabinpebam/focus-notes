@@ -66,6 +66,7 @@ export const dialogsAMocks = {
       backupVisible: true, state: "pending", label: "Saved on this computer", text: "", cardLabel: "Backup", interactive: true, icon: "cloud", tone: "warning",
       backingUp: false, backupTime: "Last backed up yesterday at 18:40", waitingText: "2 notes waiting for backup",
       canBackUp: true, backupReason: "Already backing up",
+      helpTopic: "",
     },
     syncAlert: {
       active: false, headerAlert: false, cause: "", icon: "warning", tone: "warning", busy: false,
