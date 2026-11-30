@@ -53,6 +53,12 @@ More, including browser warnings: [Windows warns about the download](../download
 
 To update, download the newer installer from the [latest release](https://github.com/prabinpebam/focus-notes/releases/latest) and run it. Your notes and projects are kept: they live in their own folders, not in the app.
 
+## If something goes wrong
+
+- *Windows protected your PC*, or your browser warns about the file: see [Windows warns about the download](../download-warning/).
+- Focus Notes says Git is missing or too old: see [Git isn't installed or is too old](../git-missing/).
+- Anything else: start from the message's words in [Fix a problem](../fix-a-problem/).
+
 ## Related
 
 - [Start a project on this computer or on GitHub](../start-a-project/)

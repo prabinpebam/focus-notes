@@ -59,7 +59,7 @@ Every project kept with Git keeps each version of each note. To see one, type *h
 
 - [Connect your GitHub account](../connect-github/)
 - [Start a project on this computer or on GitHub](../start-a-project/)
-- [Open a project, a recent file or a file on its own](../open-a-project-or-file/)
+- [Open a project or a file](../open-a-project-or-file/)
 
 ---
 

@@ -33,7 +33,7 @@ Type any name you like, with spaces or emoji, then choose **Next**. You can chan
 
 ## Choose a colour and logo {#look}
 
-Pick a colour and a logo for the project's window, so you can tell your projects apart. Inside the window, the colour also marks links, selected text and the main buttons, adjusted for light and dark so text stays easy to read. You can change both later in **Settings → Project**.
+Pick a colour and a logo for the project's window, so you can tell your projects apart. Inside the window, the colour also marks links, selected text and the main buttons, adjusted for light and dark so text stays clear to read. You can change both later in **Settings → Project**.
 
 ![The colour and logo step for Garden journal, with the Green colour and the Leaf logo chosen.](media/help-new-project-look-light.png "The colour outlines the project's window.")
 
@@ -63,7 +63,7 @@ For other messages, see *Making or opening a project stopped* in [Fix a problem]
 ## Related
 
 - [Connect your GitHub account](../connect-github/)
-- [Open a project, a recent file or a file on its own](../open-a-project-or-file/)
+- [Open a project or a file](../open-a-project-or-file/)
 - [Create notes and folders](../create-notes-and-folders/)
 - [How saving and backing up work](../how-saving-works/)
 

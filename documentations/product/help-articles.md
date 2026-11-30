@@ -32,7 +32,7 @@ The section pages in `site/help/` (`get-started.md`, `write.md` and so on) becom
 | `install-focus-notes` | Install Focus Notes on Windows | how-to | Draft | UC-HELP-01, UC-SAFE-04 | — | `store-listing` (the GitHub release page, a browser capture), `first-launch` |
 | `start-a-project` | Start a project on this computer or on GitHub | getting started | Draft | UC-PROJ-01, UC-SETUP-05, UC-CANVAS-01 | `project.new.problem.*` (via `project-setup-stopped`) | `new-project-name`, `new-project-where`, `new-project-look`, `new-project-review`, `new-project-progress`, `project-first-note` |
 | `connect-github` | Connect your GitHub account | how-to | Draft | UC-SETUP-01, UC-SETUP-03 | `toast.signOutFailed` | `settings-account-signed-out`, `sign-in-device-code`, `settings-account-signed-in` |
-| `open-a-project-or-file` | Open a project, a recent file or a file on its own | how-to | Draft | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | `file.settings.copyFailed` | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
+| `open-a-project-or-file` | Open a project or a file | how-to | Draft | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | `file.settings.copyFailed` | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
 | `is-focus-notes-right-for-me` | Is Focus Notes right for me? | FAQ | Draft | UC-HELP-01, UC-OWN-01 | — | `hero-note` |
 
 <h3 id="plan-write">Write</h3>

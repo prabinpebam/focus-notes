@@ -81,7 +81,7 @@ Nothing was changed. Check that the folder or file still exists, that a file is 
 
 - [Start a project on this computer or on GitHub](../start-a-project/)
 - [That folder already has other files](../folder-already-in-use/)
-- [Open a project, a recent file or a file on its own](../open-a-project-or-file/)
+- [Open a project or a file](../open-a-project-or-file/)
 
 ---
 

@@ -3,7 +3,7 @@ status: draft
 section: get-started
 updated: 2026-11-30
 ---
-# Open a project, a recent file or a file on its own
+# Open a project or a file
 
 Get back to a project, a note you had open recently, or any Markdown or text file on your computer.
 

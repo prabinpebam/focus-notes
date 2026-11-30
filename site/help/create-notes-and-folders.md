@@ -55,7 +55,7 @@ The notes you have open are listed under **Opened files** at the top of Files. R
 
 ## Related
 
-- [Open a project, a recent file or a file on its own](../open-a-project-or-file/)
+- [Open a project or a file](../open-a-project-or-file/)
 - [Find anything and run any action with Actions](../use-actions/)
 - [How saving and backing up work](../how-saving-works/)
 

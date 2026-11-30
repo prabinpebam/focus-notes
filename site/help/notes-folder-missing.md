@@ -82,7 +82,7 @@ Choose the action again. If it keeps failing, restart Focus Notes.
 
 ## Related
 
-- [Open a project, a recent file or a file on its own](../open-a-project-or-file/)
+- [Open a project or a file](../open-a-project-or-file/)
 - [That folder already has other files](../folder-already-in-use/)
 - [How saving and backing up work](../how-saving-works/)
 
