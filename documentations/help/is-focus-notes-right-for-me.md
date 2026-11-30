@@ -1,5 +1,7 @@
 # Is Focus Notes right for me?
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 What Focus Notes is good at, what it doesn't do, and what to use instead.
 
 > [!NOTE]

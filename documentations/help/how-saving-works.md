@@ -1,5 +1,7 @@
 # How saving and backing up work
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Focus Notes saves every note on your computer as you write. In a project on GitHub, it also backs your notes up there, and the status says where they are.
 
 > [!NOTE]

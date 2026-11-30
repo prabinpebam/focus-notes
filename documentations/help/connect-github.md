@@ -1,5 +1,7 @@
 # Connect your GitHub account
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Sign in to GitHub so Focus Notes can back up your projects and share your notes.
 
 > [!NOTE]

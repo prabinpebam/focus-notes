@@ -1,5 +1,7 @@
 # Install Focus Notes on Windows
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Download Focus Notes, install it, and open it for the first time.
 
 > [!NOTE]

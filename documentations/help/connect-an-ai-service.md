@@ -1,5 +1,7 @@
 # Connect an AI service
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Service icons help you recognize a connection. Some services use a neutral cloud, server or link icon because their logo needs permission or approved artwork is not available. The service name and address, not its icon, tell you where your words go; an icon does not mean the connection has passed **Test connection**.
 
 Set up the AI service that rewrites your words: a server on this computer, GitHub Copilot you already use in your terminal, or an online service with your own key.

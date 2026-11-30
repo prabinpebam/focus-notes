@@ -1,5 +1,7 @@
 # Start a project on this computer or on GitHub
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Make a project, a folder of notes with its own history, and start writing in it.
 
 > [!NOTE]

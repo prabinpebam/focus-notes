@@ -1,5 +1,7 @@
 # Share a private note with a link or a code
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Let someone read one private note or folder, sealed so only people with the link or the access code can open it.
 
 > [!NOTE]

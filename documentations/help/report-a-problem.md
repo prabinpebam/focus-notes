@@ -1,5 +1,7 @@
 # Report a problem or suggest an idea
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Tell us about a problem or an idea from inside Focus Notes, with a diagnostic report that never includes your notes.
 
 > [!NOTE]

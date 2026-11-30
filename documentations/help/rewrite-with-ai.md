@@ -1,5 +1,7 @@
 # Rewrite selected text with AI
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Ask an AI service you chose to rewrite a few words or a paragraph, and watch the new words appear in place.
 
 > [!NOTE]

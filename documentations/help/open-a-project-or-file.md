@@ -1,5 +1,7 @@
 # Open a project, a recent file or a file on its own
 
+<p><span class="slate-badge slate-badge--warning">Draft</span> Not yet checked against the <a href="#plan/definition-of-done.md#help-article-definition-of-done">Help definition of done</a>: screenshots still to be captured, and steps still to be followed on the build.</p>
+
 Get back to a project, a note you had open recently, or any Markdown or text file on your computer.
 
 > [!NOTE]
