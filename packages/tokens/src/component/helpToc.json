@@ -25,6 +25,10 @@
       "focusWidth": {
         "$type": "dimension",
         "$value": "{border.focus}"
+      },
+      "titleWeight": {
+        "$type": "fontWeight",
+        "$value": "{font.weightSemibold}"
       }
     }
   }

@@ -57,6 +57,18 @@
       "focusWidth": {
         "$type": "dimension",
         "$value": "{border.focus}"
+      },
+      "viewportWidth": {
+        "$type": "dimension",
+        "$value": "{layout.viewportWidth}"
+      },
+      "viewportHeight": {
+        "$type": "dimension",
+        "$value": "{layout.viewportHeight}"
+      },
+      "disabledOpacity": {
+        "$type": "number",
+        "$value": "{opacity.disabled}"
       }
     }
   }

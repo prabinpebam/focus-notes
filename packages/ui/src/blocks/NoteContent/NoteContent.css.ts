@@ -97,24 +97,23 @@ globalStyle(p("pre"), { "@media": { print: { whiteSpace: "pre-wrap", overflowX: 
 globalStyle(p("[data-table]"), { "@media": { print: { overflowX: "visible" } } });
 
 // Support Help (D-443): a heading's link to itself, a code block's Copy, and a screenshot that opens full size.
-const h = tokens.cmp.helpCode;
+const h = { inset: t.helpInset, buttonPadding: t.helpButtonPadding, buttonRadius: t.helpButtonRadius, buttonBackground: t.helpButtonBackground, buttonHover: t.helpButtonHover, buttonText: t.helpButtonText, border: t.helpBorder, borderWidth: t.helpBorderWidth, success: t.helpSuccess, pending: t.helpPending, anchor: t.helpAnchor, focusRing: t.helpFocusRing, focusWidth: t.helpFocusWidth };
 export const anchor = style({
   marginInlineStart: h.inset, color: h.anchor, textDecoration: "none", opacity: 0,
-  selectors: { "&:focus-visible": { opacity: 1, outlineStyle: "solid", outlineWidth: h.focusWidth, outlineColor: h.focusRing } },
+  selectors: { "&:focus-visible": { opacity: t.helpShown, outlineStyle: "solid", outlineWidth: h.focusWidth, outlineColor: h.focusRing } },
 });
-globalStyle(`:where(h2, h3):hover > ${anchor}`, { opacity: 1 });
+globalStyle(`:where(h2, h3):hover > ${anchor}`, { "@media": { "(hover: hover)": { opacity: t.helpShown } } });
 export const code = style({ position: "relative" });
 export const copy = style({
   position: "absolute", insetBlockStart: h.inset, insetInlineEnd: h.inset, font: "inherit", fontSize: "smaller", cursor: "pointer",
   color: h.buttonText, backgroundColor: h.buttonBackground, padding: h.buttonPadding, borderRadius: h.buttonRadius,
   borderStyle: "solid", borderWidth: h.borderWidth, borderColor: h.border,
   selectors: {
-    "&:hover": { backgroundColor: h.buttonHover },
     "&:focus-visible": { outlineStyle: "solid", outlineWidth: h.focusWidth, outlineColor: h.focusRing },
     '&[data-state="pending"]': { borderColor: h.pending },
     '&[data-state="done"]': { borderColor: h.success },
   },
-  "@media": { print: { display: "none" } },
+  "@media": { print: { display: "none" }, "(hover: hover)": { selectors: { "&:hover": { backgroundColor: h.buttonHover } } } },
 });
-export const live = style({ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" });
+export const live = style({ position: "absolute", width: t.helpEdge, height: t.helpEdge, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" });
 globalStyle("[data-help-figure] img", { cursor: "zoom-in" });

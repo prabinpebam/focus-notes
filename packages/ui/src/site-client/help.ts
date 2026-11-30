@@ -19,13 +19,26 @@ function search(box: HTMLElement) {
   let results: { href: string }[] = [];
   let active = -1;
   const load = async () => { entries ??= await fetch(box.dataset.index!).then((r) => r.json() as Promise<Entry[]>).catch(() => []); return entries; };
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-  // One pass over the raw text, then each piece escaped: a search word can't split an escape or a mark (security review, D-443).
+  // Text nodes only, never markup: the index's words can't become HTML (security review, D-443).
   const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const mark = (s: string, terms: string[]) => {
-    if (!terms.length) return esc(s);
-    const parts = s.split(new RegExp(`\\b(${terms.map(reEsc).join("|")})`, "gi"));
-    return parts.map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join("");
+  const el = (tag: string, text?: string, part?: string) => {
+    const e = document.createElement(tag);
+    if (text !== undefined) e.textContent = text;
+    if (part) e.dataset.part = part;
+    return e;
+  };
+  const mark = (into: HTMLElement, s: string, terms: string[]) => {
+    const parts = terms.length ? s.split(new RegExp(`\\b(${terms.map(reEsc).join("|")})`, "gi")) : [s];
+    parts.forEach((part, i) => into.append(i % 2 ? el("mark", part) : document.createTextNode(part)));
+    return into;
+  };
+  const option = (id?: string) => {
+    const li = el("li");
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", "false");
+    if (id) li.id = id;
+    else li.setAttribute("aria-disabled", "true");
+    return li;
   };
   const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); active = -1; };
   const choose = (i: number) => {
@@ -53,16 +66,20 @@ function search(box: HTMLElement) {
       return { e, score, heading };
     }).filter((x): x is NonNullable<typeof x> => Boolean(x)).sort((a, b) => b.score - a.score).slice(0, 8);
     results = scored.map((s) => ({ href: s.e.href + (s.heading ? `#${s.heading.anchor}` : "") }));
-    list.innerHTML = scored.map((s, i) => {
+    list.replaceChildren(...scored.map((s, i) => {
       const text = s.e.text, at = text.toLowerCase().indexOf(terms[0]!);
       const snippet = at < 0 ? text.slice(0, 120) : `${at > 40 ? "…" : ""}${text.slice(Math.max(0, at - 40), at + 100)}…`;
       const where = [s.e.section, s.heading?.text].filter(Boolean).join(" › ");
-      return `<li role="option" id="help-search-${i}" aria-selected="false"><span>${mark(s.e.title, terms)}</span>${where ? `<span data-part="where">${esc(where)}</span>` : ""}<span data-part="snippet">${mark(snippet, terms)}</span></li>`;
-    }).join("");
+      const li = option(`help-search-${i}`);
+      li.append(mark(el("span"), s.e.title, terms));
+      if (where) li.append(el("span", where, "where"));
+      li.append(mark(el("span", undefined, "snippet"), snippet, terms));
+      return li;
+    }));
     list.hidden = false;
     input.setAttribute("aria-expanded", "true");
     status.textContent = scored.length ? `${list.getAttribute("aria-label")}: ${scored.length}` : box.dataset.empty ?? "";
-    if (!scored.length) list.innerHTML = `<li role="option" aria-disabled="true" aria-selected="false">${esc(box.dataset.empty ?? "")}</li>`;
+    if (!scored.length) { const li = option(); li.textContent = box.dataset.empty ?? ""; list.replaceChildren(li); }
     choose(scored.length ? 0 : -1);
   };
   input.addEventListener("focus", () => void load());

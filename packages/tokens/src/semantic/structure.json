@@ -364,6 +364,10 @@
       "$value": "{ref.viewportWidth}",
       "$description": "The available viewport width for responsive floating surfaces."
     },
+    "viewportHeight": {
+      "$value": "{ref.viewportHeight}",
+      "$description": "The available viewport height, for panels that scroll on their own beside a page and full-screen viewers."
+    },
     "topBand": {
       "$value": "{ref.size.110}"
     },

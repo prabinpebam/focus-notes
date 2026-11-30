@@ -7472,6 +7472,7 @@
     ],
     "layout": [
       "viewportWidth",
+      "viewportHeight",
       "topBand",
       "titleBar",
       "measure",

@@ -87,6 +87,26 @@
       "scrollbar": {
         "$type": "color",
         "$value": "{color.scrollbar}"
+      },
+      "strongWeight": {
+        "$type": "fontWeight",
+        "$value": "{font.weightSemibold}"
+      },
+      "viewportHeight": {
+        "$type": "dimension",
+        "$value": "{layout.viewportHeight}"
+      },
+      "headerBlock": {
+        "$type": "dimension",
+        "$value": "{space.scale.l}"
+      },
+      "navGap": {
+        "$type": "dimension",
+        "$value": "{space.inlineGroup}"
+      },
+      "stack": {
+        "$type": "dimension",
+        "$value": "{space.gutter}"
       }
     }
   }

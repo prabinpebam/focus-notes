@@ -81,6 +81,18 @@
       "focusWidth": {
         "$type": "dimension",
         "$value": "{border.focus}"
+      },
+      "viewportWidth": {
+        "$type": "dimension",
+        "$value": "{layout.viewportWidth}"
+      },
+      "resultsInset": {
+        "$type": "dimension",
+        "$value": "{space.scale.xl}"
+      },
+      "edge": {
+        "$type": "dimension",
+        "$value": "{border.hairline}"
       }
     }
   }

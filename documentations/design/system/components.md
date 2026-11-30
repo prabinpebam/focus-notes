@@ -9,7 +9,7 @@
 The design system's components: what each one is for, its variants and key props, the accessibility pattern it implements, and which views and IA components use it. Every row says whether the component is **implemented** (a registered contract a view can name), **composed** (built from implemented parts in a view document, or drawn inside another implemented component), or **planned** (no contract yet, so no view can use it). Views are assembled only from implemented components.
 
 > [!NOTE]
-> **TL;DR.** **88 registered contracts**: **58 primitives** (Text, Icon, Button, TextField, SearchField, Slider, FileTree, WindowControls, and so on), **5 host components** that wrap imperative DOM (EditorSurface, TableControls, BlockHandle, WindowFrame, TextMenu), **20 layouts** (AppRoot, Stack, Section, IconLayout, Inline, Columns, Surface, Layer, Positioner, Sheet, and so on), **1 block component** (NoteContent, which renders a note's blocks on published pages and on paper), and **4 compound components** (Trigger, Toolbar, Dialog, SecureKeyField). The [implemented inventory](#inventory) is generated from those contracts and checked by `pnpm check`, so its names and counts can't drift (D-200). The guidance tables below also keep composed entries (Spotlight, the find bar, the formatting toolbar and other surfaces built in the canvas view document) and planned entries (Checkbox, Select, VirtualList, and others), each marked. The view schema is generated from the contracts (DSY-05).
+> **TL;DR.** **93 registered contracts**: **62 primitives** (Text, Icon, Button, TextField, SearchField, Slider, FileTree, WindowControls, and so on), **5 host components** that wrap imperative DOM (EditorSurface, TableControls, BlockHandle, WindowFrame, TextMenu), **21 layouts** (AppRoot, Stack, Section, IconLayout, Inline, Columns, Surface, Layer, Positioner, Sheet, and so on), **1 block component** (NoteContent, which renders a note's blocks on published pages and on paper), and **4 compound components** (Trigger, Toolbar, Dialog, SecureKeyField). The [implemented inventory](#inventory) is generated from those contracts and checked by `pnpm check`, so its names and counts can't drift (D-200). The guidance tables below also keep composed entries (Spotlight, the find bar, the formatting toolbar and other surfaces built in the canvas view document) and planned entries (Checkbox, Select, VirtualList, and others), each marked. The view schema is generated from the contracts (DSY-05).
 
 <h2 id="button-geometry" data-reader-personas="design engineering">Button geometry</h2>
 
@@ -58,7 +58,7 @@ A declared state is covered by a fixture, reached by a named journey, or listed 
 
 <!-- generated:component-inventory: node tools/component-inventory.mjs; do not edit by hand -->
 
-**88 registered contracts:** 58 primitives, 5 host components, 20 layouts, 1 block component, 4 compound components.
+**93 registered contracts:** 62 primitives, 5 host components, 21 layouts, 1 block component, 4 compound components.
 
 | Component | Tier | Declared states | Fixtures | States listed as gaps |
 | --- | --- | --- | ---: | --- |
@@ -120,6 +120,10 @@ A declared state is covered by a fixture, reached by a named journey, or listed 
 | SiteText | primitive | `rest` | 10 | None |
 | SiteFigure | primitive | `rest` | 3 | None |
 | SiteThemeShowcase | primitive | `light`, `dark`, `focus` | 1 | `dark`, `focus` |
+| HelpNav | primitive | `rest`, `hover`, `focus`, `current` | 1 | `hover`, `focus` |
+| HelpToc | primitive | `rest`, `hover`, `focus` | 1 | `hover`, `focus` |
+| HelpSearch | primitive | `rest`, `focus` | 1 | `focus` |
+| HelpLightbox | primitive | `rest`, `open` | 1 | `open` |
 | EditorSurface | host component | `empty`, `editing`, `readOnly` | 1 | `readOnly` |
 | TableControls | host component | `hidden`, `hover`, `handleHover`, `menuOpen`, `insertPoint`, `dragging`, `resizing`, `rangeSelected` | 0 | `hidden`, `handleHover` |
 | BlockHandle | host component | `hidden`, `shown`, `pressed`, `menuOpen`, `dragging` | 0 | `hidden` |
@@ -145,6 +149,7 @@ A declared state is covered by a fixture, reached by a named journey, or listed 
 | SitePage | layout | `rest` | 3 | None |
 | SiteSection | layout | `rest` | 5 | None |
 | SiteGrid | layout | `rest` | 1 | None |
+| HelpLayout | layout | `rest` | 1 | None |
 | NoteContent | block component | `rest` | 2 | None |
 | SecureKeyField | compound component | `empty`, `pending`, `confirmed`, `failed` | 4 | None |
 | Trigger | compound component | `rest`, `hover`, `pressed`, `focusVisible`, `open`, `problem` | 2 | `pressed`, `focusVisible` |
@@ -265,6 +270,10 @@ Each component declares a contract in `packages/ui`. `ui:check` turns the contra
 | **StepDots** | Implemented | `current`, `total`, `label` (required). One dot per step, done steps filled, the current one longer (D-142); named as a whole ("Step 2 of 4") | Image | The first run |
 | **StatusRow** | Implemented | `message` (required), `tone` danger, warning, info, or success, `icon`. One status on a tinted row, announced politely when it appears (D-142) | Status | Setup problems |
 | **CodeBlock** | Implemented | `value` (required), `label`, `copyLabel` (required), `size` m or l; event `copy`. Something to type or paste elsewhere, such as a terminal command or a one-time code, in monospace with its own Copy (D-142). Not a note's code block, which NoteContent and the editor draw | Group, named by its label | Setup steps |
+| **HelpNav** | Implemented | `sections` (each with its articles and the current one), `label`. Support Help's left navigation (D-443, HLP-02): sections open and close as disclosures, the current article is a fill, never a stripe; tokens `cmp.helpNav.*` | Navigation of disclosures | Support Help (`HelpLayout`) |
+| **HelpToc** | Implemented | `title`, `headings` (anchor, text, level). *On this page* on wide windows (D-443) | Navigation | Support Help articles |
+| **HelpSearch** | Implemented | `label`, `placeholder`, `index` (the site's static search index), `empty`. Results as you type, with section and snippet; `/` focuses it; arrows, Enter and Esc (D-443, HLP-09). Nothing leaves the site | Combobox with a listbox | Support Help header |
+| **HelpLightbox** | Implemented | Labels for Previous, Next, Actual size and Close. Full-screen screenshot viewer in a native dialog: focus kept inside and restored, Esc closes, arrows move through the article's screenshots, caption and alt text shown (D-443) | Modal dialog | Support Help articles |
 | **VersionCompare** | Implemented | `found`, `needed`, `foundLabel`, `neededLabel` (all required), `label`. The version found against the version needed, as two pills with an arrow (D-142) | Group, named by its label | Setup's tool checks |
 | **StrengthMeter** | Implemented | `value`, `label` (required), `valueText`. Four segments toned by a passphrase's strength, with a word beside them (D-142) | Meter | Passphrase fields |
 | **Spinner** | Implemented | `size`, `label` | Progress bar, indeterminate | Busy buttons, saving rows in Files, "Checking changes…" ([Waits](../components/feedback-and-dialogs.md#waits)) |
@@ -296,6 +305,7 @@ Primitives that wrap a library needing direct DOM access. They have contracts li
 
 | Component | Status | Variants and key props | Pattern | Used by |
 | --- | --- | --- | --- | --- |
+| **HelpLayout** | Implemented | `header`, `nav`, `toc`, `main` slots. Support Help's three zones on wide windows: navigation and *On this page* scroll on their own beside a 72 to 80 character column; below the wide breakpoint the navigation is a drawer (D-443) | Landmarks: banner, navigation, main | Support Help (`siteHelp` view) |
 | **NotificationRegion** | Implemented | Named region for three pills and a queued count; host owns queue, pausing and timers; `cmp.notificationRegion.*` | Region | Canvas notification layer above dialogs |
 
 Layout props accept only token names: `gap`, `padding`, and `inset` take `space.*` relationship roles, `width` takes `layout.*` sizes, and alignment takes enums. Layout props may vary by size class where the contract allows it.

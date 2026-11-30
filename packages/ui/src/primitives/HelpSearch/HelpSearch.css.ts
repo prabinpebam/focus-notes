@@ -9,7 +9,7 @@ export const field = style({
   selectors: { "&:focus-visible": { outlineStyle: "solid", outlineWidth: t.focusWidth, outlineColor: t.focusRing } },
 });
 export const results = style({
-  position: "absolute", insetInlineEnd: 0, insetBlockStart: "100%", zIndex: t.resultsLayer, width: t.resultsWidth, maxWidth: "90vw", maxHeight: t.resultsMaxHeight, overflowY: "auto",
+  position: "absolute", insetInlineEnd: 0, insetBlockStart: "100%", zIndex: t.resultsLayer, width: t.resultsWidth, maxWidth: `calc(${t.viewportWidth} - ${t.resultsInset})`, maxHeight: t.resultsMaxHeight, overflowY: "auto",
   listStyle: "none", margin: 0, padding: t.resultsPadding, backgroundColor: t.resultsBackground, borderRadius: t.resultsRadius,
   borderStyle: "solid", borderWidth: t.borderWidth, borderColor: t.fieldBorder,
 });
@@ -18,4 +18,4 @@ globalStyle(`${results} [role="option"][aria-selected="true"]`, { backgroundColo
 globalStyle(`${results} [data-part="where"], ${results} [data-part="snippet"]`, { color: t.muted, fontSize: "smaller" });
 globalStyle(`${results} [role="option"][aria-selected="true"] [data-part]`, { color: "inherit" });
 globalStyle(`${results} mark`, { backgroundColor: t.match, color: "inherit" });
-export const status = style({ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap", margin: 0 });
+export const status = style({ position: "absolute", width: t.edge, height: t.edge, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap", margin: 0 });

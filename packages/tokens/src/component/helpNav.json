@@ -53,6 +53,10 @@
       "focusWidth": {
         "$type": "dimension",
         "$value": "{border.focus}"
+      },
+      "strongWeight": {
+        "$type": "fontWeight",
+        "$value": "{font.weightSemibold}"
       }
     }
   }
