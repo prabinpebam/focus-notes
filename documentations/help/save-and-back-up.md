@@ -3,23 +3,18 @@
 How saving and backing up work, offline and on another computer.
 
 > [!NOTE]
-> **TL;DR.** Focus Notes saves every note on your computer as you write. In a project on GitHub, the status in the corner says whether your notes are also backed up there. The other articles in this section are being written; until then, [open an issue on GitHub](https://github.com/prabinpebam/focus-notes/issues) if you need help.
+> **TL;DR.** Focus Notes saves every note on your computer as you write. In a project on GitHub, the status in the corner says whether your notes are also backed up there. See [How saving and backing up work](how-saving-works.md).
 
-## What the backup status says
+## Articles
 
-In a project on GitHub, the status in the corner of the window tells you where your work is:
+- [How saving and backing up work](how-saving-works.md): what the status says, and the Backup card.
 
-- **Backed up**: everything is on GitHub.
-- **Saved on this computer**: your notes are saved here, and some aren't on GitHub yet; the backup details say how many changes are waiting. It also says this just after Focus Notes starts, until it has checked what's on GitHub, so it never says *Backed up* before it knows.
-- **Backing up…**: your changes are on their way.
+## Coming next
 
-If a note changes only its line endings (for example after another editor opened it), it doesn't count as waiting.
-
-## Coming soon
-
-- Save to cloud now
-- Work offline
+- Back up to GitHub now
+- Keep writing offline
 - Use your notes on another computer
-- Resolve a conflict
+- Choose between two versions of a note
+- Get your words back after a crash
 
 [Back to Help](index.md)

@@ -3,34 +3,27 @@
 What to do when Focus Notes shows a problem, starting from its exact words.
 
 > [!NOTE]
-> **TL;DR.** The articles in this section are being written. Each will be a short page that answers one question, in plain words. Until then, use **Send feedback** (below) if you need help with any of these.
+> **TL;DR.** Each article starts from the message you see and gives the likely causes, simplest fix first. Can't find yours? [Report a problem](report-a-problem.md) from inside the app; the report never includes your notes.
 
-## Send feedback
+## Articles
 
-Tell us about a problem or an idea from inside the app. Open it from any of these:
+- [Report a problem or suggest an idea](report-a-problem.md)
+- [Windows warns about the download](install-focus-notes.md#smartscreen)
 
-- **Settings:** *Send feedback*, at the bottom of the list of categories.
-- **⋯ menu:** *Send feedback…*, next to *Settings…*.
-- **Actions:** type *feedback*, *bug*, or *idea*.
-- **macOS:** Help → *Send Feedback…*.
-
-Choose *Problem* or *Idea*, give it a title, and add the details. For a problem, *Attach diagnostic report* is on, and the report shows below it exactly as it will be posted. It never includes your notes, their names, paths, emails, passwords, keys, or tokens.
-
-- **Signed in to GitHub in the desktop app:** press *Send*. It becomes a public issue at [prabinpebam/focus-notes](https://github.com/prabinpebam/focus-notes/issues), posted as you, and the app shows its number.
-- **Signed out, or in the browser:** press *Continue on GitHub*. GitHub's new-issue page opens with your title and details filled in. If you attached the report, it's on your clipboard: paste it into the issue.
-
-If GitHub says your sign-in can't open issues there (some tokens only cover your own repositories), *Continue on GitHub* still works. *Report a problem…* in Settings → About opens the same form with *Problem* chosen.
-
-## Coming soon
+## Coming next
 
 - Git isn't installed or is too old
-- Can't connect to GitHub
-- The sign-in code doesn't appear
+- Can't sign in to GitHub, or the code doesn't appear
 - Couldn't back up to GitHub
+- A note couldn't be saved
+- Making or opening a project stopped
 - That folder already has other files
-- Windows SmartScreen or macOS warns about the download
-- My notes look different on another computer
-- My notes folder is missing
-- My notes say they're out of sync
+- My notes folder is missing or moved
+- Sharing or an invitation didn't work
+- A published page isn't live
+- A share link or code won't open
+- The AI service isn't working
+- Deleting a project stopped
+- A note or folder couldn't be moved, renamed or opened
 
 [Back to Help](index.md)

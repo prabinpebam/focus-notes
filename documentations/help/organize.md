@@ -3,42 +3,18 @@
 Create, rename, move and delete notes and folders, and get a deleted note back.
 
 > [!NOTE]
-> **TL;DR.** New note starts writing straight away. New note in… lets you choose a folder first. Your note's title can change without changing its file name.
+> **TL;DR.** <kbd>Ctrl</kbd>+<kbd>N</kbd> starts a note straight away; <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> lets you choose its folder first. See [Create notes and folders](create-notes-and-folders.md). More articles in this section are on their way.
 
-## Choose where to write
+## Articles
 
-Press **Ctrl+Shift+N** (**Shift+Command+N** on Mac) for **New note in…**.
-Choose a Public or Private folder in this project, then **Create note**.
-The current folder is already chosen. Type in the search field to filter folders.
-**New folder…** creates a folder inside the chosen one without leaving the picker.
-Cancel creates no note; a folder you already created stays.
-In Local notes the shortcut starts a note immediately, without a picker.
+- [Create notes and folders](create-notes-and-folders.md): choose where to write, titles and file names, open notes, Local notes.
 
-**Ctrl+N** (**Command+N** on Mac) still starts a note straight away.
-To make a folder from Files, use **Ctrl+Alt+N** (**Option+Command+N** on Mac).
+## Coming next
 
-## Change a title or file name
-
-The first heading is the title shown in Files. A new note gets its file name
-once on its first save, from that title, or a dated Untitled name if it has no
-title. Editing or removing the title later leaves the file name alone.
-
-To change the file name deliberately, open the note's menu in Files and choose
-**Rename file…**. This leaves the title and words untouched and updates links
-from other notes. When title and file name differ, Files shows the name in
-muted text; hover the row for its full path.
-
-## Work with open notes
-
-The notes you have open are listed under **Opened files** at the top of Files.
-Right-click one, or press **Shift+F10** or the Menu key on it, for the same
-menu as its row in Files, plus **Close tab**.
-
-## Coming soon
-
-- Move and delete notes and folders
-- Pin the Files panel
-- Duplicate a note
-- Restore a deleted note
+- Rename, move and delete notes and folders
+- Get a deleted note back
+- See and restore an earlier version of a note
+- Bring files from other apps into a project
+- Change, remove or delete a project
 
 [Back to Help](index.md)

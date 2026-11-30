@@ -825,7 +825,7 @@ The dialog retains the image and existing caption. Stop cancels its own bounded 
 
 **References:** [Ollama model details](https://docs.ollama.com/api-reference/show-model-details.md), [OpenRouter model modalities](https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties.md).
 
-**Affects:** [Auto caption](../experience/images.md#auto-caption-using-ai), [Writing Help](../help/write.md#write-an-image-caption-with-ai), [caption waits](../architecture/perceived-performance.md#other-image-waits-planned), WP-9.5.
+**Affects:** [Auto caption](../experience/images.md#auto-caption-using-ai), [Writing Help](../help/add-images.md#caption-with-ai), [caption waits](../architecture/perceived-performance.md#other-image-waits-planned), WP-9.5.
 
 ## D-370: image clipboard and Save image never disclose the source location
 
@@ -833,7 +833,7 @@ The dialog retains the image and existing caption. Stop cancels its own bounded 
 
 **Save image…** exports the decoded raster as PNG through the native Save dialog with overwrite confirmation. The default name is `image.png`, not a note or source path. Non-PNG destinations are refused; a temporary sibling and atomic rename preserve any existing destination on write failure. Remembered Rounded corners / Limit height are serialized device-state writes, separate from each image's Markdown and normal Undo. A failed defaults write keeps the last saved defaults.
 
-**Affects:** [Image menu](../experience/images.md#image-menu-and-selection), [Writing Help](../help/write.md#copy-replace-or-save-an-image), [image waits](../architecture/perceived-performance.md#other-image-waits-planned), WP-9.1.
+**Affects:** [Image menu](../experience/images.md#image-menu-and-selection), [Writing Help](../help/add-images.md#copy-replace-save), [image waits](../architecture/perceived-performance.md#other-image-waits-planned), WP-9.1.
 ## D-372: Image-only editing, handles first, original preserved
 
 **Status:** Approved by the owner, 6 November 2026 at 20:56: “The image edit design is approved, you can go ahead an dimplement it.” **Affects:** [Images → Crop and rotate dialog](../experience/images.md#crop-and-rotate-dialog), IMG-04, IMG-10, CP-FLOW-01, CP-SAFE-01, SC-IMG-03, UC-IMG-04; supersedes D-327 and the earlier destructive-save interpretation.

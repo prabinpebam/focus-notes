@@ -725,6 +725,51 @@
       "group": "Help"
     },
     {
+      "path": "help/is-focus-notes-right-for-me.md",
+      "title": "Is Focus Notes right for me?",
+      "order": 51.5,
+      "icon": "help",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/open-a-project-or-file.md",
+      "title": "Open a project or a file",
+      "order": 51.4,
+      "icon": "folder_open",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/connect-github.md",
+      "title": "Connect your GitHub account",
+      "order": 51.3,
+      "icon": "link",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/start-a-project.md",
+      "title": "Start a project",
+      "order": 51.2,
+      "icon": "create_new_folder",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/install-focus-notes.md",
+      "title": "Install Focus Notes on Windows",
+      "order": 51.1,
+      "icon": "download",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
       "path": "help/write.md",
       "title": "Write",
       "order": 52,
@@ -752,12 +797,48 @@
       "group": "Help"
     },
     {
+      "path": "help/use-actions.md",
+      "title": "Find anything with Actions",
+      "order": 52.5,
+      "icon": "bolt",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/find-and-replace.md",
+      "title": "Find and replace",
+      "order": 52.4,
+      "icon": "search",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/add-images.md",
+      "title": "Add, edit and describe images",
+      "order": 52.3,
+      "icon": "image",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
       "path": "help/organize.md",
       "title": "Organize your notes",
       "order": 53,
       "icon": "folder",
       "status": "draft",
       "updated": "2026-10-16",
+      "group": "Help"
+    },
+    {
+      "path": "help/create-notes-and-folders.md",
+      "title": "Create notes and folders",
+      "order": 53.1,
+      "icon": "note_add",
+      "status": "draft",
+      "updated": "2026-11-30",
       "group": "Help"
     },
     {
@@ -770,12 +851,39 @@
       "group": "Help"
     },
     {
+      "path": "help/how-saving-works.md",
+      "title": "How saving and backing up work",
+      "order": 54.1,
+      "icon": "save",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
       "path": "help/private-and-sharing.md",
       "title": "Private notes and sharing",
       "order": 55,
       "icon": "lock",
       "status": "draft",
       "updated": "2026-10-16",
+      "group": "Help"
+    },
+    {
+      "path": "help/manage-shares.md",
+      "title": "See, extend and withdraw shares",
+      "order": 55.2,
+      "icon": "manage_accounts",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
+      "path": "help/share-a-private-note.md",
+      "title": "Share a private note",
+      "order": 55.1,
+      "icon": "share",
+      "status": "draft",
+      "updated": "2026-11-30",
       "group": "Help"
     },
     {
@@ -788,12 +896,30 @@
       "group": "Help"
     },
     {
+      "path": "help/report-a-problem.md",
+      "title": "Report a problem or suggest an idea",
+      "order": 56.1,
+      "icon": "bug_report",
+      "status": "draft",
+      "updated": "2026-11-30",
+      "group": "Help"
+    },
+    {
       "path": "help/reference.md",
       "title": "Reference",
       "order": 57,
       "icon": "menu_book",
       "status": "draft",
       "updated": "2026-10-16",
+      "group": "Help"
+    },
+    {
+      "path": "help/settings-explained.md",
+      "title": "Settings explained",
+      "order": 57.1,
+      "icon": "tune",
+      "status": "draft",
+      "updated": "2026-11-30",
       "group": "Help"
     },
     {

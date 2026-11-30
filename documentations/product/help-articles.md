@@ -15,7 +15,7 @@ Each article has a stable **ID**: its file name in `documentations/help/` withou
 
 | Column | Meaning |
 | --- | --- |
-| **Status** | *Keep*: written and current, needs only the new DoD rows (screenshots, related, footer). *Rewrite*: content exists inside a section page and moves to its own article. *New*: not written yet. |
+| **Status** | *Written*: meets the article DoD except screenshots still to be captured. *Keep*: written and current, needs only the new DoD rows (screenshots, related, footer). *Rewrite*: content exists inside a section page and moves to its own article. *New*: not written yet. |
 | **Type** | The content type from the [writing guide](../design/help-writing.md#content-types): getting started, how-to, concept, troubleshooting, reference, FAQ, what's new. |
 | **Traces** | The [user-can](spec/user-can.md) statements and requirements the article explains. |
 | **Fixes** | The problem message families (`packages/views/messages/en.json` key prefixes) whose *How to fix this* lands on the article. |
@@ -29,11 +29,11 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `install-focus-notes` | Install Focus Notes on Windows | how-to | New | UC-HELP-01, UC-SAFE-04 | — | `store-listing`, `installer-smartscreen`, `first-launch` |
-| `start-a-project` | Start a project on this computer or on GitHub | getting started | Rewrite (from `get-started.md`) | UC-PROJ-01, UC-SETUP-05, UC-CANVAS-01 | `project.new.problem.*` (via `project-setup-stopped`) | `new-project-name`, `new-project-where`, `new-project-look`, `new-project-review`, `new-project-progress`, `project-first-note` |
-| `connect-github` | Connect your GitHub account | how-to | New | UC-SETUP-01, UC-SETUP-03 | — | `settings-account-signed-out`, `sign-in-device-code`, `settings-account-signed-in` |
-| `open-a-project-or-file` | Open a project, a recent file or a file on its own | how-to | Rewrite (from `get-started.md`) | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | — | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
-| `is-focus-notes-right-for-me` | Is Focus Notes right for me? | FAQ | New | UC-HELP-01, UC-OWN-01 | — | `hero-note` |
+| `install-focus-notes` | Install Focus Notes on Windows | how-to | Written | UC-HELP-01, UC-SAFE-04 | — | `store-listing` (the GitHub release page, a browser capture), `first-launch` |
+| `start-a-project` | Start a project on this computer or on GitHub | getting started | Written | UC-PROJ-01, UC-SETUP-05, UC-CANVAS-01 | `project.new.problem.*` (via `project-setup-stopped`) | `new-project-name`, `new-project-where`, `new-project-look`, `new-project-review`, `new-project-progress`, `project-first-note` |
+| `connect-github` | Connect your GitHub account | how-to | Written | UC-SETUP-01, UC-SETUP-03 | — | `settings-account-signed-out`, `sign-in-device-code`, `settings-account-signed-in` |
+| `open-a-project-or-file` | Open a project, a recent file or a file on its own | how-to | Written | UC-PROJ-02, UC-PROJ-05, UC-PROJ-08, UC-PROJ-10, UC-PROJ-11 | — | `open-dialog`, `open-dialog-pinned`, `file-on-its-own` |
+| `is-focus-notes-right-for-me` | Is Focus Notes right for me? | FAQ | Written | UC-HELP-01, UC-OWN-01 | — | `hero-note` |
 
 <h3 id="plan-write">Write</h3>
 
@@ -42,9 +42,9 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 | `format-your-writing` | Format with Markdown shortcuts, the toolbar and / | how-to | New | UC-FMT-01, UC-FMT-02, UC-FMT-03, UC-FMT-05, UC-BLOCK-01 | `format.link.*` | `toolbar-format`, `slash-menu`, `link-card` |
 | `use-focus-mode` | Use focus mode | how-to | New | UC-FOCUS-01, UC-FOCUS-02 | — | `focus-mode-on`, `focus-mode-off` |
 | `make-tables` | Make and edit tables | how-to | New | UC-TABLE-01, UC-TABLE-03, UC-TABLE-05, UC-TABLE-06, UC-TABLE-08 | `table.*` | `table-edit`, `table-menu` |
-| `add-images` | Add, edit and describe images | how-to | Rewrite (from `write.md` image sections) | UC-IMG-01, UC-IMG-02, UC-IMG-03, UC-IMG-05, UC-BLOCK-04 | `image.*` | `image-in-note`, `image-menu`, `image-edit`, `image-caption-ai` |
-| `find-and-replace` | Find and replace, in one note or all notes | how-to | Rewrite (from `write.md` Find in all notes) | UC-FIND-02, UC-FIND-04, UC-FIND-05, UC-FIND-06 | `findAll.*` | `find-in-note`, `find-all-notes` |
-| `use-actions` | Find anything and run any action with Actions | how-to | Rewrite (from `write.md` Actions keys) | UC-ACT-01, UC-ACT-02, UC-ACT-07, UC-FIND-01, UC-FIND-03 | `actions.contentMissing` | `actions-search`, `actions-help-mode` |
+| `add-images` | Add, edit and describe images | how-to | Written | UC-IMG-01, UC-IMG-02, UC-IMG-03, UC-IMG-05, UC-BLOCK-04 | `image.*` | `image-in-note`, `image-menu`, `image-edit`, `image-caption-ai` |
+| `find-and-replace` | Find and replace, in one note or all notes | how-to | Written | UC-FIND-02, UC-FIND-04, UC-FIND-05, UC-FIND-06 | `findAll.*` | `find-in-note`, `find-all-notes` |
+| `use-actions` | Find anything and run any action with Actions | how-to | Written | UC-ACT-01, UC-ACT-02, UC-ACT-07, UC-FIND-01, UC-FIND-03 | `actions.contentMissing` | `actions-search`, `actions-help-mode` |
 | `change-the-look` | Change the theme, font and text size | how-to | New | UC-THEME-01, UC-THEME-02, UC-THEME-03, UC-THEME-06, UC-THEME-08 | `colors.failing` | `theme-gallery`, `settings-appearance`, `themes-light`, `themes-dark` |
 | `customize-the-toolbar` | Choose the actions on your toolbar | how-to | New | UC-CANVAS-05 | `toolbar.customize.*` | `toolbar-customize` |
 | `rewrite-with-ai` | Rewrite selected text with AI | how-to | Keep | UC-RWR-01, UC-RWR-02, UC-RWR-07, UC-RWR-10, UC-RWR-12, HLP-10 | `rewrite.error.*` | `rewrite-prompt`, `rewrite-result` |
@@ -55,7 +55,7 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `create-notes-and-folders` | Create notes and folders | how-to | Rewrite (from `organize.md`) | UC-FILE-01, UC-FILE-02, UC-FILE-04, UC-FILE-12, UC-PROJ-07 | `newNote.*`, `files.createFailed` | `files-panel`, `new-note-in`, `quick-note` |
+| `create-notes-and-folders` | Create notes and folders | how-to | Written | UC-FILE-01, UC-FILE-02, UC-FILE-04, UC-FILE-12, UC-PROJ-07 | `newNote.*`, `files.createFailed` | `files-panel`, `new-note-in`, `quick-note` |
 | `rename-move-and-delete` | Rename, move and delete notes and folders | how-to | New | UC-FILE-05, UC-FILE-06, UC-FILE-07, UC-FILE-08, UC-FILE-10 | `files.nameError.*`, `files.moveFailed`, `files.renameFailed`, `files.deleteFailed` (via `file-action-failed`) | `files-menu`, `move-to-picker`, `undo-toast` |
 | `restore-a-deleted-note` | Get a deleted note back | how-to | New | UC-FILE-09 | `deleted.failed`, `files.restoreFailed` | `recently-deleted` |
 | `see-earlier-versions` | See and restore an earlier version of a note | how-to | New | UC-SAFE-05 | `history.*` | `history-list`, `history-compare` |
@@ -66,7 +66,7 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `how-saving-works` | How saving and backing up work | concept | Rewrite (from `save-and-back-up.md`) | UC-SAFE-01, UC-SAFE-06 | — | `status-backed-up`, `status-waiting`, `backup-details` |
+| `how-saving-works` | How saving and backing up work | concept | Written | UC-SAFE-01, UC-SAFE-06 | — | `status-backed-up`, `status-waiting`, `backup-details` |
 | `back-up-now` | Back up to GitHub now | how-to | New | UC-SAFE-01, UC-SAFE-06 | — | `backup-details`, `status-backing-up` |
 | `work-offline` | Keep writing offline | how-to | New | UC-SAFE-03, UC-SAFE-10 | `save.state.offline`, `sync.problem.offline` | `status-offline` |
 | `use-another-computer` | Use your notes on another computer | how-to | New | UC-SETUP-03, UC-SAFE-09 | `project.github.cloneFailed` | `open-from-github` |
@@ -80,8 +80,8 @@ The section pages in `documentations/help/` (`get-started.md`, `write.md` and so
 | `public-and-private-notes` | Public and private notes | concept | New | UC-SHARE-01, UC-FILE-03 | — | `files-public-private` |
 | `publish-a-note` | Publish a note to your website | how-to | New | UC-SHARE-01, UC-SHARE-02 | `sharing.publish.problem.*` (via `publishing-stopped`) | `publish-review`, `files-live`, `files-publishing` |
 | `turn-on-sharing` | Turn on sharing and invite a person | how-to | New | UC-SHARE-08, UC-SHARE-09, UC-SHARE-12 | `sharing.setup.problem.*`, `sharing.invite.*` (via `sharing-stopped`) | `sharing-setup-review`, `sharing-invite` |
-| `share-a-private-note` | Share a private note with a link or a code | how-to | Rewrite (from `private-and-sharing.md`) | UC-SHARE-03, UC-SHARE-05, UC-SHARE-07, UC-IMG-04 | `share.manage.problem.*`, `share.template.problem.*` | `share-review`, `share-ways-in`, `share-copied` |
-| `manage-shares` | See, extend and withdraw your shares | how-to | Rewrite (from `private-and-sharing.md`) | UC-SHARE-04 | `share.item.*`, `sharing.listFailed` | `share-details`, `files-shared-icons` |
+| `share-a-private-note` | Share a private note with a link or a code | how-to | Written | UC-SHARE-03, UC-SHARE-05, UC-SHARE-07, UC-IMG-04 | `share.manage.problem.*`, `share.template.problem.*` | `share-review`, `share-ways-in`, `share-copied` |
+| `manage-shares` | See, extend and withdraw your shares | how-to | Written | UC-SHARE-04 | `share.item.*`, `sharing.listFailed` | `share-details`, `files-shared-icons` |
 | `change-your-website` | Change how your website looks | how-to | New | UC-SHARE-10, UC-SHARE-11 | `site.appearance.*`, `site.problem.*` | `site-appearance`, `site-home` |
 | `what-focus-notes-can-see` | What Focus Notes can and can't see | concept | New | UC-SHARE-08, UC-READ-01 | — | `share-reader` |
 
@@ -104,15 +104,15 @@ Each article starts from the message's exact words, gives the causes in order of
 | `ai-service-problem` | The AI service isn't working | New (WP-AI.9) | UC-HELP-05, UC-RWR-05, HLP-10 | `ai.error.*`, `ai.test.*`, `ai.key.error`, `ai.scan.*`, `image.ai.failed` | `settings-ai-test-failed`, `rewrite-error` |
 | `delete-project-stopped` | Deleting a project stopped | New | UC-HELP-05, UC-PROJ-13 | `project.delete.problem.*`, `project.delete.step.*`, `project.delete.exportFailed`, `remove.failed` | `problem-delete-not-admin` |
 | `file-action-failed` | A note or folder couldn't be moved, renamed or opened | New | UC-HELP-05, UC-FILE-06, UC-FILE-07 | `files.*Failed`, `files.nameError.*`, `files.deleting.*`, `files.live.*`, `image.*` save and copy failures, `toast.*Failed` for files | `problem-name-taken` |
-| `download-warning` | Windows warns about the download | New | UC-HELP-05, UC-HELP-01 | — (before the app runs) | `installer-smartscreen` |
-| `report-a-problem` | Report a problem or suggest an idea | Rewrite (from `fix-a-problem.md`) | UC-SAFE-07 | `feedback.problem.*`, `diagnostics.failed` | `feedback-problem`, `feedback-sent` |
+| `download-warning` | Windows warns about the download | New | UC-HELP-05, UC-HELP-01 | — (before the app runs) | — (a Windows dialog; never captured from the screen) |
+| `report-a-problem` | Report a problem or suggest an idea | Written | UC-SAFE-07 | `feedback.problem.*`, `diagnostics.failed` | `feedback-problem`, `feedback-sent` |
 
 <h3 id="plan-reference">Reference</h3>
 
 | ID | Article | Type | Status | Traces | Fixes | Scenes |
 | --- | --- | --- | --- | --- | --- | --- |
 | `keyboard-shortcuts` | Keyboard shortcuts | reference | New | UC-KEY-01, UC-KEY-02, UC-KEY-03 | `keyboard.*` (conflicts, edit failed) | `settings-keyboard`, `keyboard-conflict` |
-| `settings-explained` | Settings explained | reference | Rewrite (from `reference.md`) | UC-THEME-02, UC-PROJ-04, UC-SHARE-10 | `toast.settingsFailed` | one per section: `settings-account`, `settings-project`, `settings-sharing`, `settings-ai-list`, `settings-agents`, `settings-file`, `settings-appearance`, `settings-keyboard`, `settings-about` |
+| `settings-explained` | Settings explained | reference | Written | UC-THEME-02, UC-PROJ-04, UC-SHARE-10 | `toast.settingsFailed` | one per section: `settings-account`, `settings-project`, `settings-sharing`, `settings-ai-list`, `settings-agents`, `settings-file`, `settings-appearance`, `settings-keyboard`, `settings-about` |
 | `where-files-are-kept` | Where Focus Notes keeps your files | reference | New | UC-OWN-01, UC-OWN-02, UC-OWN-03 | — | `files-in-explorer` |
 | `whats-new` | What's new | what's new | New | UC-HELP-03 | — | the release's own scenes |
 
