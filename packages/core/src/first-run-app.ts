@@ -335,6 +335,8 @@ export function registerFirstRun<St extends S>({ store, bridge, catalog, command
       waitTurn++;
       set({ busy: false, wait: "" });
     }
+    // Leaving a folder that's taken leaves its message behind too (D-154): the step's one Back does what the row's did.
+    if (s.step === "notes" && s.workspace.result?.ok === false && s.workspace.result.problem === "folderTaken" && s.workspace.error) setWs({ error: "" });
     // Open another repository or a folder goes back to where Your notes started.
     if (s.step === "notes" && !store.state.setup.report?.options && s.workspace.mode !== baseMode()) return (setWs({ mode: baseMode(), error: "" }), bump());
     if (firstStep(s.scope) === s.step) return close(false);
@@ -861,9 +863,10 @@ export function registerFirstRun<St extends S>({ store, bridge, catalog, command
         failActions: failedStep ? setupFailureActions(failedStep.problem).map((id, n, all) => ({
           id, label: catalog.format(FAIL_LABEL[id]), first: n === 0, busy: n === 0 && f.busy, variant: n === 0 ? "primary" : id === "back" || n === all.length - 1 ? "subtle" : "secondary",
         })) : [],
-        // D-154: Open into a folder that's taken offers the same real actions as setup.
-        errorActions: err && w.result?.ok === false && w.result.problem === "folderTaken" && w.cloneId ? (["chooseFolder", "newFolder", "back"] as const).map((id, n) => ({
-          id, label: catalog.format(FAIL_LABEL[id]), first: n === 0, busy: n === 0 && f.busy, variant: n === 0 ? "primary" : n === 1 ? "secondary" : "subtle",
+        // D-154: Open into a folder that's taken offers the same real ways on as setup. Back isn't repeated here:
+        // the step's own Back, in its footer, is the screen's only one (D-374).
+        errorActions: err && w.result?.ok === false && w.result.problem === "folderTaken" && w.cloneId ? (["chooseFolder", "newFolder"] as const).map((id, n) => ({
+          id, label: catalog.format(FAIL_LABEL[id]), first: n === 0, busy: n === 0 && f.busy, variant: n === 0 ? "primary" : "secondary",
         })) : [],
         createDetail: catalog.format(lookupFailed ? "firstRun.notes.createOffline" : "firstRun.notes.createWhy"),
         folderShort: shortPath(w.folder),

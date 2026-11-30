@@ -5,18 +5,20 @@ export interface IconLayoutProps {
   icon?: ReactNode;
   heading?: ReactNode;
   actions?: ReactNode;
+  /** visual: keep the first column, empty, as wide as a dialog's visual, when the visual is in another region. */
+  iconColumn?: "auto" | "visual";
   id?: string;
   children?: ReactNode;
 }
 
 /** Dialogs, alert cards and popover cards (D-408): icon column, content column, trailing actions with the primary last. */
-export function IconLayout({ icon, heading, actions, id, children }: IconLayoutProps) {
+export function IconLayout({ icon, heading, actions, iconColumn = "auto", id, children }: IconLayoutProps) {
   const head = Children.toArray(heading);
   const body = Children.toArray(children);
   const acts = Children.toArray(actions);
   return (
     <div id={id} className={s.base} data-icon-layout="">
-      {Children.count(icon) ? <div className={s.icon} data-icon-layout-icon="">{icon}</div> : null}
+      {Children.count(icon) ? <div className={s.icon} data-icon-layout-icon="">{icon}</div> : iconColumn === "visual" ? <div className={s.iconSpace} aria-hidden="true" /> : null}
       <div className={s.content} data-icon-layout-content="">
         {head.length || body.length ? (
           <div className={s.main}>

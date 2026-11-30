@@ -137,6 +137,28 @@ export const sameRootOf = (tree: WorkspaceTree) => (a: string, b: string): boole
 };
 
 /**
+ * Where a link written in the note at `from` leads, when it's a note in this project: its path in the
+ * tree, or undefined (a web address, a link within the note, a site-root link, a missing note, or one
+ * in the other repository, which `sameRootOf` keeps apart). Names are matched as the file systems match
+ * them, ignoring case and Unicode form.
+ */
+export function noteLinkTarget(tree: WorkspaceTree, from: string, href: string): string | undefined {
+  const dest = href.trim().replace(/^<(.*)>$/, "$1").split(/[?#]/)[0]!;
+  if (!dest || SCHEME.test(dest) || dest.startsWith("/")) return undefined;
+  const segs = dest.split("/").map(valueOf);
+  if (!/\.(md|markdown)$/i.test(segs[segs.length - 1] ?? "")) return undefined;
+  const parts = resolve(partsOf(from).slice(0, -1), segs);
+  if (!parts) return undefined;
+  const want = fold(parts.join(sepOf(from)));
+  const same = sameRootOf(tree);
+  for (const { node, path } of walk(tree)) if (node.kind === "note" && fold(path) === want && same(from, path)) return path;
+  return undefined;
+}
+
+/** A link's address as a person reads it: percent escapes decoded (`Spring%20planting.md` → `Spring planting.md`). */
+export const readableLink = (href: string): string => decode(href);
+
+/**
  * The image destinations `after` changed from `before` (the same images in the same order), made
  * in `text` wherever it still names the old one: edits typed meanwhile stay, and so does an image
  * added since.
