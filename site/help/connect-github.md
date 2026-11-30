@@ -34,7 +34,7 @@ GitHub is optional. Without it, projects stay [on this computer only](../start-a
 
 **Result:** **Settings → Account** shows your GitHub account and how you're signed in. Git on this computer uses the same sign-in, in Focus Notes and in your terminal.
 
-![Settings, Account: signed in as Maya Chen, @maya-chen, through Git Credential Manager, with Switch account, Sign out and Manage access on GitHub.](media/help-settings-account-signed-in-light.png "Signed in, and how.")
+![Settings, Account: signed in as Maya Chen, @maya-chen, with the GitHub mark, through Git Credential Manager, with Switch account, Sign out and Manage access on GitHub.](media/help-settings-account-signed-in-light.png "Signed in, and how.")
 
 ## Other ways to sign in {#other-ways}
 

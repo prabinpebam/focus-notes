@@ -35,7 +35,7 @@ Type any name you like, with spaces or emoji, then choose **Next**. You can chan
 
 Pick a colour and a logo for the project's window, so you can tell your projects apart. Inside the window, the colour also marks links, selected text and the main buttons, adjusted for light and dark so text stays easy to read. You can change both later in **Settings → Project**.
 
-![The colour and logo step for Garden journal, with a green colour and a leaf logo chosen.](media/help-new-project-look-light.png "The colour outlines the project's window.")
+![The colour and logo step for Garden journal, with the Green colour and the Leaf logo chosen.](media/help-new-project-look-light.png "The colour outlines the project's window.")
 
 ## Create it
 
