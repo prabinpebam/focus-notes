@@ -16,7 +16,7 @@ import { files, mod, sendFeedback, settings } from "./surfaces.ts";
 import { repoRoot } from "./github-world.ts";
 import { captureRegion, captureWindow, fullNote, openNote } from "./scene-capture.ts";
 import { sharedRow, startSharedProject, type SharedProject } from "./scene-sharing.ts";
-import { HISTORY_NOTE, PROBLEMS, RICH } from "./showcase.ts";
+import { HISTORY_NOTE, picture, PROBLEMS, RICH, SHOWCASE_ACCOUNT } from "./showcase.ts";
 import messages from "../../../packages/views/messages/en.json" with { type: "json" };
 
 test.skip(process.env.FOCUS_NOTES_CAPTURE_HELP !== "1", "Opt in with FOCUS_NOTES_CAPTURE_HELP=1");
@@ -181,7 +181,7 @@ for (const theme of ["light", "dark"] as const) {
     const missed: string[] = [];
     const soft = async (name: string, fn: () => Promise<void>) => {
       try { await fn(); } catch (error) {
-        missed.push(`${name}: ${String(error).split("\n")[0]}`);
+        missed.push(`${name}: ${String(error).split("\n")[0]} @ ${(error as Error).stack?.split("\n").find((l) => l.includes("help-catalog.spec.ts"))?.trim()}`);
         for (let i = 0; i < 3; i++) await page.keyboard.press("Escape");
         await page.getByRole("textbox", { name: "Note" }).focus().catch(() => {});
       }
@@ -231,6 +231,8 @@ for (const theme of ["light", "dark"] as const) {
         await page.waitForTimeout(400);
         await s.window("actions-help-mode");
         await page.keyboard.press("Escape");
+        if (await actions.isVisible()) await page.keyboard.press("Escape");
+        await expect(actions).toBeHidden();
       });
       const seedlings = page.locator("img[alt^='Rows of green seedlings']");
       await soft("image-in-note", async () => {
@@ -274,17 +276,6 @@ for (const theme of ["light", "dark"] as const) {
         await sharedRow(page).locator("[data-site-marks]").hover();
         await expect(page.getByRole("tooltip")).toBeVisible();
         await s.region("files-shared-icons", [page.getByRole("complementary", { name: "Files" }), page.getByRole("tooltip")]);
-        await page.keyboard.press("Escape");
-      });
-      await soft("new-note-in", async () => {
-        await editor.focus();
-        await page.keyboard.press(`${mod}+P`);
-        await actions.getByRole("combobox").fill("New note in");
-        await actions.getByRole("option", { name: /^New note in/ }).first().click();
-        await page.waitForTimeout(600);
-        const recipes = page.getByRole("dialog").getByText("Recipes", { exact: true }).first();
-        if (await recipes.isVisible()) await recipes.click();
-        await s.window("new-note-in");
         await page.keyboard.press("Escape");
       });
       await soft("settings-project", async () => {
@@ -331,6 +322,99 @@ for (const theme of ["light", "dark"] as const) {
         await dialog.getByRole("textbox", { name: /Details|What happened/ }).first().fill("I pasted a photo into Garden log, pressed Ctrl+Z, then Ctrl+Y. The picture appeared twice until I closed the note.");
         await s.window("feedback-problem");
         await page.keyboard.press("Escape");
+      });
+    } finally {
+      await s.close();
+    }
+    expect(missed, missed.join("\n")).toEqual([]);
+  });
+
+  // Batch 1, the rest: Actions' help, New note in, share copied, a new project's steps and the signed-in account.
+  t("batch one setup and account", async () => {
+    const s = await scene(theme, { before: ({ userData }) => writeFileSync(join(userData, "avatar.json"), JSON.stringify({ version: 1, id: SHOWCASE_ACCOUNT.id, data: picture() })) });
+    const { page } = s;
+    const missed: string[] = [];
+    const soft = async (name: string, fn: () => Promise<void>) => {
+      try { await fn(); } catch (error) {
+        missed.push(`${name}: ${String(error).split("\n")[0]} @ ${(error as Error).stack?.split("\n").find((l) => l.includes("help-catalog.spec.ts"))?.trim()}`);
+        await captureWindow(s.l, join(OUT, "failed"), `${name}-${theme}`).catch(() => {});
+        for (let i = 0; i < 3; i++) await page.keyboard.press("Escape");
+      }
+    };
+    const editor = page.getByRole("textbox", { name: "Note" });
+    const actions = page.getByRole("dialog", { name: "Actions", exact: true });
+    // Signed in as the showcase's person, through Git Credential Manager (the fake account; no network).
+    await s.l.app.evaluate(({ ipcMain }, account) => {
+      ipcMain.removeHandler("firstRun:account");
+      ipcMain.handle("firstRun:account", () => ({ account, gcm: true, gh: false }));
+      ipcMain.removeHandler("projects:repoTaken");
+      ipcMain.handle("projects:repoTaken", () => false);
+    }, SHOWCASE_ACCOUNT);
+    try {
+      await soft("actions-help-mode", async () => {
+        await editor.click();
+        await page.keyboard.press(`${mod}+P`);
+        await expect(actions.getByRole("combobox")).toBeFocused();
+        await page.keyboard.type("?");
+        await page.waitForTimeout(500);
+        await s.window("actions-help-mode");
+        await page.keyboard.press("Escape");
+        if (await actions.isVisible()) await page.keyboard.press("Escape");
+        await expect(actions).toBeHidden();
+      });
+      await soft("new-note-in", async () => {
+        await editor.focus();
+        await page.keyboard.press(`${mod}+Shift+N`);
+        const picker = page.getByRole("dialog", { name: "New note in…" });
+        await expect(picker).toBeVisible();
+        await picker.getByRole("treeitem", { name: "Recipes", exact: true }).click();
+        await expect(picker.getByRole("treeitem", { name: "Recipes", exact: true })).toHaveAttribute("aria-selected", "true");
+        await s.window("new-note-in");
+        await picker.getByRole("button", { name: "Cancel", exact: true }).click();
+      });
+      await soft("settings-account-signed-in", async () => {
+        await editor.click();
+        await settings(page, "Account");
+        await expect(page.getByRole("dialog", { name: "Settings" })).toContainText(SHOWCASE_ACCOUNT.login, { timeout: 15_000 });
+        await s.window("settings-account-signed-in");
+        await page.keyboard.press("Escape");
+      });
+      await soft("new-project", async () => {
+        // Creating is held mid-way: the folder, history and profile ticked, the repository made, backing up running.
+        await s.l.app.evaluate(({ ipcMain }) => {
+          ipcMain.removeHandler("projects:create");
+          ipcMain.handle("projects:create", (event, input: { request?: string }) => {
+            const steps = ["check", "folder", "history", "profile", "repository", "push"];
+            for (const step of steps.slice(0, 5)) for (const done of [false, true]) event.sender.send("projects:createProgress", { steps, step, done, request: input.request });
+            event.sender.send("projects:createProgress", { steps, step: "push", done: false, request: input.request });
+            return new Promise(() => {});
+          });
+        });
+        await editor.click();
+        await page.keyboard.press("Control+Alt+O");
+        const open = page.getByRole("dialog", { name: "Open", exact: true });
+        await open.getByRole("button", { name: "New project…", exact: true }).click();
+        const wizard = page.getByRole("dialog", { name: "New project", exact: true });
+        await wizard.getByRole("textbox", { name: "Project name", exact: true }).fill("Garden journal");
+        await s.window("new-project-name");
+        await wizard.getByRole("button", { name: "Next", exact: true }).click();
+        await expect(wizard).toContainText("Where to keep it");
+        await wizard.getByRole("radio", { name: "On GitHub", exact: true }).click();
+        await expect(wizard.getByRole("textbox", { name: "Repository name", exact: true })).toHaveValue("garden-journal");
+        await expect(wizard.getByRole("button", { name: "Next", exact: true })).toBeEnabled({ timeout: 15_000 });
+        await s.window("new-project-where");
+        await wizard.getByRole("button", { name: "Next", exact: true }).click();
+        await wizard.getByRole("button", { name: "Green", exact: true }).click();
+        await wizard.getByRole("button", { name: "Leaf", exact: true }).click();
+        await s.window("new-project-look");
+        await wizard.getByRole("button", { name: "Next", exact: true }).click();
+        await expect(wizard.getByRole("button", { name: "Create project", exact: true })).toBeVisible();
+        await s.window("new-project-review");
+        const create = wizard.getByRole("button", { name: "Create project", exact: true }).last();
+        await create.focus();
+        await page.keyboard.press("Enter");
+        await page.waitForTimeout(800);
+        await s.window("new-project-progress");
       });
     } finally {
       await s.close();
