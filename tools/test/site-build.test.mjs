@@ -84,7 +84,7 @@ describe("HLP-08: the product site builds from site/ at its addresses (D-167)", 
     expect(html).toMatch(/href="https:\/\/github\.com\/prabinpebam\/focus-notes\/releases\/latest"[^>]*>Download from GitHub</);
     // The Store button waits for landing.json's storeUrl (D-202); the downloads link to Help's install section either way.
     if (!landing.storeUrl) expect(html).not.toMatch(/apps\.microsoft\.com|Get it from Microsoft/);
-    expect(html).toMatch(/href="documentations\/#help\/get-started\.md#install-focus-notes-on-windows"[^>]*>How to install</);
+    expect(html).toMatch(/href="help\/install-focus-notes\/#install"[^>]*>How to install</);
     // The demo is retired (D-292, WP-10.6): nothing links to it.
     expect(html).not.toMatch(/Try the demo/);
     // Each scene is light and dark (D-437, amending D-176): the visitor's setting picks it, with no script.

@@ -110,7 +110,7 @@ test("the site's navigation reaches each address, the skip link goes to the cont
   const download = page.locator("#download");
   await expect(download.getByRole("link", { name: "Get it from Microsoft" })).toHaveCount(landing.storeUrl ? 1 : 0);
   if (landing.storeUrl) await expect(download.getByRole("link", { name: "Get it from Microsoft" })).toHaveAttribute("href", landing.storeUrl);
-  await expect(download.getByRole("link", { name: "How to install" })).toHaveAttribute("href", "documentations/#help/get-started.md#install-focus-notes-on-windows");
+  await expect(download.getByRole("link", { name: "How to install" })).toHaveAttribute("href", "help/install-focus-notes/#install");
   await page.goto(`${origin}/download/`);
   await expect(page).toHaveURL(`${origin}/#download`);
   // The browser demo is retired (D-292): its old address reaches the downloads, with no editor.

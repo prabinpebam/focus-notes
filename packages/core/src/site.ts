@@ -19,8 +19,8 @@ export const HELP_DOCS = "documentations/#help/index.md";
 export const HELP_URL = `https://prabinpebam.github.io/focus-notes/${HELP_DOCS}`;
 /** A help page's address in the docs, from its file in documentations/help/ ("fix-a-problem.md"), with an optional anchor. */
 export const helpDocsPath = (page: string, anchor?: string): string => `documentations/#help/${page}${anchor ? `#${anchor}` : ""}`;
-/** Help's install section (Store or GitHub, SmartScreen), linked from the downloads. */
-export const HELP_INSTALL = helpDocsPath("get-started.md", "install-focus-notes-on-windows");
+/** Help's install section (Store or GitHub, SmartScreen), linked from the downloads: helpPath("install-focus-notes", "install") (D-442), written out because helpPath is defined below. */
+export const HELP_INSTALL = "help/install-focus-notes/#install";
 
 /** The site's addresses (D-167), relative to its root. Downloads are the landing page's last section (D-184). */
 export const SITE_PATHS = {
