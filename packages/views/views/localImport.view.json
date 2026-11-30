@@ -14,6 +14,7 @@
         { "type": "ResultList", "id": "localImportTargets", "props": { "label": { "t": "quick.import.where" }, "items": { "get": "vm.localImport.targets" } }, "on": { "action": { "run": "local.copyTo", "args": { "id": { "get": "event.id" } } } } },
         { "type": "Text", "props": { "value": { "t": "quick.import.keep" }, "role": "caption", "tone": "muted" } },
         { "type": "StatusRow", "when": { "expr": { "!=": [{ "get": "vm.localImport.error" }, ""] } }, "props": { "message": { "get": "vm.localImport.error" }, "tone": "danger", "actionLabel": { "get": "vm.localImport.recoveryAction" }, "actionBusy": { "get": "vm.localImport.retrying" }, "actionBusyLabel": { "t": "uiStates.recovery.retrying" } }, "on": { "action": { "run": "local.importRetry" } } },
+        { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.localImport.error" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "file-action-failed#import-export" } } } },
         { "type": "Inline", "props": { "justify": "end" }, "children": [
           { "type": "Button", "props": { "label": { "t": "project.cancel" }, "variant": "secondary", "disabled": { "get": "vm.localImport.pending" }, "disabledReason": { "t": "project.open.preparing" } }, "on": { "press": { "run": "local.importClose" } } }
         ] }

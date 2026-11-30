@@ -8,6 +8,7 @@
  * notes); the app keeps where the person is and turns it into `vm.firstRun`. Also the desktop's
  * account state for the bottom-left pill (UI-12): the login Git is signed in as.
  */
+import { setupHelp, signInHelp } from "./site.ts";
 import type { AppStateFile, PlatformBridge } from "./bridge.ts";
 import type { CommandRegistry } from "./commands.ts";
 import { chordParts, shortcutFor, spokenChord } from "./commands.ts";
@@ -649,7 +650,7 @@ export function registerFirstRun<St extends S>({ store, bridge, catalog, command
         // PKG-13, D-228: Git came with the app, so nothing is offered to install; a Git that won't start is repaired with the app.
         canInstall: { type: "boolean" }, gitCardTitle: { type: "string" }, gitCardDetail: { type: "string" }, gitCardIcon: { type: "string" }, noHelperText: { type: "string" },
         login: { type: "string" }, handle: { type: "string" }, accountName: { type: "string" }, avatar: { type: "string" }, initials: { type: "string" }, foundText: { type: "string" }, continueAs: { type: "string" }, code: { type: "string" },
-        canHelper: { type: "boolean" }, noHelper: { type: "boolean" }, problem: { type: "string" }, hasProblem: { type: "boolean" }, offline: { type: "boolean" }, canOther: { type: "boolean" },
+        canHelper: { type: "boolean" }, noHelper: { type: "boolean" }, problem: { type: "string" }, hasProblem: { type: "boolean" }, problemHelp: { type: "string" }, errorHelp: { type: "string" }, progressHelp: { type: "string" }, gitHelp: { type: "string" }, offline: { type: "boolean" }, canOther: { type: "boolean" },
         token: { type: "string" }, tokenError: { type: "boolean" },
         panel: { type: "string", enum: ["checking", "found", "create", "clone", "local", "progress", "copies"] },
         copies: { type: "array", items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, detail: { type: "string" }, badge: { type: "string" }, variant: { type: "string" }, first: { type: "boolean" } } } },
@@ -829,6 +830,11 @@ export function registerFirstRun<St extends S>({ store, bridge, catalog, command
         continueAs: catalog.format("firstRun.signIn.continueAs", { name: (shown?.name || login).trim().split(/\s+/)[0] ?? login }),
         code: f.signIn.code,
         canHelper: Boolean(a?.gcm || a?.gh), noHelper: Boolean(a && !a.gcm && !a.gh), problem, hasProblem: Boolean(problem), offline: a?.problem === "offline",
+        // How to fix this (WP-10.7): each problem's own article and cause.
+        problemHelp: problem && a?.problem ? signInHelp(bundled && a.problem === "noHelper" ? "helperOff" : a.problem) : "",
+        errorHelp: err?.startsWith("firstRun.workspace.problem.") ? setupHelp(err.slice("firstRun.workspace.problem.".length)) : err === "firstRun.workspace.error.failed" ? setupHelp("failed") : "",
+        progressHelp: failedStep ? setupHelp(failedStep.problem ?? "failed") : "",
+        gitHelp: bundled && !g?.ok ? "git-missing#bundled-broken" : gitState === "old" ? "git-missing#too-old" : "git-missing#not-installed",
         canOther: connect === "found" || connect === "cli",
         token: f.token, tokenError: f.tokenError,
         panel, more: w.more, details: w.details, canCreate: f.scope !== "workspace",

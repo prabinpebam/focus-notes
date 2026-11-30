@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Locator } from "@playwright/test";
 import { mod, settings } from "./surfaces.ts";
+import { quit } from "./helpers.ts";
 import { captureWindow, startDemo } from "./scene-capture.ts";
 
 test.skip(process.env.FOCUS_NOTES_CAPTURE_HELP_LINKS !== "1", "Opt in with FOCUS_NOTES_CAPTURE_HELP_LINKS=1");
@@ -70,7 +71,7 @@ for (const theme of ["light", "dark"] as const) {
       await shot("new-project-stopped", wizard);
     } finally {
       writeFileSync(join(OUT, `boxes-${theme}.json`), JSON.stringify(boxes, null, 2));
-      await l.close();
+      await quit(l);
     }
   });
 }

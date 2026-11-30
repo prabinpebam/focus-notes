@@ -36,7 +36,46 @@ export const HELP_TOPICS = [
   "project-setup-stopped", "project-setup-stopped#offline", "couldnt-back-up", "couldnt-back-up#offline", "couldnt-back-up#signed-out",
   "couldnt-back-up#conflict", "couldnt-back-up#locked", "couldnt-back-up#identity", "couldnt-back-up#signing", "couldnt-back-up#hook",
   "couldnt-back-up#template", "couldnt-back-up#unreadable-remote", "couldnt-back-up#other", "cant-sign-in", "ai-service-problem",
+  // How to fix this on every problem message with a fix article (the link map's last row): each cause's anchor.
+  "cant-sign-in#code-expired", "cant-sign-in#didnt-finish", "cant-sign-in#offline", "cant-sign-in#not-accepted", "cant-sign-in#no-helper",
+  "cant-sign-in#helper-off", "cant-sign-in#signed-out",
+  "project-setup-stopped#rate-limited", "project-setup-stopped#permission", "project-setup-stopped#name-or-place",
+  "project-setup-stopped#name-taken-on-github", "project-setup-stopped#git-step", "project-setup-stopped#starter-missing",
+  "project-setup-stopped#other", "project-setup-stopped#open-failed",
+  "folder-already-in-use#folder-taken", "folder-already-in-use#not-a-project", "folder-already-in-use#linked-elsewhere",
+  "git-missing#bundled-broken", "git-missing#not-installed", "git-missing#too-old",
+  "notes-folder-missing", "delete-project-stopped#offline", "delete-project-stopped#sign-in", "delete-project-stopped#not-admin",
+  "delete-project-stopped#rate-limited", "delete-project-stopped#window", "delete-project-stopped#partial-local", "delete-project-stopped",
+  "sharing-stopped", "sharing-stopped#step-stopped", "sharing-stopped#invitation", "sharing-stopped#share-update",
+  "publishing-stopped#other", "file-action-failed#images", "file-action-failed#new-note", "file-action-failed#import-export",
+  "file-action-failed#other", "ai-service-problem#caption", "report-a-problem#if-sending-fails", "report-a-problem#something-didnt-finish",
 ] as const;
+const SIGN_IN_HELP: Record<string, HelpTopic> = {
+  expired: "cant-sign-in#code-expired", offline: "cant-sign-in#offline", declined: "cant-sign-in#not-accepted", invalid: "cant-sign-in#not-accepted",
+  noHelper: "cant-sign-in#no-helper", helperOff: "cant-sign-in#helper-off", failed: "cant-sign-in#didnt-finish",
+};
+/** The fix for a first-run sign-in problem (`firstRun.signIn.problem.*`): its cause in *Can't sign in*. */
+export const signInHelp = (problem: string): HelpTopic => SIGN_IN_HELP[problem] ?? "cant-sign-in";
+const SETUP_HELP: Record<string, HelpTopic> = {
+  signedOut: "cant-sign-in#signed-out", auth: "cant-sign-in#signed-out",
+  offline: "project-setup-stopped#offline", rateLimited: "project-setup-stopped#rate-limited",
+  permission: "project-setup-stopped#permission", workflowScope: "project-setup-stopped#permission",
+  template: "project-setup-stopped#name-taken-on-github", notInstance: "project-setup-stopped#name-taken-on-github", notPrivate: "project-setup-stopped#name-taken-on-github",
+  identity: "project-setup-stopped#git-step", signing: "project-setup-stopped#git-step", hook: "project-setup-stopped#git-step",
+  conflict: "project-setup-stopped#git-step", locked: "project-setup-stopped#git-step",
+  templateMissing: "project-setup-stopped#starter-missing",
+  folderTaken: "folder-already-in-use#folder-taken", linkedElsewhere: "folder-already-in-use#linked-elsewhere",
+  notGit: "folder-already-in-use#not-a-project", notWorkspace: "folder-already-in-use#not-a-project",
+};
+/** The fix for a setup or first-run problem (`setup.problem.*`, `firstRun.workspace.problem.*`): the article and cause that fix it. */
+export const setupHelp = (problem: string): HelpTopic => SETUP_HELP[problem] ?? "project-setup-stopped#other";
+const SYNC_HELP: Record<string, HelpTopic> = {
+  offline: "couldnt-back-up#offline", auth: "couldnt-back-up#signed-out", conflict: "couldnt-back-up#conflict", locked: "couldnt-back-up#locked",
+  identity: "couldnt-back-up#identity", signing: "couldnt-back-up#signing", hook: "couldnt-back-up#hook", template: "couldnt-back-up#template",
+  unreadableRemote: "couldnt-back-up#unreadable-remote",
+};
+/** The fix for a backup problem (`SyncProblem`): its cause in *Couldn't back up to GitHub*. */
+export const syncHelp = (problem: string): HelpTopic => SYNC_HELP[problem] ?? "couldnt-back-up#other";
 export type HelpTopic = (typeof HELP_TOPICS)[number];
 /** A Help topic's address on the product site: `help/<article>/#<anchor>`. An unknown topic opens Help's home. */
 export function helpUrl(topic?: string): string {

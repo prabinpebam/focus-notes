@@ -108,6 +108,7 @@
                 }
               }
             },
+            { "type": "Button", "when": { "expr": { "==": [{ "get": "vm.projectDelete.problem" }, "offline"] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped#offline" } } } },
             {
               "type": "StatusRow",
               "props": {
@@ -136,6 +137,7 @@
                 }
               }
             },
+            { "type": "Button", "when": { "expr": { "==": [{ "get": "vm.projectDelete.problem" }, "signin"] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped#sign-in" } } } },
             {
               "type": "Stack",
               "when": {
@@ -170,6 +172,7 @@
                     }
                   }
                 },
+                { "type": "Button", "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped#not-admin" } } } },
                 {
                   "type": "Inline",
                   "props": {
@@ -268,6 +271,7 @@
                 }
               }
             },
+            { "type": "Button", "when": { "expr": { "==": [{ "get": "vm.projectDelete.problem" }, "window"] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped#window" } } } },
             {
               "type": "Section",
               "slots": {
@@ -1144,6 +1148,7 @@
                 }
               }
             },
+            { "type": "Button", "when": { "expr": { "==": [{ "get": "vm.projectDelete.problem" }, "offline"] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped#offline" } } } },
             {
               "type": "StatusRow",
               "props": {
@@ -1172,6 +1177,7 @@
                 }
               }
             },
+            { "type": "Button", "when": { "expr": { "==": [{ "get": "vm.projectDelete.problem" }, "error"] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped" } } } },
             {
               "type": "StatusRow",
               "props": {
@@ -1197,6 +1203,7 @@
                 }
               }
             },
+            { "type": "Button", "when": { "expr": { "==": [{ "get": "vm.projectDelete.problem" }, "rateLimit"] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped#rate-limited" } } } },
             {
               "type": "Stack",
               "when": {
@@ -1231,6 +1238,7 @@
                     }
                   }
                 },
+                { "type": "Button", "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped" } } } },
                 {
                   "type": "Inline",
                   "props": {
@@ -1297,6 +1305,7 @@
                 }
               }
             },
+            { "type": "Button", "when": { "expr": { "==": [{ "get": "vm.projectDelete.problem" }, "signin"] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped#sign-in" } } } },
             {
               "type": "Stack",
               "props": {
@@ -1711,6 +1720,7 @@
                 }
               }
             },
+            { "type": "Button", "when": { "expr": { "==": [{ "get": "vm.projectDelete.problem" }, "partialLocal"] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "delete-project-stopped#partial-local" } } } },
             {
               "type": "Inline",
               "props": {

@@ -57,11 +57,13 @@
                 "props": { "message": { "get": "vm.shareItem.problem" }, "tone": "danger", "actionLabel": { "t": "commit.retry" }, "actionBusy": { "get": "vm.shareItem.retrying" }, "actionBusyLabel": { "t": "uiStates.recovery.retrying" } },
                 "on": { "action": { "run": "share.item.reload" } }
               },
+              { "type": "Button", "when": { "get": "vm.shareItem.loadFailed" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped" } } } },
               {
                 "type": "Text",
                 "when": { "expr": { "and": [{ "get": "vm.shareItem.hasProblem" }, { "!": [{ "get": "vm.shareItem.loadFailed" }] }] } },
                 "props": { "value": { "get": "vm.shareItem.problem" }, "tone": "danger", "announce": true }
               },
+              { "type": "Button", "when": { "expr": { "and": [{ "get": "vm.shareItem.hasProblem" }, { "!": [{ "get": "vm.shareItem.loadFailed" }] }] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped" } } } },
               {
                 "type": "StatusRow", "when": { "get": "vm.shareItem.setupVisible" },
                 "props": { "message": { "get": "vm.shareItem.setupMessage" }, "tone": "info", "icon": "info" }
@@ -327,7 +329,8 @@
               }, "empty": { "type": "Text", "props": { "value": { "t": "shareDetails.none" } } } }
             ] },
             { "type": "Text", "when": { "get": "vm.shareDetails.hasStatus" }, "props": { "value": { "get": "vm.shareDetails.status" }, "announce": true } },
-            { "type": "Text", "when": { "get": "vm.shareDetails.hasProblem" }, "props": { "value": { "get": "vm.shareDetails.problem" }, "tone": "danger", "announce": true } }
+            { "type": "Text", "when": { "get": "vm.shareDetails.hasProblem" }, "props": { "value": { "get": "vm.shareDetails.problem" }, "tone": "danger", "announce": true } },
+            { "type": "Button", "when": { "get": "vm.shareDetails.hasProblem" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped" } } } }
           ] }
         ]
       },
@@ -340,6 +343,7 @@
             { "type": "ItemCard", "props": { "title": { "get": "vm.shareItem.name" }, "detail": { "get": "vm.shareItem.publicUrl" }, "icon": "globe", "badge": { "t": "share.item.public" } } },
             { "type": "Text", "props": { "value": { "t": "share.item.published.text" }, "tone": "muted", "role": "secondary" } },
             { "type": "Text", "when": { "get": "vm.shareItem.hasProblem" }, "props": { "value": { "get": "vm.shareItem.problem" }, "tone": "danger", "announce": true } },
+            { "type": "Button", "when": { "get": "vm.shareItem.hasProblem" }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "sharing-stopped" } } } },
             { "type": "Inline", "props": { "gap": "inlineItem", "justify": "end" }, "children": [
               { "type": "Button", "id": "shareItemCopyPublished", "props": { "label": { "t": "share.dialog.copyLink" }, "variant": "primary", "autoFocus": true, "disabled": { "get": "vm.shareItem.copyDisabled" }, "disabledReason": { "get": "vm.shareItem.copyReason" } }, "on": { "press": { "run": "share.item.copyPublished" } } }
             ] }

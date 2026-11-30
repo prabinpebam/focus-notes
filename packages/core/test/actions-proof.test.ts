@@ -162,7 +162,7 @@ describe("ACT-07, ACT-16: the catalogue's own rules", () => {
     const row = items(app).find((i) => i.id.endsWith(":help.open"))!;
     expect(row.disabled).not.toBe(true);
     await app.commands.run("spotlight.choose", { id: row.id });
-    expect(d.opened).toEqual(["https://prabinpebam.github.io/focus-notes/documentations/#help/index.md"]);
+    expect(d.opened).toEqual(["https://prabinpebam.github.io/focus-notes/help/"]);
     expect(d.files).toEqual(before);
     expect(sp(app).open).toBe(false);
   });

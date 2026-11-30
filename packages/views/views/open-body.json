@@ -452,6 +452,7 @@
     "details": { "get": "vm.projects.details" }
    },
    "on": { "action": { "run": "projects.retry" } }
-  }
+  },
+  { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.projects.error" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "project-setup-stopped#open-failed" } } } }
  ]
 }

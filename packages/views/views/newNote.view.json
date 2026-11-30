@@ -29,6 +29,7 @@
           }
         },
         { "type": "Text", "props": { "value": { "get": "vm.newNote.error" }, "tone": "danger", "announce": true } },
+        { "type": "Button", "when": { "expr": { "!=": [{ "get": "vm.newNote.error" }, ""] } }, "props": { "label": { "t": "help.howToFix" }, "variant": "subtle", "size": "s", "icon": "info" }, "on": { "press": { "run": "help.open", "args": { "topic": "file-action-failed#new-note" } } } },
         { "type": "Inline", "props": { "gap": "inlineItem", "justify": "between", "align": "center" },
           "children": [
             { "type": "Button", "props": { "label": { "t": "newNote.newFolder" }, "variant": "subtle", "icon": "newFolder", "disabled": { "get": "vm.newNote.cannotNewFolder" }, "disabledReason": { "t": "newNote.finishFolder" } }, "on": { "press": { "run": "newNote.newFolder" } } },
