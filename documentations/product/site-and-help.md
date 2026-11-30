@@ -118,8 +118,8 @@ Desktop scenes of the app with the demo workspace (D-169, D-176). From D-441 the
 
 - **The window alone:** the app's own window at its real size, its rounded corners kept, shown large, with a soft shadow under it, or a soft glow for a dark window on a dark page (D-176).
 - **No banding:** served as AVIF 4:4:4 with a WebP fallback, at 1440 and 720 pixels wide, with width and height set. Quality wins over size.
-- **Light and dark** (D-437, amending D-176): every landing scene has both variants, and the visitor's setting picks one; the themes keep their own swatches.
-- **The scenes:** the hero (an essay open in the editor, focus mode off), Spotlight finding a folder as you type, the Files panel, and the same note in every built-in theme, chosen by swatches and a *Light / Dark* switch under it, with no script.
+- **Light and dark** (D-437, amending D-176): every landing scene has both variants, and the visitor's setting picks one.
+- **The scenes** (D-437): the hero (*On writing slowly* open in the editor, focus mode off), Open with the showcase's projects, Share details over *Lisbon trip*, the essay published on Maya Chen's Notebook website (Sepia and Dusk, a serif font, from `apps/web/e2e/website-catalog.spec.ts`), and Rewrite with AI over a selected paragraph with a model on this computer. Every app scene is in the showcase's **Notebook** project.
 - **No scrollbar** in any scene: each is captured at rest, the pointer away and nothing scrolling, when the app's minimal scrollbar is hidden.
 - **The same sample notes** throughout: an essay, a reading list, a garden, a journal, projects and recipes, written for the demo and never anyone's own.
 - **At most one highlight** where the reader must look.

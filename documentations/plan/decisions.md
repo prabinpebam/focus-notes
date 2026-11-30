@@ -46,6 +46,30 @@
 
 **Affects:** [Rewrite providers](../architecture/rewrite-providers.md), [Requirements](../product/requirements.md) AIS-07, RWR-81, IMG-09, [User can](../product/spec/user-can.md), [Images](../experience/images.md), [Rewrite with AI](../design/rewrite-with-ai.md), [Connect an AI service](https://prabinpebam.github.io/focus-notes/help/connect-an-ai-service/), [Write](https://prabinpebam.github.io/focus-notes/help/write/), D-264, D-371.
 
+## D-437: the product site follows the owner's 1.1.0 framing
+
+**Decided (the owner, 27 November 2026, 10:48 and 11:28: "Update the marketing site as requested earlier"; D-437 assigned by Coordinator11; written by W-SiteCopy).** Amends D-434's line-up and tiles; D-434's 140-word budget stays.
+
+- **The source.** The owner's own framing for 1.1.0, quoted word for word with their permission for public marketing use ("Use this for marketing."):
+  > - Distraction free writing, lightweight and fast.
+  > - Keep it simple, just use it casually to type your notes, OR
+  > - Scale and handle complexities with multiple projects, version controls and collaboration using GitHub.
+  > - Share a note in private with link and access code, for free with GitHub pages
+  > - Publish a note as a website, for free with GitHub pages
+  > - Integrate AI editing with local AI models or APIs
+  > - Open source with MIT license and free to adapt and use for yourself.
+- **The line-up, in the owner's order.** Hero *Write. Nothing else.* / *Distraction-free writing. Lightweight and fast.* (also the Store's short description), then *Keep it simple. Or scale.* (projects, Git version control and GitHub collaboration), *Share a note, privately.* (link and access code, free with GitHub Pages), *Publish notes as a website.* (free with GitHub Pages, in your own theme and font), *AI editing, your way.* (local AI models or APIs; only what you select is sent), and the closing section *Open source. Free to adapt and use.*, which now leads its tiles. Downloads stay last (D-184).
+- **AI is featured.** The owner's framing overrides D-434's "not until the owner accepts it". Only what AIS and RWR mark built is claimed.
+- **Dropped:** the Files and Themes sections, which aren't in the owner's list; themes stay in Help and the Store features.
+- **Scenes follow the visitor's setting** (main for the owner, 27 November 11:38; amends D-176's light-only scenes). Every landing scene has a light and a dark variant (`scene` and `dark` in `site/landing.json`), served by `<picture>` with a `prefers-color-scheme: dark` source and no script; `landingModel` refuses a hero or section image without its dark scene, and a dark window on a dark page glows.
+- **Tiles.** Plain Markdown files, Works offline, MIT license (was *Free and open source*, now the closing headline), Nothing tracked.
+- **Budget.** The page measures **116** words, within D-434's 140; the limit is unchanged.
+- **Privacy.** One new bullet: collaborators invited on GitHub can read and change everything in the project, including private notes and sharing settings (PRJ-12's own words).
+- **Only what 1.1.0 does.** Each claim and its evidence is in the site 1.1 claims table; sharing, publishing, collaboration and GitHub projects are verified on fakes, with the owner's first real runs (G1.8, G2.9, G3.7, G6.5) pending. The page still goes live only with v1.1.0.
+- **Ported 30 November** (Coordinator13, track 6, WP-10.5): the unlanded `vq-site-1.1` work was moved onto main, and every landing scene was captured again from the showcase dataset (D-441), light and dark.
+
+**Affects:** [Product site and help → The landing page](../product/site-and-help.md#the-landing-page), `site/landing.json`, `site/privacy.md`, `packages/core/src/site.ts`, `packages/views/views/siteLanding.view.json`, `packages/views/messages/en.json`, `store/listing.json`, `store/listing.en-US.md`, D-434, D-176.
+
 ## D-436: website rebuilds follow their source, and a published file shows when it's live
 
 **Decided (W-Publish27, 27 November 2026; D-436 assigned by Coordinator11; the owner's direction 10:35, main's 10:49 and 11:02).** The owner's *rice-pudding* note, published at 04:51 UTC in `prabins-notes` (a Private + Public project), never reached the site: the app pushed *Publish site* (`ffb61fe3`, 04:51:56) built from a read of `notes/` taken before the note's *Make public* commit (authored 04:51:52, rebased on top, `6568b89f`), and no rebuild followed. The rebuild was triggered by the *Make private* just before it; the trigger for *Make public* was then lost, because `afterBackup` remembered the public notes' signature before its deploy had succeeded, so the later trigger looked like nothing had changed, and a failed redeploy gave up after five tries.
@@ -73,6 +97,19 @@
 - **Checks.** `packages/core/test/project-accent.test.ts` (12 colours × 10 themes, its own contrast and OKLab maths, and the THM-13 contrast guard) and the journey `apps/desktop/e2e/project-accent.spec.ts` (a green project's primary button and selected row are green, not the default blue, in light and dark). The unused `strongTint` and `softTint` presets are removed; the colour picker's swatches show the solved colour.
 
 **Affects:** [Tokens → Modes](../design/system/tokens.md), [Projects → Telling projects apart](../experience/projects.md#telling-projects-apart), D-313, D-317, D-410 (the active opened tab).
+
+## D-434: the landing page for 1.1.0 has five sections and 140 words
+
+**Decided (main for the owner, 26 November 2026, 19:22, owner unavailable; recommended default 1A of the site 1.1 plan; D-434 assigned to W-Site11 by Coordinator10; open to reversal).** Amends D-174 (6).
+
+- **Why.** The live landing page still describes 1.0: Spotlight, Themes and Files. Sharing and publishing are 1.1.0's story, and each needs its own picture; projects are the way every note is kept now. Five sections don't fit D-174's 120 words, because the buttons and the theme swatch labels alone take about 22.
+- **The line-up.** Hero (unchanged, it's also the Store's short description), then *One project per window.*, *Your notes, in folders.*, *Share a note, privately.*, *Publish your own website.* and *Make it yours.* Spotlight's section goes; *Find and act* stays in Help. Eyebrows go, because each repeated its headline.
+- **Tiles.** Four: Plain Markdown files, Works offline, Free and open source, Nothing tracked. *Private notes stay private* goes, because the Share section shows it.
+- **Budget.** At most **140** words of visible text outside the navigation and footer (`LANDING_WORDS` in `tools/site/build.mjs` and `packages/core/src/site.ts`). The other D-174 limits stay: 20 words per block, 5 per section headline, 14 per line, at most 5 sections, VVS ≥ 80.
+- **Only what 1.1.0 does.** Every line traces to a shipped feature (the site 1.1 plan's grounding table). AI rewriting isn't on the landing page until the owner accepts it; the page goes live the same hour v1.1.0 is published, never before.
+- **Rejected:** four sections with Share and Publish merged under one picture at 120 words (option B), because each is a separate job with its own result.
+
+**Affects:** [Product site and help → The landing page](../product/site-and-help.md#the-landing-page), [Writing help articles](../design/help-writing.md), `site/landing.json`, `site/privacy.md`, `store/listing.en-US.md`, D-174.
 
 ## D-433: copying a share is local, and saving a shared note updates its shares
 
