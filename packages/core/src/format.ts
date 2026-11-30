@@ -12,6 +12,7 @@ import type { AppState } from "./app.ts";
 import type { Store } from "./store.ts";
 import { isReadOnlyPath } from "./notes.ts";
 import { isWebAddress } from "./scan.ts";
+import { noteLinkTarget, readableLink } from "./links.ts";
 import { registerSlash, SLASH_CLOSED, type SlashMenuState } from "./slash.ts";
 import { registerTables, TABLE_CLOSED, type TableUiState } from "./table.ts";
 import { registerBlockHandle, BLOCK_CLOSED, type BlockUiState } from "./block-handle.ts";
@@ -109,15 +110,19 @@ export interface FormatDeps {
   editorAction: (id: string, args?: Record<string, unknown>) => void;
   toast: (message: string) => void;
   announce: (key: string, args?: Record<string, unknown>) => void;
+  /** Opens a note of this project, as Files does: a link to one opens it here (EDT-13). */
+  openNote?: (path: string) => Promise<unknown>;
 }
 
-export function registerFormatting({ store, commands, viewModels, catalog, bridge, editorAction, toast, announce }: FormatDeps): void {
+export function registerFormatting({ store, commands, viewModels, catalog, bridge, editorAction, toast, announce, openNote }: FormatDeps): void {
   registerSlash({ store, commands, viewModels, catalog, editorAction, toast });
   registerTables({ store, commands, viewModels, catalog, bridge, editorAction, toast, announce });
   registerBlockHandle({ store, commands, viewModels, catalog, bridge, editorAction, toast, announce });
   const set = (patch: Partial<FormatState>) => store.update((s) => ({ ...s, ui: { ...s.ui, format: { ...s.ui.format, ...patch } } }));
   const setLink = (patch: Partial<LinkEditorState>) => set({ link: { ...store.state.ui.format.link, ...patch } });
   const writable = (s: AppState) => s.note.status === "ready" && !isReadOnlyPath(s.note.path);
+  /** The project note a link leads to, from the note that's open. */
+  const noteOf = (href: string) => (href && store.state.note.path ? noteLinkTarget(store.state.workspace.tree, store.state.note.path, href) : undefined);
   const mark = (v: unknown): MarkState => (v === "on" || v === "mixed" ? v : "off");
 
   commands.register<Record<string, unknown>>({
@@ -186,10 +191,13 @@ export function registerFormatting({ store, commands, viewModels, catalog, bridg
   commands.register({ id: "link.dismiss", title: "command.link.cancel", run: () => { if (store.state.ui.format.link.open) setLink({ open: false, error: "" }); } });
   commands.register<{ href?: string }>({
     id: "link.open", title: "command.link.open",
-    // Only web links, and only through the shell: the app window never navigates (EDT-13).
-    run: ({ href }) => {
+    // Web links only through the shell, so the app window never navigates (EDT-13); a link to a note in
+    // this project opens that note here.
+    run: async ({ href }) => {
       const target = typeof href === "string" && href ? href : store.state.ui.format.href;
-      if (isWebLink(target)) bridge.openLink?.(target);
+      if (isWebLink(target)) return void bridge.openLink?.(target);
+      const note = noteOf(target);
+      if (note && openNote) await openNote(note);
     },
   });
   commands.register({
@@ -216,10 +224,10 @@ export function registerFormatting({ store, commands, viewModels, catalog, bridg
   const markAction = (id: string, state: MarkState) => ({ ...describe(id), pressed: state === "on", mixed: state === "mixed" });
   const ACTION = { type: "object" as const, properties: { label: { type: "string" as const }, shortcut: { type: "string" as const }, pressed: { type: "boolean" as const }, mixed: { type: "boolean" as const } } };
   const ITEM = { type: "object" as const, properties: { id: { type: "string" as const }, label: { type: "string" as const }, shortcut: { type: "string" as const }, checked: { type: "boolean" as const } } };
-  let memo: { key: FormatState; value: Record<string, unknown> } | undefined;
+  let memo: { key: FormatState; tree: unknown; path: string | undefined; value: Record<string, unknown> } | undefined;
   viewModels.register({
     id: "vm.format",
-    reads: ["ui.format", "note.path", "note.status"],
+    reads: ["ui.format", "note.path", "note.status", "workspace.tree"],
     schema: {
       type: "object",
       properties: {
@@ -238,7 +246,7 @@ export function registerFormatting({ store, commands, viewModels, catalog, bridg
     // Selected on every store change, so it's memoized on the format state.
     select: (s) => {
       const f = s.ui.format;
-      if (memo?.key === f) return memo.value;
+      if (memo?.key === f && memo.tree === s.workspace.tree && memo.path === s.note.path) return memo.value;
       const blockLabel = f.block === "mixed" ? catalog.format("format.mixed") : f.block ? catalog.format(`format.${f.block}`) : catalog.format("format.other");
       const value = {
         toolbar: f.toolbar && !f.link.open,
@@ -258,9 +266,9 @@ export function registerFormatting({ store, commands, viewModels, catalog, bridg
         linkAction: { label: catalog.format("format.link"), shortcut: describe("link.edit").shortcut, pressed: Boolean(f.href), mixed: false },
         focusToolbar: f.focusToolbar,
         url: f.link.url, text: f.link.text, withText: f.link.withText, error: f.link.error, hasError: Boolean(f.link.error), focusUrl: f.link.focus,
-        href: f.href, shortHref: shortLink(f.href), canOpen: isWebLink(f.href),
+        href: f.href, shortHref: shortLink(readableLink(f.href)), canOpen: isWebLink(f.href) || (Boolean(openNote) && Boolean(noteOf(f.href))),
       };
-      memo = { key: f, value };
+      memo = { key: f, tree: s.workspace.tree, path: s.note.path, value };
       return value;
     },
   });

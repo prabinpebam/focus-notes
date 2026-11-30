@@ -1,3 +1,4 @@
 { "cmp": { "iconLayout": {
+  "visual": { "$type": "dimension", "$value": "{size.cardVisual}", "$description": "The icon column's width when the visual is in another region of the same dialog (its fixed header): the body and actions keep the second column (D-408)." },
   "actionsGap": { "$type": "dimension", "$value": "{space.gutter}", "$description": "Above an IconLayout's actions: the largest gap inside a dialog or card, more than the title to details gap (stackGroup) and never more than the card's inset (D-408)." }
 } } }

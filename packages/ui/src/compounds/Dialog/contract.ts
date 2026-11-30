@@ -3,7 +3,7 @@ import { defineContract, GAP } from "../../contract.ts";
 export const contract = defineContract({
   type: "Dialog",
   tier: "compound",
-  description: "A titled modal dialog with a close button, optional fixed controls and footer actions, and a scrolling body. With a visual it is one IconLayout (D-408): the visual alone in column 1; the title and close, the body and the footer actions (trailing, primary last) in column 2. Without one it is unchanged.",
+  description: "A titled modal dialog with a close button, optional fixed controls and footer actions, and a scrolling body. With a visual it keeps IconLayout's two columns (D-408): the visual alone in column 1 beside the title and close in the fixed header; the scrolling body and the fixed footer's actions (trailing, primary last) in column 2, with the icon column held empty, so a long body scrolls under a title that keeps its inset. Without one it is unchanged.",
   props: {
     title: { kind: "message", required: true },
     closeLabel: { kind: "message", required: true },

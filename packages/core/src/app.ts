@@ -1396,6 +1396,7 @@ export function createApp(bridge: PlatformBridge, messages: Messages, locale = "
   registerFormatting({
     store, commands, viewModels, catalog, bridge, editorAction, toast: (m) => void toast(m),
     announce: (key, args) => announce(catalog.has(key) ? catalog.format(key, args) : key),
+    openNote: (path) => load(path),
   });
   const images = registerImages({ store, bridge, catalog, commands, viewModels, editorAction, toast, announce, tracker, appState: () => appState, persistAppState, itemSchema: ITEM_SCHEMA, describeItem });
   const files = registerFiles({
