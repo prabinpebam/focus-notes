@@ -10,13 +10,16 @@
  */
 import { test, expect } from "./fixtures.ts";
 import { chmodSync, renameSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import type { Locator } from "@playwright/test";
+import { DATA_FILES } from "@focus-notes/core/inventory";
+import { launch, quit } from "./helpers.ts";
 import { files, mod, sendFeedback, settings } from "./surfaces.ts";
-import { repoRoot } from "./github-world.ts";
+import { repoRoot, world } from "./github-world.ts";
 import { captureRegion, captureWindow, fullNote, openNote } from "./scene-capture.ts";
 import { sharedRow, startSharedProject, type SharedProject } from "./scene-sharing.ts";
-import { HISTORY_NOTE, picture, PROBLEMS, RICH, SHOWCASE_ACCOUNT } from "./showcase.ts";
+import { HISTORY_NOTE, picture, PROBLEMS, PUBLISHED, RICH, SHOWCASE_ACCOUNT } from "./showcase.ts";
 import messages from "../../../packages/views/messages/en.json" with { type: "json" };
 
 test.skip(process.env.FOCUS_NOTES_CAPTURE_HELP !== "1", "Opt in with FOCUS_NOTES_CAPTURE_HELP=1");
@@ -61,6 +64,9 @@ async function typeAtEnd(s: Scene, text: string) {
 const toast = (s: Scene, text: string) => s.page.locator("#toasts").getByText(text);
 
 const want = (title: string) => !ONLY.length || ONLY.some((w) => title.includes(w));
+/** FOCUS_NOTES_HELP_SCENES: comma-separated scene names; within a batch, only these run. */
+const SCENES = (process.env.FOCUS_NOTES_HELP_SCENES ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const skipScene = (name: string) => SCENES.length > 0 && !SCENES.includes(name);
 
 for (const theme of ["light", "dark"] as const) {
   const t = (title: string, body: () => Promise<void>) => (want(title) ? test : test.skip)(`${title}, ${theme}`, async () => { test.setTimeout(300_000); await body(); });
@@ -175,6 +181,7 @@ for (const theme of ["light", "dark"] as const) {
     const { page } = s;
     const missed: string[] = [];
     const soft = async (name: string, fn: () => Promise<void>) => {
+      if (skipScene(name)) return;
       try { await fn(); } catch (error) {
         missed.push(`${name}: ${String(error).split("\n")[0]} @ ${(error as Error).stack?.split("\n").find((l) => l.includes("help-catalog.spec.ts"))?.trim()}`);
         for (let i = 0; i < 3; i++) await page.keyboard.press("Escape");
@@ -311,6 +318,7 @@ for (const theme of ["light", "dark"] as const) {
     const { page } = s;
     const missed: string[] = [];
     const soft = async (name: string, fn: () => Promise<void>) => {
+      if (skipScene(name)) return;
       try { await fn(); } catch (error) {
         missed.push(`${name}: ${String(error).split("\n")[0]} @ ${(error as Error).stack?.split("\n").find((l) => l.includes("help-catalog.spec.ts"))?.trim()}`);
         await captureWindow(s.l, join(OUT, "failed"), `${name}-${theme}`).catch(() => {});
@@ -406,6 +414,7 @@ for (const theme of ["light", "dark"] as const) {
     const { page } = s;
     const missed: string[] = [];
     const soft = async (name: string, fn: () => Promise<void>) => {
+      if (skipScene(name)) return;
       try { await fn(); } catch (error) {
         missed.push(`${name}: ${String(error).split("\n")[0]} @ ${(error as Error).stack?.split("\n").find((l) => l.includes("help-catalog.spec.ts"))?.trim()}`);
         await captureWindow(s.l, join(OUT, "failed"), `${name}-${theme}`).catch(() => {});
@@ -424,21 +433,8 @@ for (const theme of ["light", "dark"] as const) {
         await backupDetails(s, "problem-backup-auth");
         await page.mouse.move(600, 300);
       });
-      await soft("problem-name-taken", async () => {
-        await editor.focus();
-        await files(page);
-        await page.getByRole("treeitem", { name: "Recipes", exact: true }).click();
-        await page.keyboard.press("ArrowRight");
-        await page.getByRole("treeitem", { name: /^Flatbread\b/ }).click();
-        await page.keyboard.press("F2");
-        const name = page.getByRole("complementary", { name: "Files" }).getByRole("textbox").first();
-        await name.fill("Lentil soup");
-        await page.keyboard.press("Enter");
-        await expect(page.getByText(say("files.nameError.taken")).first()).toBeVisible({ timeout: 10_000 });
-        await s.region("problem-name-taken", [page.getByRole("complementary", { name: "Files" })]);
-        await page.keyboard.press("Escape");
-        await page.keyboard.press("Escape");
-      });
+      // problem-name-taken waits for the Files change (D-444): a note renamed to a taken name is a toast
+      // (files.renameFailed with files.reason.taken) over the Files panel.
       await soft("share-copied", async () => {
         await editor.focus();
         await page.keyboard.press(`${mod}+Shift+E`);
@@ -509,5 +505,148 @@ for (const theme of ["light", "dark"] as const) {
       await s.close();
     }
     expect(missed, missed.join("\n")).toEqual([]);
+  });
+
+  // Batch 3: writing (focus mode, formatting, the slash menu, tables, a link's card), and the problems the showcase
+  // project reaches with one answer faked (Delete project refused, an AI service refusing its key).
+  t("batch three writing and problems", async () => {
+    const s = await scene(theme, {
+      before: ({ userData }) => writeFileSync(join(userData, DATA_FILES.ai), JSON.stringify({
+        version: 2, writer: "openai",
+        connections: [{ id: "openai", provider: "openai", name: "OpenAI", endpoint: "https://api.openai.com/v1", model: "gpt-4o-mini" }],
+      })),
+    });
+    const { page } = s;
+    const missed: string[] = [];
+    const soft = async (name: string, fn: () => Promise<void>) => {
+      if (skipScene(name)) return;
+      try { await fn(); } catch (error) {
+        missed.push(`${name}: ${String(error).split("\n")[0]} @ ${(error as Error).stack?.split("\n").find((l) => l.includes("help-catalog.spec.ts"))?.trim()}`);
+        await captureWindow(s.l, join(OUT, "failed"), `${name}-${theme}`).catch(() => {});
+        for (let i = 0; i < 3; i++) await page.keyboard.press("Escape");
+      }
+    };
+    const editor = page.getByRole("textbox", { name: "Note" });
+    const focusOn = () => page.evaluate(() => document.documentElement.dataset.focus !== undefined);
+    /** The window as it is, the caret and any open menu or card kept (s.window blurs first). */
+    const caret = (name: string) => captureWindow(s.l, OUT, `help-${name}-${theme}`);
+    try {
+      await soft("focus-mode", async () => {
+        await openNote(page, PUBLISHED);
+        await page.getByText("So I keep the screen quiet").click();
+        await page.keyboard.press("F8");
+        await expect.poll(focusOn).toBe(true);
+        await page.waitForTimeout(600);
+        await s.window("focus-mode-on");
+        await page.keyboard.press("F8");
+        await expect.poll(focusOn).toBe(false);
+        await page.waitForTimeout(600);
+        await s.window("focus-mode-off");
+      });
+      await soft("toolbar-format", async () => {
+        await openNote(page, RICH);
+        await page.getByText("Build the shelves").click();
+        await page.waitForTimeout(400);
+        await caret("toolbar-format");
+      });
+      await soft("slash-menu", async () => {
+        await openNote(page, "Compost notes");
+        await typeAtEnd(s, "");
+        await page.keyboard.press("Enter");
+        await page.keyboard.type("/");
+        await expect(page.getByRole("listbox", { name: "Insert a block" })).toBeVisible();
+        await page.waitForTimeout(300);
+        await caret("slash-menu");
+        await page.keyboard.press("Escape");
+        await page.keyboard.press(`${mod}+Z`);
+        await page.keyboard.press(`${mod}+Z`);
+      });
+      await soft("table-edit", async () => {
+        await openNote(page, "Spring planting");
+        await page.getByRole("cell", { name: "Tomatoes" }).click();
+        await page.waitForTimeout(400);
+        await caret("table-edit");
+      });
+      await soft("table-menu", async () => {
+        await page.getByRole("cell", { name: "Tomatoes" }).click({ button: "right" });
+        await expect(page.getByRole("menu").first()).toBeVisible();
+        await s.window("table-menu");
+        await page.keyboard.press("Escape");
+      });
+      await soft("link-card", async () => {
+        await openNote(page, "Garden log");
+        await fullNote(page);
+        // The caret in a link shows its card.
+        await page.getByText("See the plan in").click();
+        await page.keyboard.press("End");
+        await page.keyboard.press("ArrowLeft");
+        await page.keyboard.press("ArrowLeft");
+        const card = page.getByRole("region", { name: "Link", exact: true });
+        await expect(card).toBeVisible({ timeout: 10_000 });
+        await page.waitForTimeout(300);
+        await caret("link-card");
+        await page.keyboard.press("Escape");
+      });
+      await soft("problem-delete-not-admin", async () => {
+        // GitHub says the signed-in account isn't an admin of the project's repository.
+        await s.l.app.evaluate(({ ipcMain }, account) => {
+          ipcMain.removeHandler("firstRun:account");
+          ipcMain.handle("firstRun:account", () => ({ account, gcm: true, gh: false }));
+          ipcMain.removeHandler("workspace:repoStatus");
+          ipcMain.handle("workspace:repoStatus", () => ({ state: "exists", admin: false, owner: "garden-club" }));
+        }, SHOWCASE_ACCOUNT);
+        await editor.focus();
+        await settings(page, "Project");
+        await page.getByRole("button", { name: say("project.delete.entry"), exact: true }).click();
+        await expect(page.getByText(say("project.delete.problem.notAdmin")).first()).toBeVisible({ timeout: 15_000 });
+        await s.window("problem-delete-not-admin");
+        await page.keyboard.press("Escape");
+        await page.keyboard.press("Escape");
+      });
+      await soft("problem-ai-test-failed", async () => {
+        await s.l.app.evaluate(({ ipcMain }) => {
+          ipcMain.removeHandler("ai:test");
+          ipcMain.handle("ai:test", () => ({ aiError: { code: "unauthorized", detail: "Incorrect API key provided." } }));
+        });
+        await editor.focus();
+        await settings(page, "AI");
+        const dialog = page.getByRole("dialog", { name: "Settings" });
+        await dialog.getByRole("button", { name: /^Test/ }).first().click();
+        await expect(dialog.getByText(/^Test failed:/).first()).toBeVisible({ timeout: 15_000 });
+        await s.window("problem-ai-test-failed");
+        await page.keyboard.press("Escape");
+      });
+    } finally {
+      await s.close();
+    }
+    expect(missed, missed.join("\n")).toEqual([]);
+  });
+
+  // notes-folder-missing: a project kept on GitHub whose folder was moved away, backed up yesterday; recovery offers
+  // Find the folder, Download your notes again and Start with an empty folder.
+  t("problem folder missing", async () => {
+    test.setTimeout(120_000);
+    const w = await world({ gcm: true });
+    w.gh.login = SHOWCASE_ACCOUNT.login;
+    w.gh.add({ owner: SHOWCASE_ACCOUNT.login, name: "garden-journal", files: [".focus-notes/workspace.json", "notes/Garden log.md"] }).pushedAt = new Date(Date.now() - 86_400_000).toISOString();
+    w.fakes.store(w.gh.token);
+    const parent = process.env.FOCUS_NOTES_SCENE_ROOT || w.root;
+    const folder = join(parent, "Garden journal");
+    w.dirs.docs = folder;
+    writeFileSync(join(w.dirs.userData, DATA_FILES.workspace), JSON.stringify({ version: 1, folder, kind: "github", repository: `${SHOWCASE_ACCOUNT.login}/garden-journal`, account: SHOWCASE_ACCOUNT.login }));
+    writeFileSync(join(w.dirs.userData, DATA_FILES.state), JSON.stringify({ version: 1, firstRun: "done", appearance: theme, lastNotePath: join(folder, "notes", "Garden log.md") }));
+    writeFileSync(join(w.dirs.userData, "window.json"), JSON.stringify({ version: 1, bounds: { x: 40, y: 40, width: WINDOW.width, height: 940 } }));
+    const l = await launch(w.dirs, w.env, { firstRun: false, args: ARGS });
+    try {
+      await l.app.evaluate(({ shell }) => { shell.openExternal = async () => {}; });
+      await expect(l.page.getByRole("heading", { name: say("recover.title"), exact: true })).toBeVisible({ timeout: 20_000 });
+      await expect(l.page.getByRole("button", { name: /^Download your notes again/ })).toBeVisible({ timeout: 20_000 });
+      await l.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await captureWindow(l, OUT, `help-problem-folder-missing-${theme}`);
+    } finally {
+      await quit(l);
+      if (process.platform === "win32") execFileSync("pwsh", ["-NoProfile", "-File", join(repoRoot, "tools", "dev", "close-test-apps.ps1"), "-OnlyPid", String(l.pid)], { stdio: "inherit" });
+      if (w.server.listening) w.server.close();
+    }
   });
 }
