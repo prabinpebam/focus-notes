@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 Put pictures in a note, describe and caption them, change how they look, and print them.
 
-> **TL;DR.** Paste or drop a picture into a note, or type `/` and choose **Image**. Right-click an image for everything else: **Edit description…**, **Add caption**, **Replace image…**, **Save image…**, **Rounded corners**, **Limit height** and **Auto caption with AI…**.
+> **TL;DR.** Paste or drop a picture into a note, or type `/` and choose **Image**. Right-click an image for everything else: **Edit description…**, **Edit caption**, **Replace image…**, **Save image…**, **Auto caption with AI…**, **Edit image…**, the width (**Column**, **Wide**, **Actual size**), **Rounded corners** and **Limit height**.
 
 **Applies to:** the desktop app on Windows, in a project or a Markdown file.
 
@@ -18,7 +18,7 @@ Put pictures in a note, describe and caption them, change how they look, and pri
 
 **Result:** the picture is copied into the note's images folder and shown where the caret was. Location and camera details are removed from copies that go public. A plain text (`.txt`) file can't hold images; save it as Markdown first.
 
-![A garden log note with a photo of tomato seedlings and the caption Week three, under the grow light.](media/help-image-in-note-light.png "An image with its caption under it.")
+![The Garden log note with a picture of a seed tray and the caption Day nine: the peas are ahead, as always.](media/help-image-in-note-light.png "An image with its caption under it.")
 
 ## Describe an image {#describe}
 
@@ -29,7 +29,7 @@ Put pictures in a note, describe and caption them, change how they look, and pri
 
 Undo restores both. To type a caption directly under the image, choose **Add caption** or **Edit caption**; `Enter` finishes it, and removing all its words removes the caption. Descriptions and captions stay in standard Markdown, as `![description](image.png "caption")`.
 
-![The image's right-click menu with Edit description, Add caption, Replace image, Save image, Rounded corners, Limit height and Auto caption with AI.](media/help-image-menu-light.png "Everything for one image is in its right-click menu.")
+![An image's right-click menu: Cut, Copy, Replace image, Save image, Edit description, Edit caption, Auto caption with AI, Edit image, and Display with Column, Wide and Actual size.](media/help-image-menu-light.png "Everything for one image is in its right-click menu.")
 
 ## Write a caption with AI {#caption-with-ai}
 
@@ -52,9 +52,9 @@ Right-click one image:
 
 ## Change how images look {#look}
 
-**Rounded corners** and **Limit height** change the selected images, and are remembered on this computer for the next image you add. Images you added before keep their own choices. Choose **Column**, **Wide** or **Actual** to change an image's width.
+**Rounded corners** and **Limit height** change the selected images, and are remembered on this computer for the next image you add. Images you added before keep their own choices. Choose **Column**, **Wide** or **Actual size** under **Display** to change an image's width, and **Edit image…** to crop or rotate it.
 
-![A wide image with rounded corners selected, with its size options shown.](media/help-image-edit-light.png "Size and corners, per image.")
+![A picture of seedlings in Garden log, selected, with its outline showing.](media/help-image-edit-light.png "Select an image to work with it.")
 
 ## Print images {#print}
 

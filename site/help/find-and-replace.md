@@ -18,9 +18,9 @@ Find words in the note you're writing or across every note in the project, and r
 3. Press `Enter` for the next match and `Shift+Enter` for the previous one.
 4. Press `Esc` to close the bar.
 
-Matching runs on the words you see, not on Markdown symbols. **Search options** match case, whole words, or a regular expression (a pattern for advanced searches).
+Matching runs on the words you see, not on Markdown symbols. The switches under the field match case, whole words, or a regular expression (a pattern for advanced searches). **Find in selection** searches only the text you selected.
 
-![The find bar at the top of a recipe note, searching for basil, showing 2 of 5 with the current match highlighted.](media/help-find-in-note-light.png "The find bar never covers the line you're on.")
+![The find bar on the note Reading room, searching for shelves, 1 of 4, with Match case, Whole word, Regular expression and Find in selection.](media/help-find-in-note-light.png "The find bar never covers the line you're on.")
 
 ## Replace in this note {#replace}
 
@@ -40,7 +40,7 @@ Matching runs on the words you see, not on Markdown symbols. **Search options** 
 
 Results are grouped by note, with each note's folder, whether it's public or private, and how many matches it has. It uses the same options as find in one note.
 
-![The Find in all notes panel searching for compost, with results grouped under three garden notes.](media/help-find-all-notes-light.png "Results are grouped by note.")
+![Find in all notes searching for peas: 3 matches in 2 notes, under Garden log and Spring planting.](media/help-find-all-notes-light.png "Results are grouped by note.")
 
 ## If something goes wrong
 

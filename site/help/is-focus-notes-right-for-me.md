@@ -11,7 +11,7 @@ What Focus Notes is good at, what it doesn't do, and what to use instead.
 
 **Applies to:** Focus Notes 1.1.0 on Windows.
 
-![Focus Notes with an essay open, the current paragraph bright and the rest softly dimmed.](media/help-hero-note-light.png "Focus mode keeps the paragraph you're writing bright.")
+![The essay On writing slowly in focus mode: the paragraph being written is at full strength and the rest of the note is faded.](media/help-hero-note-light.png "Focus mode keeps the paragraph you're writing bright.")
 
 ## What is Focus Notes?
 

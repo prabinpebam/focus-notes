@@ -27,7 +27,7 @@ Use any of these:
 3. Add the details: what you did, what you expected, and what happened instead.
 4. For a problem, **Attach diagnostic report** is on. The report shows below it exactly as it will be posted. It never includes your notes, their names, paths, emails, passwords, keys or tokens.
 
-![The feedback form with Problem chosen, a title and details filled in, and the diagnostic report shown under Attach diagnostic report.](media/help-feedback-problem-light.png "You see the whole report before it's sent.")
+![Send feedback with Problem chosen, the title The garden log picture shows twice after undo, the details, Attach diagnostic report on, and the report below as it will be posted.](media/help-feedback-problem-light.png "You see the whole report before it's sent.")
 
 ## Send it
 

@@ -23,7 +23,7 @@ What to do when connecting to GitHub stops, the code runs out of time, or Focus 
 | *Git's sign-in helper is turned off in your Git settings.* · *Turn on the sign-in helper* | [The sign-in helper is turned off](#helper-off) |
 | *Not backed up · sign in to GitHub* · *Your notes aren't being backed up: GitHub sign-in stopped working.* · *GitHub didn't accept your sign-in. Sign in again, then retry.* · *Git isn't signed in to GitHub on this computer.* · *@name · Not synced* | [Your sign-in stopped working](#signed-out) |
 
-![The Enter the code on GitHub step showing The code ran out of time. Try again, with the Connect to GitHub button.](media/help-problem-sign-in-expired-light.png "An expired code only needs a new one.")
+![Connect your GitHub account, saying The code ran out of time. Try again., with Connect to GitHub and Back.](media/help-problem-sign-in-expired-light.png "An expired code only needs a new one.")
 
 ## The code expired {#code-expired}
 
@@ -53,7 +53,7 @@ Focus Notes keeps your GitHub sign-in in Git's sign-in helper (Git Credential Ma
 
 1. Choose **Install the sign-in helper**. It opens the helper's download page.
 2. Install it with its suggested choices.
-3. Go back to Focus Notes and choose **Check for a GitHub connection again**, then connect.
+3. Go back to Focus Notes and choose **Check again**, then connect.
 
 ## The sign-in helper is turned off {#helper-off}
 
@@ -72,7 +72,7 @@ GitHub stopped accepting the sign-in on this computer: it was revoked, it expire
 
 **Result:** the status goes back to **Backing up…**, then **Backed up**, and anything waiting is sent.
 
-![The Turn on the sign-in helper screen saying Git's sign-in helper is turned off in your Git settings, with Check for a GitHub connection again.](media/help-problem-helper-off-light.png "The screen says exactly what's turned off.")
+![Install the sign-in helper, saying There's nowhere safe to keep the sign-in. Install the sign-in helper, then try again; with Install the sign-in helper, Check again and Back.](media/help-problem-helper-off-light.png "The screen says what's missing and how to fix it.")
 
 ## Still stuck?
 

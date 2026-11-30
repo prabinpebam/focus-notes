@@ -30,7 +30,9 @@ What to do when the status says **Couldn't back up** or **Couldn't sync**. Your 
 
 ## You're offline {#offline}
 
-Keep writing. Focus Notes backs up when you're back online, without you doing anything. See [Keep writing offline](../how-saving-works/#status).
+Keep writing. Focus Notes backs up when you're back online, without you doing anything.
+
+![The notification Couldn't sync: you're offline. Your changes are safe on this computer and will sync later., with Retry.](media/help-problem-offline-light.png "Offline: your changes wait on this computer.") See [Keep writing offline](../how-saving-works/#status).
 
 ## Signed out {#signed-out}
 
@@ -42,7 +44,9 @@ The same note changed here and on GitHub (from another computer, for example). B
 
 ## Another program is changing it {#locked}
 
-Another app (another Git tool, a sync app, or a second Focus Notes window doing a big change) is using the project's history. Wait a minute; it tries again. If it keeps happening, close the other app.
+Another app (another Git tool, a sync app, or a second Focus Notes window doing a big change) is using the project's history. Wait a minute; it tries again, or choose **Retry**. If it keeps happening, close the other app.
+
+![The Reading list note with the notification Couldn't sync: another program is changing this project., and Retry.](media/help-problem-backup-locked-light.png "Another program is using the project's history.")
 
 ## Git doesn't know your name {#identity}
 

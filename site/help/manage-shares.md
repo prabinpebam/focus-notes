@@ -13,9 +13,9 @@ Find what you've shared, copy a share again, give it more time, or turn it off.
 
 ## See what's shared {#badges}
 
-In **Files**, a shared note or folder has a small person on the corner of its icon, and a published note has a globe. A note that's both has the globe above the person. Point to a badge, or move to the note with the keyboard, to read who can open it and until when, for example *Shared privately · anyone with the link and code can open it · until 26 Dec*. The badges show in **Opened files**, **Pinned**, **Recent** and the list of notes.
+In **Files**, a shared note or folder has a small person on the corner of its icon, and a published note has a globe. A note that's both has the globe above the person. Point to a badge, or move to the note with the keyboard, to read who can open it and until when, for example *Shared privately · anyone with the link and code can open it · until Dec 30*. The badges show in **Opened files**, **Pinned**, **Recent** and the list of notes.
 
-![Files with a shared Recipes folder showing a person badge, a published essay showing a globe, and a tooltip on the badge saying until 26 Dec.](media/help-files-shared-icons-light.png "Badges show what's shared and published.")
+![Files for Notebook with the shared note Lisbon trip marked by a person badge and its tooltip: Shared privately, anyone with the link and code can open it, until Dec 30.](media/help-files-shared-icons-light.png "Badges show what's shared and published.")
 
 ## Copy, extend or withdraw a share {#share-details}
 
@@ -29,7 +29,7 @@ In **Files**, a shared note or folder has a small person on the corner of its ic
 
 **Result:** a withdrawn share can no longer be opened, and the badge goes once nothing shares the item.
 
-![The Share details dialog for Recipes, with two shares, each with Copy, Extend and Withdraw, and an expiry under each.](media/help-share-details-light.png "Every share of one item, in one place.")
+![Share details for Lisbon trip: one share by link and access code, expiring Dec 30 and Active, with Copy, Extend and Withdraw.](media/help-share-details-light.png "Every share of one item, in one place.")
 
 ## Published notes {#published}
 

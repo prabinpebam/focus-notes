@@ -7,11 +7,11 @@ updated: 2026-11-30
 
 What each section of Settings holds, and where to read more about it.
 
-> **TL;DR.** Open Settings with `Ctrl+,`. Sections: **Account** (GitHub sign-in), **Project** (name, colour, logo, GitHub link), **Sharing** (your website and shares), **AI** (services that rewrite and caption), **Agents** (AI agents through MCP), **This file**, **Appearance**, **Keyboard** and **About**. Changes apply as you make them.
+> **TL;DR.** Open Settings with `Ctrl+,`. Sections: **Account** (GitHub sign-in), **Project** (name, colour, logo, GitHub link), **Sharing** (your website and shares), **Agents** (AI agents through MCP), **AI** (services that rewrite and caption), **This file**, **Appearance**, **Keyboard** and **About**. Changes apply as you make them.
 
 **Applies to:** the desktop app on Windows. Which sections show depends on what's open: **Project** and **Sharing** need a project, and **This file** shows for a file opened on its own.
 
-![Settings open on Project, with the sections listed on the left and the project's name, colour and logo on the right.](media/help-settings-project-light.png "Sections on the left, their choices on the right.")
+![Settings, Project: the name Notebook, its colour and logo, Upload SVG, Project colour border on and Watermark off.](media/help-settings-project-light.png "Sections on the left, their choices on the right.")
 
 ## Finding your way
 

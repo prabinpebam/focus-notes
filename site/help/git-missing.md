@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 What to do when Focus Notes says it can't find or start Git, the tool that keeps each version of your notes.
 
-> **TL;DR.** Focus Notes on Windows brings its own Git, so this is rare. If **Focus Notes can't start Git**, repair Focus Notes in **Windows Settings → Apps → Installed apps**. If Git is **too old** or **isn't installed**, install it with `winget install --id Git.Git -e`, then choose **Check for the helper app again**.
+> **TL;DR.** Focus Notes on Windows brings its own Git, so this is rare. If **Focus Notes can't start Git**, repair Focus Notes in **Windows Settings → Apps → Installed apps**. If Git is **too old** or **isn't installed**, install it with `winget install --id Git.Git -e`, then choose **Check again**.
 
 **Applies to:** the desktop app on Windows.
 
@@ -20,7 +20,7 @@ What to do when Focus Notes says it can't find or start Git, the tool that keeps
 | *Git {version} is too old: 2.31 or newer is needed.* · *Update the helper app* | [Git is too old](#too-old) |
 | *Not on GitHub, and no history kept yet.* | [No history kept yet](#no-history) |
 
-![The Focus Notes can't start Git screen, saying the Git that comes with Focus Notes didn't start, with the repair step and Check for the helper app again.](media/help-problem-git-missing-light.png "The screen names what's wrong and the fix.")
+![Install the helper app: One free helper app, Focus Notes needs it to save your notes, with Install the helper app, Check again and Back.](media/help-problem-git-missing-light.png "Install the helper app, then check again.")
 
 ## Git that comes with Focus Notes didn't start {#bundled-broken}
 
@@ -28,7 +28,7 @@ Focus Notes installs its own copy of Git. If it won't start, part of the app's f
 
 1. Open **Windows Settings → Apps → Installed apps**.
 2. Find **Focus Notes**, choose **⋯**, then **Modify** or **Repair** if Windows offers it. Otherwise run the [installer](../install-focus-notes/) again; your notes are kept.
-3. Go back to Focus Notes and choose **Check for the helper app again**.
+3. Go back to Focus Notes and choose **Check again**.
 
 If security software quarantined a file, allow Focus Notes in it, then check again.
 
@@ -36,14 +36,14 @@ If security software quarantined a file, allow Focus Notes in it, then check aga
 
 1. Open **Terminal** or **PowerShell**.
 2. Run `winget install --id Git.Git -e`. Or download Git for Windows from its website, `git-scm.com`, and install it with its suggested choices.
-3. Go back to Focus Notes and choose **Check for the helper app again**.
+3. Go back to Focus Notes and choose **Check again**.
 
 ## Git is too old {#too-old}
 
 Focus Notes needs Git 2.31 or newer.
 
 1. Run `winget upgrade --id Git.Git -e`, or install the newest Git for Windows over the old one.
-2. Choose **Check for the helper app again**.
+2. Choose **Check again**.
 
 ## No history kept yet {#no-history}
 

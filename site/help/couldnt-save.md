@@ -21,7 +21,7 @@ What to do when Focus Notes says it couldn't save your latest changes. What you 
 | *Couldn't save … as a new note: … The draft is still here.* · *Couldn't copy the text of …* · *Couldn't discard …* | [Recovered words](#recovered) |
 | *Sync didn't finish* · *This folder is as it was, and the hidden copy was removed.* | [Sync didn't finish](#sync-didnt-finish) |
 
-![A journal note with the notification Couldn't save your latest changes. Your text is still here.](media/help-problem-save-failed-light.png "Your words stay on screen while it can't save.")
+![The Reading list note with the notification Couldn't save your latest changes. Your text is still here., and Retry.](media/help-problem-save-failed-light.png "Your words stay on screen while it can't save.")
 
 ## The note's file couldn't be written {#cant-write}
 

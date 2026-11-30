@@ -19,13 +19,13 @@ Get back to a project, a note you had open recently, or any Markdown or text fil
 
 **Result:** a project opens in its own window, in writing: on the note you had open last, or an empty Untitled note if there isn't one. A project that's already open comes to the front instead.
 
-![The Open dialog listing three projects with their colours and logos, recent files under them, and Local notes.](media/help-open-dialog-light.png "Projects show their colour, logo and where they're kept.")
+![The Open dialog: Recent files on the left, and the projects Notebook, Book draft and Essays on the right, each with its folder and GitHub repository, and Open file, Open from GitHub, New project, Open project and New local note above.](media/help-open-dialog-light.png "Projects show their colour, logo and where they're kept.")
 
 ## Pin what you open often {#pin}
 
 Point to a project or a file in **Open…** and choose its pin. Pinned items stay at the top. Pinning a file here doesn't pin it inside its project.
 
-![The Open dialog with two pinned items at the top: the Garden journal project and the note Reading list.](media/help-open-dialog-pinned-light.png "Pinned items stay at the top.")
+![The Open dialog with the note Reading room and the project Notebook pinned, each with a pin.](media/help-open-dialog-pinned-light.png "Pinned items stay at the top.")
 
 ## Open a project folder you already have {#open-project}
 

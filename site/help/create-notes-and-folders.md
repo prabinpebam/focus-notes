@@ -15,7 +15,7 @@ Start a note straight away or choose its folder first, make folders, and keep a 
 
 Press `Ctrl+N` and type. The note goes in the folder you're in, and it's saved as you write.
 
-![The Files panel showing Opened files, Pinned, and the Private and Public folders of the Garden journal project, with a new note selected.](media/help-files-panel-light.png "New notes appear in Files as soon as you start.")
+![The Files panel for the Notebook project: Private with Garden (Compost notes, Garden log, Spring planting), Journal, Projects and Recipes (Flatbread, Lentil soup) chosen, then Lisbon trip, Reading list and Recently deleted.](media/help-files-panel-light.png "Files lists the project's folders and notes.")
 
 ## Choose where to write {#choose-where}
 
@@ -26,7 +26,7 @@ Press `Ctrl+N` and type. The note goes in the folder you're in, and it's saved a
 
 **Result:** the note opens in that folder, ready to type. Closing the picker creates no note; a folder you made there stays. In Local notes, the shortcut starts a note straight away, without a picker.
 
-![The New note in dialog with the Private, Recipes folder chosen and the Create note button.](media/help-new-note-in-light.png "Pick the folder, then write.")
+![New note in, with Private, Recipes chosen among Garden, Journal and Projects, and New folder, Cancel and Create note.](media/help-new-note-in-light.png "Pick the folder, then write.")
 
 ## Make a folder {#folders}
 

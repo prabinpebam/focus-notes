@@ -35,7 +35,7 @@ The release also lists `SHA256SUMS`, the checksums that let you confirm the file
 
 Open **Focus Notes** from the Start menu. It opens ready to write. What you type is saved on this computer as you write.
 
-![Focus Notes on first launch, ready to write, with the small toolbar at the top.](media/help-first-launch-light.png "The first launch is a note, not a setup screen.")
+![An empty note on first launch, saying Start writing, type / for blocks, or press Ctrl+/.](media/help-first-launch-light.png "The first launch is a note, ready to write.")
 
 When you want your notes in a project with their own history, or backed up on GitHub, [start a project](../start-a-project/).
 

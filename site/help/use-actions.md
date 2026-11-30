@@ -19,7 +19,7 @@ Open any note or folder by typing part of its name, and do anything in the app b
 
 **Result:** a note opens. A folder opens in Files, ready for the keyboard.
 
-![Actions open with gar typed, listing the Garden folder and two garden notes above the action Go to heading.](media/help-actions-search-light.png "Notes, folders and actions in one list.")
+![Actions with gar typed: the files Garden log, Compost notes and Spring planting, then Create note gar and Find gar in all notes.](media/help-actions-search-light.png "Notes, folders and actions in one list.")
 
 ## Run an action
 
@@ -54,7 +54,6 @@ Type `?` to see these in Actions.
 | `type:note` | Only one kind: note, folder, heading or command |
 | `"exact words"` | An exact phrase in the text |
 
-![Actions after typing a question mark, listing the prefixes and filters with what each finds.](media/help-actions-help-mode-light.png "Type ? for this list.")
 
 ## If something goes wrong
 

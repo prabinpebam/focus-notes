@@ -19,7 +19,7 @@ Let someone read one private note or folder, sealed so only people with the link
 
 Opening, reviewing or closing the dialog creates nothing. If this project can't share yet, the dialog says what to do instead: turn sharing on, link the project to GitHub in **Settings → Project**, or move a file on its own into a project.
 
-![The Share dialog for the folder Recipes, showing 6 notes and 1 folder with Review contents, and the expiry and ways to open below.](media/help-share-review-light.png "You see exactly what you're sharing.")
+![Share Recipes: Folder, 2 notes, 0 folders, Private, with Review contents; Include notes added later off; expires in 30 days; Link on and Access code off; Copy link and Copy share information.](media/help-share-review-light.png "You see exactly what you're sharing.")
 
 ## Choose how it opens {#ways-in}
 
@@ -30,7 +30,7 @@ Opening, reviewing or closing the dialog creates nothing. If this project can't 
 
 At least one must be on to share.
 
-![The ways to open: Link on, Access code on with a generated code, and an expiry of 30 days.](media/help-share-ways-in-light.png "Use both for a link that also needs a code.")
+![Share Recipes with Link and Access code both on, a generated code shown, and Copy link, Copy access code and Copy share information.](media/help-share-ways-in-light.png "Use both for a link that also needs a code.")
 
 ## Copy and send it {#copy}
 

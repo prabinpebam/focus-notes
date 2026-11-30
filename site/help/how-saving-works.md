@@ -31,13 +31,13 @@ In a project on GitHub, the status in the corner of the window tells you where y
 
 A change to a note's line endings only (for example after another editor opened it) doesn't count as waiting.
 
-![The status in the corner of the window reading Saved here, not backed up yet.](media/help-status-waiting-light.png "The status is small and stays out of the way.")
+![The Backup card: Backed up; No changes waiting for backup; and the Backup to GitHub button, with the Notebook project pill below.](media/help-status-backed-up-light.png "Backed up: nothing is waiting.")
 
 ## See the backup details {#details}
 
-Choose the status in the corner to open the **Backup** card. It shows the **Last backup** time and how many changes are waiting, for your private and your public notes separately. **Backup to GitHub** backs up now instead of waiting. `Ctrl+S` (**Save**) and **Save to cloud** in **Actions** do the same.
+Choose the status in the corner to open the **Backup** card. It shows the status, the **Last backup** time (or *No backup recorded in this session*) and how many changes are waiting. **Backup to GitHub** backs up now instead of waiting. `Ctrl+S` (**Save**) and **Save to cloud** in **Actions** do the same.
 
-![The Backup card: Last backup 10:42, 3 changes waiting for backup in Private notes, and the Backup to GitHub button.](media/help-backup-details-light.png "The Backup card counts what's waiting.")
+![The Backup card: Saved here, not backed up yet; No backup recorded in this session; 3 changes waiting for backup; and the Backup to GitHub button.](media/help-status-waiting-light.png "The Backup card counts what's waiting.")
 
 ## Projects on this computer only {#on-this-computer-only}
 
@@ -46,6 +46,8 @@ A project kept on this computer only is saved and has its history, but it isn't 
 ## Earlier versions {#history}
 
 Every project kept with Git keeps each version of each note. To see one, type *history* in **Actions** and choose **Note history**; choose a version, then **Restore this version** to bring it back. **Undo restoring a version** puts it back as it was.
+
+![Note history for the note Friday: 6 saved versions, newest first, with the version from November 24 shown, and Restore this version and Back to current.](media/help-history-compare-light.png "Each saved version, newest first.")
 
 ## If something goes wrong
 
