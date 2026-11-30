@@ -16,7 +16,7 @@ What to do when the status says **Couldn't back up** or **Couldn't sync**. Your 
 | You see | Go to |
 | --- | --- |
 | *Couldn't sync: you're offline.* · *Offline · will back up when you're back* | [You're offline](#offline) |
-| *Couldn't sync: GitHub didn't accept your sign-in.* | [Signed out](#signed-out) |
+| *Couldn't sync: GitHub didn't accept your sign-in.* · *Not backed up · sign in to GitHub* | [Signed out](#signed-out) |
 | *Couldn't sync: GitHub has changes that don't fit with yours. Both versions are kept.* | [Changes on GitHub don't fit](#conflict) |
 | *Couldn't sync: another program is changing this project.* | [Another program is changing it](#locked) |
 | *Couldn't save to Git: it doesn't know your name and email yet.* | [Git doesn't know your name](#identity) |
@@ -26,7 +26,6 @@ What to do when the status says **Couldn't back up** or **Couldn't sync**. Your 
 | *Focus Notes can't tell which repository this project saves to, so your notes weren't sent.* | [The repository can't be read](#unreadable-remote) |
 | *Couldn't sync. Your changes are safe on this computer.* · *Couldn't back up · Try again* · *Not synced yet* · *Couldn't save this change. What you typed is still here.* · *Couldn't save this choice. Try again or revert.* | [Something else stopped it](#other) |
 
-![The Backup card open from the status, saying Couldn't sync: GitHub didn't accept your sign-in, with 3 changes waiting for backup.](media/help-problem-backup-auth-light.png "The Backup card says why and how much is waiting.")
 
 ## You're offline {#offline}
 
@@ -36,7 +35,9 @@ Keep writing. Focus Notes backs up when you're back online, without you doing an
 
 ## Signed out {#signed-out}
 
-GitHub stopped accepting the sign-in on this computer. Open **Settings → Account** and connect again; see [Your sign-in stopped working](../cant-sign-in/#signed-out).
+GitHub stopped accepting the sign-in on this computer. Your notes stay saved here. Choose **Sign in again** on the card, or open **Settings → Account** and connect again; see [Your sign-in stopped working](../cant-sign-in/#signed-out).
+
+![The card Not backed up · sign in to GitHub, saying GitHub isn't accepting the sign-in on this computer. Your notes are saved here., for the folder C:\Users\Public\Documents\Notebook and maya-chen/notebook on GitHub, with Not now and Sign in again.](media/help-problem-backup-auth-light.png "Sign in again, and the waiting changes back up.")
 
 ## Changes on GitHub don't fit {#conflict}
 
