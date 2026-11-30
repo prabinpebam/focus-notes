@@ -24,7 +24,7 @@ describe("HLP-08: the product site's content (WP-10.1)", () => {
 
   it("the chrome links every page to the landing page, help in the docs (D-181), demo, the landing page's downloads (D-184), the latest release, privacy, the owner's app, and marks the current one", () => {
     const c = siteChrome("help/write/");
-    expect(c).toMatchObject({ home: "../../", help: "../../documentations/#help/index.md", demo: "../../demo/", download: "../../#download", privacy: "../../privacy/", app: "../../app/", notes: "../../n/", docs: "../../documentations/", source: SITE_REPOSITORY, releases: `${SITE_REPOSITORY}/releases/latest` });
+    expect(c).toMatchObject({ home: "../../", help: "../../help/", demo: "../../demo/", download: "../../#download", privacy: "../../privacy/", app: "../../app/", notes: "../../n/", docs: "../../documentations/", source: SITE_REPOSITORY, releases: `${SITE_REPOSITORY}/releases/latest` });
     expect(siteChrome("demo/")).toMatchObject({ currentDemo: true });
     expect(siteChrome("privacy/")).toMatchObject({ currentDemo: false });
     expect(helpDocsPath("fix-a-problem.md", "git-missing")).toBe("documentations/#help/fix-a-problem.md#git-missing");
@@ -39,13 +39,14 @@ describe("HLP-08: the product site's content (WP-10.1)", () => {
     expect(sitePageModel(page)).toMatchObject({ title: [{ type: "heading", attrs: { level: 1 } }] });
   });
 
-  it("HLP-01, D-174, D-176: the landing page is a hero, a few featured sections and a closing line, each within its word limit, with light desktop scenes in AVIF and WebP, and dark only behind a choice", () => {
-    const image = { scene: "spotlight-light", alt: "Spotlight" };
-    const c = { headline: "Write. Nothing else.", line: "A calm writing app.", hero: { scene: "focus-light", alt: "Focus mode" }, features: [{ id: "spotlight", eyebrow: "Spotlight", headline: "Find anything. Instantly.", line: "One keystroke away.", image }, { id: "themes", headline: "Make it yours.", line: "Light or dark.", themes: { light: [{ id: "paper", label: "Paper" }], dark: [{ id: "ink", label: "Ink" }] } }], closing: "Start writing." };
+  it("HLP-01, D-174, D-176: the landing page is a hero, a few featured sections and a closing line, each within its word limit, with desktop scenes in AVIF and WebP, each light and dark by the visitor's setting (D-437)", () => {
+    const image = { scene: "spotlight-light", dark: "spotlight-dark", alt: "Spotlight" };
+    const c = { headline: "Write. Nothing else.", line: "A calm writing app.", hero: { scene: "focus-light", dark: "focus-dark", alt: "Focus mode" }, features: [{ id: "spotlight", eyebrow: "Spotlight", headline: "Find anything. Instantly.", line: "One keystroke away.", image }, { id: "themes", headline: "Make it yours.", line: "Light or dark.", themes: { light: [{ id: "paper", label: "Paper" }], dark: [{ id: "ink", label: "Ink" }] } }], closing: "Start writing." };
     const m = landingModel(c);
     expect(m).toMatchObject({ heroAnchor: "start", headline: "Write. Nothing else.", closingAnchor: "get-focus-notes" });
     expect(m.hero).toEqual({
       src: "media/focus-light-720.webp", srcSet: "media/focus-light-720.webp 720w, media/focus-light-1440.webp 1440w", avifSet: "media/focus-light-720.avif 720w, media/focus-light-1440.avif 1440w",
+      darkSrcSet: "media/focus-dark-720.webp 720w, media/focus-dark-1440.webp 1440w", darkAvifSet: "media/focus-dark-720.avif 720w, media/focus-dark-1440.avif 1440w", tone: "dark",
       sizes: "(min-width: 1200px) 1200px, 100vw", alt: "Focus mode", width: 1440, height: 900,
     });
     expect(m.features[0]).toMatchObject({ key: "spotlight", anchor: "spotlight", hasEyebrow: true, eyebrow: "Spotlight", hasThemes: false, themes: [] });
@@ -53,5 +54,21 @@ describe("HLP-08: the product site's content (WP-10.1)", () => {
     expect(() => landingModel({ ...c, headline: "A calm place to write your notes in" })).toThrow(/headline has 8 words \(at most 6\)/);
     expect(() => landingModel({ ...c, features: Array.from({ length: 6 }, (_, i) => ({ ...c.features[0]!, id: `f${i}` })) })).toThrow(/6 featured sections \(at most 5\)/);
     expect(() => landingModel({ ...c, hero: { scene: "focus-light", alt: "" } })).toThrow(/needs a scene and alt text/);
+    expect(() => landingModel({ ...c, hero: { scene: "focus-light", alt: "Focus mode" } })).toThrow(/hero's screenshot needs a dark scene/);
+  });
+
+  it("the downloads offer the Microsoft Store only once landing.json names its app page, and link to Help's install section", () => {
+    const c = { headline: "Write.", line: "A calm writing app.", hero: { scene: "focus-light", dark: "focus-dark", alt: "Focus mode" }, features: [], closing: "Start writing." };
+    expect(landingModel(c)).toMatchObject({ hasStore: false, storeUrl: "", installHelp: "help/install-focus-notes/#install" });
+    expect(landingModel({ ...c, storeUrl: "https://apps.microsoft.com/detail/9abc" })).toMatchObject({ hasStore: true, storeUrl: "https://apps.microsoft.com/detail/9abc" });
+    expect(() => landingModel({ ...c, storeUrl: "https://apps.microsoft.com.evil.example/x" })).toThrow(/storeUrl must be an app page on https:\/\/apps\.microsoft\.com/);
+    expect(() => landingModel({ ...c, storeUrl: "http://apps.microsoft.com/detail/9abc" })).toThrow(/storeUrl/);
+    for (const bad of [
+      "https://apps.microsoft.com.evil.tld/detail/9abc", "https://appsmicrosoft.com/detail/9abc", "https://apps.microsoft.com@evil.tld/detail/9abc",
+      "https://evil.tld@apps.microsoft.com/detail/9abc", "https://apps.microsoft.com:8443/detail/9abc", "https://apps.microsoft.com/",
+      "https://apps.microsoft.com/detail/../../evil", "https://apps.microsoft.com/detail/9abc\"><script>", "javascript:alert(1)//https://apps.microsoft.com/detail/9abc",
+      "HTTPS://APPS.MICROSOFT.COM/detail/9abc", "https://apps.microsoft.com/detail/9abc#x",
+    ]) expect(() => landingModel({ ...c, storeUrl: bad }), bad).toThrow(/storeUrl/);
+    expect(landingModel({ ...c, storeUrl: "https://apps.microsoft.com/detail/9NBLGGH4R2R6?hl=en-us&gl=US" })).toMatchObject({ hasStore: true });
   });
 });

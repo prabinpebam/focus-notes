@@ -33,14 +33,17 @@ const capture = (l: Launched, name: string, opts?: { hover?: boolean }) => captu
 for (const theme of ["light", "dark"] as const) {
   test(`D-176: the hero and the theme gallery, ${theme}`, async () => {
     test.setTimeout(180_000);
-    const l = await start(theme);
-    const { page } = l;
-    // The hero never uses focus mode.
-    await fullNote(page);
-    await capture(l, `note-${theme}`);
-    await openThemes(page);
-    await capture(l, `themes-${theme}`);
-    await quit(l);
+    // The showcase's Notebook project, as in every other scene: its pill, never a folder with the runner's name.
+    const { l, page, close } = await startSharedProject({ theme, size: WINDOW });
+    try {
+      // The hero never uses focus mode.
+      await fullNote(page);
+      await capture(l, `note-${theme}`);
+      await openThemes(page);
+      await capture(l, `themes-${theme}`);
+    } finally {
+      await close();
+    }
   });
 
   // D-437: a project in use: Open's Projects cards, Files with its opened tabs and the shared and published marks,
@@ -99,8 +102,7 @@ for (const theme of ["light", "dark"] as const) {
   test(`D-437: AI rewrite, ${theme}`, async () => {
     test.setTimeout(180_000);
     const fake = await fakeRewriteModel();
-    const l = await startDemo({ size: WINDOW, theme, setup: (dirs) => writeFileSync(join(dirs.userData, DATA_FILES.ai), JSON.stringify(aiSettings(fake.endpoint))) });
-    const { page } = l;
+    const { l, page, close } = await startSharedProject({ theme, size: WINDOW, before: ({ userData }) => writeFileSync(join(userData, DATA_FILES.ai), JSON.stringify(aiSettings(fake.endpoint))) });
     try {
       await fullNote(page);
       await selectText(page, AI_REWRITE.paragraph);
@@ -108,7 +110,8 @@ for (const theme of ["light", "dark"] as const) {
       const rewrite = page.getByRole("region", { name: "Rewrite", exact: true });
       await expect(rewrite).toBeVisible();
       await rewrite.getByRole("textbox", { name: "Prompt" }).fill(AI_REWRITE.prompt);
-      await toTop(page);
+      // The prompt in view under its paragraph: scrolling the note to its top would hide the panel behind its return pill.
+      await rewrite.scrollIntoViewIfNeeded();
       await capture(l, `ai-prompt-${theme}`);
       await rewrite.getByRole("button", { name: "Generate" }).click();
       const editor = page.getByRole("textbox", { name: "Note" });
@@ -120,7 +123,7 @@ for (const theme of ["light", "dark"] as const) {
       fake.release();
       await expect(editor).toContainText(AI_REWRITE.answer.join(""), { timeout: 30_000 });
     } finally {
-      await quit(l);
+      await close();
       await fake.close();
     }
   });

@@ -170,6 +170,8 @@ Every command accepts `--json` (stable, schema-documented output) and `--project
 - **Exit codes:** 0 done; 1 error (`appRunning`, `notFound`, `noRepository`, `failed`, a usage mistake); 2 conflict (`changed`, `exists`); 3 not permitted (`outsideNotes`, `invalidPath`, `link`, `sharing`, `never`, and the other refusals).
 - **The project** is `--project <folder>`, else the one the app last opened (from its data folder, or `--data <folder>`). The compatibility spelling `--workspace` remains accepted but is not shown in help.
 
+If installing fails, Settings → Agents says so and offers it again. A terminal opened before the install doesn't see `focus-notes` on its `PATH`; open a new one. These notes replaced Help's *Use the command-line tool* and *Open notes with focus-notes:// links* (D-442), so Help doesn't link here.
+
 ## Deep links
 
 The desktop app registers `focus-notes://`:

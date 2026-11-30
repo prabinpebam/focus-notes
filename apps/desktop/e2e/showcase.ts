@@ -175,6 +175,19 @@ export const FIRST_LIGHT = [
 /** A calm illustration (generated, nobody's photo) for the pictures and publishing scenes. */
 export const HILLS = join(import.meta.dirname, "store-hills.jpg");
 
+/**
+ * Note history: the essay draft's earlier versions, oldest first, each committed `daysAgo` before the run at 09:30,
+ * before the note as it is now (`Journal/Friday.md` in DEMO_NOTES), so Note history lists six versions.
+ */
+export const HISTORY_NOTE = "Journal/Friday.md";
+export const NOTE_VERSIONS: readonly { daysAgo: number; text: string }[] = [
+  { daysAgo: 12, text: "# Friday\n\nStarted the essay.\n" },
+  { daysAgo: 9, text: "# Friday\n\nStarted the essay. Three pages, mostly notes.\n" },
+  { daysAgo: 6, text: "# Friday\n\nThe essay draft is nearly there. The second paragraph still drags.\n" },
+  { daysAgo: 4, text: "# Friday\n\nFinished the essay draft. The second paragraph still drags.\n" },
+  { daysAgo: 2, text: "# Friday\n\nFinished the essay draft. Read it aloud twice.\n" },
+];
+
 export type ShowcaseProject = { name: string; accent: string; logo: string; notes: Record<string, string>; github?: string };
 
 /**

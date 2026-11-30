@@ -8,9 +8,9 @@ Each is written once per width, 1440 (the window's real size) and 720, as AVIF (
 no chroma subsampling, so the focus-mode fades keep smooth gradients) and as WebP (quality 94) for
 browsers without AVIF, both with alpha. Quality wins over size.
 
-    python tools/site/scenes.py [--captures test-results/site-capture] [--out site/media]
+    python tools/site/scenes.py [--captures test-results/site-capture] [--out site/media] [--only website-light,website-dark]
 
-Only the scenes site/landing.json shows are written.
+Only the scenes site/landing.json shows are written, or with --only, just the named scenes.
 """
 import argparse
 import json
@@ -32,7 +32,8 @@ def window_only(capture: Image.Image) -> Image.Image:
     alpha = np.asarray(rgba)[..., 3]
     # The margin is the same on every side: where the opaque body starts across the middle row, past the
     # window's hairline edge (the page's shadow draws the edge instead).
-    m = int(np.nonzero(alpha[alpha.shape[0] // 2] == 255)[0].min()) + 1
+    # A web page's capture (apps/web/e2e/website-catalog.spec.ts) has no margin: the whole frame is the window.
+    m = 0 if alpha.min() == 255 else int(np.nonzero(alpha[alpha.shape[0] // 2] == 255)[0].min()) + 1
     box = (m, m, rgba.width - m, rgba.height - m)
     win = rgba.crop(box)
     w, h = win.size
@@ -59,13 +60,14 @@ def save(img: Image.Image, out: Path, name: str) -> dict:
 
 
 def scenes(landing: dict) -> set:
-    names = {landing["hero"]["scene"]}
+    names = {landing["hero"]["scene"], landing["hero"].get("dark")}
     for f in landing["features"]:
         if f.get("image"):
-            names.add(f["image"]["scene"])
+            names.update((f["image"]["scene"], f["image"].get("dark")))
         for mode in ("light", "dark"):
             for t in f.get("themes", {}).get(mode, []):
                 names.add(f"theme-{t['id']}")
+    names.discard(None)
     return names
 
 
@@ -73,11 +75,12 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--captures", default=str(ROOT / "test-results" / "site-capture"))
     p.add_argument("--out", default=str(ROOT / "site" / "media"))
+    p.add_argument("--only", default="")
     a = p.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (ROOT / "test-results" / "site-scenes").mkdir(parents=True, exist_ok=True)
-    wanted = scenes(json.loads((ROOT / "site" / "landing.json").read_text(encoding="utf-8-sig")))
+    wanted = set(filter(None, a.only.split(","))) or scenes(json.loads((ROOT / "site" / "landing.json").read_text(encoding="utf-8-sig")))
     report = {}
     for name in sorted(wanted):
         capture = Path(a.captures) / f"{name}.png"

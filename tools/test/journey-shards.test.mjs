@@ -13,10 +13,10 @@ const run = promisify(execFile);
 const desktop = join(root, "apps", "desktop");
 
 describe("duration-aware whole-file journey shards", () => {
-  it("assigns measured, zero-cost and unknown specs exactly once to four balanced bins", () => {
+  it("assigns measured, zero-cost and unknown specs exactly once to eight balanced bins", () => {
     const files = ["heavy.spec.ts", "a.spec.ts", "b.spec.ts", "unknown.spec.ts", "skipped.spec.ts"];
     const bins = partitionSpecs(files, { "heavy.spec.ts": 120, "a.spec.ts": 60, "b.spec.ts": 60, "skipped.spec.ts": 0 });
-    expect(bins).toHaveLength(4);
+    expect(bins).toHaveLength(8);
     expect(() => verifyCoverage(files, bins)).not.toThrow();
     expect(bins.find(bin => bin.files.includes("unknown.spec.ts")).seconds).toBe(60);
     expect(bins.flatMap(bin => bin.files)).toContain("skipped.spec.ts");
@@ -55,10 +55,10 @@ describe("duration-aware whole-file journey shards", () => {
     expect(filter.test("/repo/e2e/folder/a+b.spec.ts-extra")).toBe(false);
   });
 
-  it("requires one of four shards or a check and rejects option injection", () => {
-    expect(parseArgs(["--shard=4/4"])).toEqual({ shard: 4, check: false });
+  it("requires one of eight shards or a check and rejects option injection", () => {
+    expect(parseArgs(["--shard=8/8"])).toEqual({ shard: 8, check: false });
     expect(parseArgs(["--check"])).toEqual({ check: true });
-    for (const args of [[], ["--shard=0/4"], ["--shard=1/5"], ["--shard=1/4", "--workers=2"], ["--check", "--shard=1/4"]]) expect(() => parseArgs(args)).toThrow(/Usage/);
+    for (const args of [[], ["--shard=0/8"], ["--shard=9/8"], ["--shard=1/4"], ["--shard=1/8", "--workers=2"], ["--check", "--shard=1/8"]]) expect(() => parseArgs(args)).toThrow(/Usage/);
   });
 
   // Each `playwright --list` is a separate process that loads and transpiles the spec files it selects (about 5 s
@@ -83,13 +83,13 @@ describe("duration-aware whole-file journey shards", () => {
     expect(all.config.projects.every(project => project.retries === 0)).toBe(true);
   });
 
-  it("keeps the workflow at four isolated VMs and calls the checked runner", () => {
+  it("keeps the workflow at eight isolated VMs and calls the checked runner", () => {
     const workflow = yaml.load(readFileSync(join(root, ".github", "workflows", "ci.yml"), "utf8"));
     const job = workflow.jobs["journeys-windows"];
-    expect(job.strategy.matrix.shard).toEqual([1, 2, 3, 4]);
+    expect(job.strategy.matrix.shard).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     const step = job.steps.find(step => step.name?.startsWith("Journey tests (shard"));
     expect(step["working-directory"]).toBe("apps/desktop");
-    expect(step.run).toBe("node ../../tools/ci/run-journey-shard.mjs --shard=${{ matrix.shard }}/4");
+    expect(step.run).toBe("node ../../tools/ci/run-journey-shard.mjs --shard=${{ matrix.shard }}/8");
     expect(workflow.jobs.changes.steps.find(step => step.id === "diff").run).toContain("tools/(release|bench|dev|ci)/");
   });
 });

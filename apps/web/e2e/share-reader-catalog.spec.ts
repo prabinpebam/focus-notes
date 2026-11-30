@@ -12,6 +12,8 @@ import { publish } from "../../../packages/seal/src/publish.ts";
 import { randomBytes, toB64url } from "../../../packages/seal/src/format.ts";
 
 test.skip(process.env.FOCUS_NOTES_CAPTURE_SHARE !== "1", "Share catalogue captures only");
+// Help's pictures are drawn at twice the scale (FOCUS_NOTES_SHARE_SCALE=2, D-441).
+test.use({ deviceScaleFactor: Number(process.env.FOCUS_NOTES_SHARE_SCALE ?? 1) });
 const OUT = process.env.FOCUS_NOTES_SHARE_OUT ?? join(import.meta.dirname, "..", "..", "..", "test-results", "review", "share-catalog");
 const TYPES: Record<string, string> = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".woff": "font/woff", ".json": "application/json", ".svg": "image/svg+xml" };
 const PASSCODE = "orbit maple quiet river";

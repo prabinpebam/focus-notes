@@ -10,7 +10,7 @@
   "privacyPolicyUrl": "https://prabinpebam.github.io/focus-notes/privacy/",
   "supportUrl": "https://github.com/prabinpebam/focus-notes/issues",
   "copyright": "© 2026 Prabin Pebam. Focus Notes' own code is under the MIT License; the Microsoft DirectX files it includes are under Microsoft's terms.",
-  "siteOnly": ["Pick a swatch to see one."],
+  "siteOnly": ["Pick a swatch."],
   "about": [
     "Every note is a Markdown file in a project folder you choose, with its own history. Keep a project on this computer only, or sign in with your own GitHub account and Focus Notes backs it up to your own private repository.",
     "Rewrite selected words with a prompt or a preset. Connect an AI app you already run, an online service with your own API key, or GitHub Copilot, if you already use it in your terminal. Choose your default connection in Settings. Focus Notes does not install or run AI models; cloud services have their own terms and charges.",
@@ -22,7 +22,7 @@
     "Find in all notes: search the text of every note in a project, with the same options as find in one note.",
     "Pictures in your notes: paste, drop or insert images, crop and rotate them, and add descriptions and captions.",
     "Open a Markdown or plain text file on its own; a .txt file stays plain text when you save it.",
-    "Private notes stay in your own private repository; share a sealed copy with only the people you choose.",
+    "Private notes stay in your own private repository; nothing private becomes public unless you publish or share it.",
     "A command-line tool and an MCP server, so the agents you allow can read and write notes, each change kept and undoable.",
     "Rewrite selected words with a prompt or preset; stop restores your original text, and a finished rewrite is undoable in one step.",
     "Choose your default AI connection in Settings and check its service, model and locality before generating. GitHub Copilot uses the cloud.",

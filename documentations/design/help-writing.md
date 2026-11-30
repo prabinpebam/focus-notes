@@ -18,7 +18,7 @@ How every article in the Focus Notes help centre and every line on the product s
 - **Name things as the app does,** with its exact labels in bold: **Save to cloud**, **Make public**, **Try again**. Keys use the key style: <kbd>Ctrl</kbd>+<kbd>K</kbd>, and the macOS keys alongside.
 - **Say what Focus Notes does with people's data, exactly.** "Your private notes stay in your own private repository, and only sealed copies are published," never "your data is safe." Use *sealed* for private notes everywhere, not a mix of *encrypted*, *locked* and *protected*.
 - **Be honest about limits.** If something isn't possible, say so and say what to do instead, as the app's [unsupported boundaries](../product/spec/scenarios.md#unsupported-boundaries) do.
-- **Don't market inside help.** Help articles explain and instruct. The landing page shows: it's visual first, with a headline of a few words and one line per section, about 120 words in all (D-174). Anything that needs a sentence of explanation belongs in a help article. The landing page may only claim what the release does.
+- **Don't market inside help.** Help articles explain and instruct. The landing page shows: it's visual first, with a headline of a few words and one line per section, about 140 words in all (D-174, D-434). Anything that needs a sentence of explanation belongs in a help article. The landing page may only claim what the release does.
 
 ## Plain words
 
@@ -93,7 +93,7 @@ Each template's parts appear in this order. An article never mixes two types; it
 
 | Part | Rule |
 | --- | --- |
-| **ID and address** | A stable ID (`connect-github`) and a page in the Slate docs' Help section (`documentations/help/`, D-181), registered in the docs' manifest. The ID never changes. If the title or category does, the old address redirects (HLP-03). |
+| **ID and address** | A stable ID (`connect-github`), its file `site/help/<id>.md` and its address `/help/<id>/` on the product site (D-442). The ID never changes. If the title or category does, the old address redirects (HLP-03). |
 | **Front matter** | `id`, `title`, `type`, `category`, `appliesTo`, `updated`, `release`, `summary`, `synonyms` (for search), `related`. |
 | **Headings** | Sentence case, in order with no skipped levels, each one making sense alone. Sections other features link to have stable anchors. |
 | **Steps** | Numbered, one action each, the verb first, and the expected result stated. Notes go after the step, never inside it. |

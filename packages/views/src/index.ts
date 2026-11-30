@@ -14,6 +14,7 @@ import shareItem from "../views/shareItem.view.json" with { type: "json" };
 import sitePreview from "../views/sitePreview.view.json" with { type: "json" };
 import siteLanding from "../views/siteLanding.view.json" with { type: "json" };
 import sitePage from "../views/sitePage.view.json" with { type: "json" };
+import siteHelp from "../views/siteHelp.view.json" with { type: "json" };
 import { pages, messages } from "./pages.ts";
 import { mocks, mockData } from "../mocks/index.ts";
 import { shareMocks } from "../mocks/share/index.ts";
@@ -38,7 +39,7 @@ import { compose } from "./compose.ts";
 export const views: Record<string, unknown> = { canvas: compose(canvas), settings: compose(settings), theme, history, feedback, panelFailure, rewrite, newNote, shareItem: compose(shareItem), sitePreview: compose(sitePreview), projects: compose(projects), projectNew, projectIntro, localImport };
 export { pages, messages };
 /** The product site's pages (IA-VIEW-SITE, WP-10.1; help is in the Slate docs, D-181), rendered at build time by the site's renderer. */
-export const sitePages: Record<string, unknown> = { siteLanding, sitePage };
+export const sitePages: Record<string, unknown> = { siteLanding, sitePage, siteHelp };
 export const fragments: Record<string, unknown> = {};
 /**
  * UX mocks awaiting the owner's review (strict design): clickable flows on fake data, shown only in the

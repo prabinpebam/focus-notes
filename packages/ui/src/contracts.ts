@@ -79,6 +79,7 @@ import { contract as SitePage } from "./layouts/SitePage/contract.ts";
 import { contract as SiteSection } from "./layouts/SiteSection/contract.ts";
 import { contract as SiteText } from "./primitives/SiteText/contract.ts";
 import { contract as SiteFigure } from "./primitives/SiteFigure/contract.ts";
+import { contract as SiteBadge } from "./primitives/SiteBadge/contract.ts";
 import { contract as SiteGrid } from "./layouts/SiteGrid/contract.ts";
 import { contract as SiteThemeShowcase } from "./primitives/SiteThemeShowcase/contract.ts";
 import { contract as ProjectMark } from "./primitives/ProjectMark/contract.ts";
@@ -96,7 +97,7 @@ export const contractsByType = {
   SecureKeyField,
   OpenItem, ImageCrop,
   ToolbarComposer,
-  Text, Heading, Icon, Button, IconButton, Tooltip, SignalDot, TriggerButton, Divider, PopoverPanel, MenuButton, Shortcut, SearchField, SegmentedControl, DialogPanel, Spinner, CommitMark, Skeleton, LiveRegion, Toast, ResultList, Tabs, MorphPanel, TextField, PillButton, FileTree, VersionPane, WindowControls, ThemeGallery, Slider, ColorField, AppMark, StepMark, ItemCard, SaveState, StepDots, StatusRow, CodeBlock, VersionCompare, StrengthMeter, Switch, ProgressBar, DatePicker, ProjectMark, ImageFrame, FontChoice, ProjectPill, PickerButton, ScanRadar, OpenedFiles, SiteLink, SiteText, SiteFigure, SiteThemeShowcase,
+  Text, Heading, Icon, Button, IconButton, Tooltip, SignalDot, TriggerButton, Divider, PopoverPanel, MenuButton, Shortcut, SearchField, SegmentedControl, DialogPanel, Spinner, CommitMark, Skeleton, LiveRegion, Toast, ResultList, Tabs, MorphPanel, TextField, PillButton, FileTree, VersionPane, WindowControls, ThemeGallery, Slider, ColorField, AppMark, StepMark, ItemCard, SaveState, StepDots, StatusRow, CodeBlock, VersionCompare, StrengthMeter, Switch, ProgressBar, DatePicker, ProjectMark, ImageFrame, FontChoice, ProjectPill, PickerButton, ScanRadar, OpenedFiles, SiteLink, SiteText, SiteFigure, SiteBadge, SiteThemeShowcase,
   Stack, Section, IconLayout, Inline, Columns, Surface, Layer, Center, AppRoot, ToolbarRow, Field, Positioner, Sheet, ProjectScope, ReaderPage, PrintPage, SitePage, SiteSection, SiteGrid,
   EditorSurface, TableControls, BlockHandle, WindowFrame, TextMenu,
   Trigger, Toolbar, Dialog,

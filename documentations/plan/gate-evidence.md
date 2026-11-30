@@ -5,6 +5,70 @@ The evidence for each stage gate before 1.0, in the order the stages close (M0, 
 > [!NOTE]
 > **TL;DR.** All 150 requirements in these six stages are named by at least one automated test (`pnpm trace` lists none untraced), and on 2026-10-15 every one of them has a test that passed on Windows in CI run 38639327074 on `be2f820` (now `main`): repository checks, typecheck, 1,054 unit tests, the bench (`pnpm bench --check`), 147 desktop journeys (5 skipped, all macOS-only or packaged) and 27 web journeys. Every demo script is automated and passed there. Even so, none of the 31 *verifying* work packages in M1, MW, M3, M2, and M4 can move to *done* yet, because rows of the [work package definition of done](definition-of-done.md#work-package-definition-of-done) have no evidence: for all of them, recorded review approvals, a dependency audit, and a nightly build that installs and starts on Windows; for the 24 with surfaces, approved visual baselines and the light and dark screenshot review; and for eight, open high CodeQL findings. No gate can pass until these are closed and the owner runs each demo on a clean Windows 11 machine, confirms the proposed decisions, and accepts it.
 
+## Journey shard time and today's three flakes, 30 November
+
+The journey shards in today's CI runs took 17–27 min, against the 5–8 min AGENTS.md calls usual. Runs: [46393563288](https://github.com/prabinpebam/focus-notes/actions/runs/46393563288), [46398670593](https://github.com/prabinpebam/focus-notes/actions/runs/46398670593) and [46408825466](https://github.com/prabinpebam/focus-notes/actions/runs/46408825466), all on `wp-landing-30nov`. Job and step timings come from the Actions API, and per-test durations from each shard's list-reporter log.
+
+- **Today isn't a regression; the suite doubled.** The run picked as a baseline, 46393563288, was just as slow (shards 19, 22, 22 and 26 min). The first green run of each day shows shards climbing steadily:
+
+  | Date | Shards (min) |
+  | --- | --- |
+  | 15–21 October | 4–14 |
+  | 1 November | 6, 10, 11, 13 ([41339435571](https://github.com/prabinpebam/focus-notes/actions/runs/41339435571)) |
+  | 5 November | 11, 12, 17, 19 |
+  | 22 November | 15, 18, 20, 21 |
+  | 25–30 November | 19–27 |
+
+  The 5–8 min figure dates from October.
+- **The time is the tests themselves.** Setup, install and build take under a minute each. The `Journey tests` step is the whole job.
+
+  | Run | Journeys | Shard-minutes | Seconds per test |
+  | --- | --- | --- | --- |
+  | 1 November, 41339435571 | 318 | 36 | 6.8 |
+  | 30 November, 46398670593 | 644 | 84 | 7.8 |
+
+  So about 85% of the growth is test count and about 15% is per-test time. The playwright config is `workers: 1` per shard and `retries: 0`.
+- **No one spec dominates.** Shard-minutes went to many new specs:
+
+  | Spec | Tests | Minutes |
+  | --- | --- | --- |
+  | `ui-states` | 41 | 5.6 |
+  | `actions-outcomes` | 42 | 3.9 |
+  | `m3-settings` | 11 | 2.8 (0.9 on 1 November) |
+  | `fre-catalog` | 15 | 2.2 |
+  | `missing-folder` | 12 | 1.8 |
+  | `m3-conflicts` | 11 | 1.7 |
+  | `vq-flows` | 16 | 1.6 |
+  | `review-feedback` | 12 | 1.6 |
+
+  Shard balance is uneven too: shard 1 ran 195 tests in 25.0 min, shard 3 ran 156 in 17.7 min.
+- **The three flakes have three causes, not one.** None is a generic timeout from a slower runner; the runner's per-test speed has hardly changed since late November.
+
+  | Flake | Run, attempt 1 | What happened | Cause |
+  | --- | --- | --- | --- |
+  | QLT-03 `fault-injection.spec.ts:35` | 46398670593, shard 3 | `round 2 (seed 438369): lost 1034 ms of typing`, over the 1000 ms `LOSS_BUDGET_MS` | A wall-clock threshold with no margin: 34 ms over on a shared runner |
+  | FIL-12 `m3-conflicts.spec.ts:56` | 46408825466, shard 3 | *Browse files* not visible within the default 5 s `expect` | The step before it waits 15 s for the Recently deleted listing; the footer button right after it gets only the default 5 s |
+  | `ui-states.spec.ts:155` (a crashed native panel) | 46408825466, shard 1 | `electronApplication.evaluate: Resulting promise was garbage collected` at line 199 | The Electron inspector dropping a call's answer. `quit()` in `helpers.ts` already retries around this, but a bare `l.app.evaluate` doesn't |
+
+  All three passed on attempt 2.
+- **Proposed fixes, made below:**
+  1. CI time:
+     - Raise the journey matrix from 4 to 8 shards. Wall time roughly halves; the runner minutes stay the same.
+     - Shard by file weight rather than count, to even out shard 1.
+     - Update AGENTS.md's *usual* to the current 17–27 min, so the more-than-twice rule flags against today's baseline.
+  2. QLT-03: give the loss budget a margin measured as a proportion of the save cadence, or count lost characters instead of wall-clock milliseconds.
+  3. FIL-12: wait as long for *Browse files* as for the listing it follows (15 s).
+  4. The crashed native panel: route `l.app.evaluate` in that spec through the same retry `quit()` uses for "promise was collected".
+
+- **The fixes, on `fix-ci-shards-30nov` (`3abafafe`).** Exact-head CI [46415990344](https://github.com/prabinpebam/focus-notes/actions/runs/46415990344) was green on attempt 1.
+  1. **Eight shards.** The journey matrix runs 8 shards instead of 4, still one worker each. The existing file-weight packing (`tools/ci/run-journey-shard.mjs`) now reads durations refreshed from run 46398670593: each spec file's log time, launches included, 136 files and none unknown (39 were unknown before, at a guessed 60 s). The preview publisher's gate now expects at least 9 Windows jobs.
+     - Shards took 10.4–15.0 min (the tests themselves 8.9–12.9 min), against 19–27 min on four shards.
+     - The whole run took about 15 min of wall time instead of 25–27, for the same total runner minutes plus four more setups of about 2 min each.
+     - AGENTS.md's usual figure is now 10–15 min.
+  2. **QLT-03.** Each character's loss clock starts once its key has been delivered to the editor, not before the harness sends it. The 1000 ms budget, and what it protects, are unchanged: it no longer counts the harness's own input round trip on a busy runner as lost typing. This applies to every `typeTimed` user (crash-recovery, m2-recovery, m2-demo, fault-injection). Locally: worst 126 ms, p50 90 ms.
+  3. **FIL-12.** *Browse files* gets the 15 s of the listing it opens with.
+  4. **The crashed native panel.** Its window count goes through `retryCollected()`, the inspector retry `launch()` already used for the main process's PID, now one helper in `helpers.ts`. `quit()` keeps its own handling, since closing has an effect.
+
 ## 1.1.0 release candidate `15de3928`, 28 November
 
 `main` fast-forwarded (non-force) `90e52fb3..15de3928` on Coordinator12's go. The release-candidate gates, each on this head unless stated:

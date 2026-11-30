@@ -6,7 +6,7 @@
  * and an in-memory clipboard.
  */
 import { expect, type Page } from "@playwright/test";
-import { existsSync, mkdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { DATA_FILES } from "../../../packages/core/src/inventory.ts";
@@ -18,7 +18,7 @@ import { configure, configureSharing, git, write } from "./instance.ts";
 import { repoRoot } from "./github-world.ts";
 import { scheme, mod } from "./surfaces.ts";
 import type { Size } from "./scene-capture.ts";
-import { DELETED_NOTES, DEMO_PICTURES, OTHER_PROJECTS, PUBLISHED, SCENE_ACCOUNT as ACCOUNT, SCENE_NOTES, SCENE_PROJECT, SCENE_SITE, SHARED } from "./showcase.ts";
+import { DELETED_NOTES, DEMO_PICTURES, HISTORY_NOTE, NOTE_VERSIONS, OTHER_PROJECTS, PUBLISHED, SCENE_ACCOUNT as ACCOUNT, SHOWCASE_ACCOUNT, SCENE_NOTES, SCENE_PROJECT, SCENE_SITE, SHARED } from "./showcase.ts";
 
 export { PUBLISHED, SCENE_PROJECT, SHARED };
 
@@ -26,7 +26,22 @@ export { PUBLISHED, SCENE_PROJECT, SHARED };
 const COMPACT_LEAVES_OUT = /^(Projects|Recipes)\//;
 
 /** `privateRemote` is the private notes' bare remote: move it away for the offline problem (PROBLEMS in showcase.ts). */
-export type SharedProject = { l: Launched; page: Page; close: () => Promise<void>; privateRemote: string };
+export type SharedProject = { l: Launched; page: Page; close: () => Promise<void>; privateRemote: string; root: string; priv: string };
+
+/** Commits as the showcase's person (Note history names who saved each version). */
+const person = (dir: string) => { git(dir, "config", "user.name", SHOWCASE_ACCOUNT.name); git(dir, "config", "user.email", `${SHOWCASE_ACCOUNT.login}@users.noreply.github.com`); };
+/** Runs `fn` with Git's author and committer dates at `when`, so a commit's time reads the same every run. */
+function dated<T>(when: Date, fn: () => T): T {
+  process.env.GIT_AUTHOR_DATE = process.env.GIT_COMMITTER_DATE = when.toISOString();
+  try { return fn(); } finally { delete process.env.GIT_AUTHOR_DATE; delete process.env.GIT_COMMITTER_DATE; }
+}
+/** `days` before today at `hours`:`minutes`, local time. */
+function daysAgo(days: number, hours: number, minutes = 0) {
+  const when = new Date();
+  when.setDate(when.getDate() - days);
+  when.setHours(hours, minutes, 0, 0);
+  return when;
+}
 
 /**
  * Where the project folders go: FOCUS_NOTES_SCENE_ROOT when set (a plain folder such as C:\Users\Public\Documents,
@@ -67,9 +82,11 @@ function otherProjects(dirs: { docs: string; userData: string }, root: string) {
  * `private/` as a submodule, each a local bare remote behind FakeGitHub), so PUBLISHED sits under Public with its
  * globe and SHARED under Private, shared by link and access code (made the way the app makes it). `size` is the
  * window's outer bounds; `args` go to Electron; `compact` leaves two folders out, so a small window's Files shows
- * Opened files, Private and Public without scrolling; `deleted` adds DELETED_NOTES to Recently deleted.
+ * Opened files, Private and Public without scrolling; `deleted` adds DELETED_NOTES to Recently deleted. `before` runs
+ * once the project is made and pushed, before the app starts: where a scene sets up its state (changes waiting, a lock).
+ * HISTORY_NOTE always has NOTE_VERSIONS behind it, for Note history.
  */
-export async function startSharedProject(opts: { theme: "light" | "dark"; size: Size; args?: string[]; first?: string; compact?: boolean; deleted?: boolean }): Promise<SharedProject> {
+export async function startSharedProject(opts: { theme: "light" | "dark"; size: Size; args?: string[]; first?: string; compact?: boolean; deleted?: boolean; before?: (p: { root: string; priv: string; userData: string }) => void }): Promise<SharedProject> {
   const temp = tempDirs();
   const parent = process.env.FOCUS_NOTES_SCENE_ROOT || temp.docs;
   const removeFolders = fixtureFolders(parent, [SCENE_PROJECT.name, ...OTHER_PROJECTS.map((p) => p.name)]);
@@ -86,6 +103,15 @@ export async function startSharedProject(opts: { theme: "light" | "dark"; size: 
   for (const [path, make] of Object.entries(DEMO_PICTURES)) if (!opts.compact || !COMPACT_LEAVES_OUT.test(path)) { mkdirSync(join(seed, "notes", ...path.split("/"), ".."), { recursive: true }); writeFileSync(join(seed, "notes", ...path.split("/")), make()); }
   git(seed, "init", "-q", "-b", "main");
   configure(seed);
+  person(seed);
+  const history = join(seed, "notes", ...HISTORY_NOTE.split("/"));
+  const now = readFileSync(history, "utf8");
+  for (const v of NOTE_VERSIONS) {
+    write(history, v.text);
+    git(seed, "add", "-A", "--", `notes/${HISTORY_NOTE}`);
+    dated(daysAgo(v.daysAgo, 9, 30), () => git(seed, "commit", "-qm", `Update notes/${HISTORY_NOTE}`));
+  }
+  write(history, now);
   git(seed, "add", "-A");
   git(seed, "commit", "-qm", "Start");
   if (opts.deleted) {
@@ -94,19 +120,19 @@ export async function startSharedProject(opts: { theme: "light" | "dark"; size: 
     git(seed, "commit", "-qm", "Add drafts");
     git(seed, "rm", "-q", "-r", ...Object.keys(DELETED_NOTES).map((path) => `notes/${path}`));
     // Deleted yesterday at 16:20, so Recently deleted reads the same every run (inside its 30 days).
-    const when = new Date(); when.setDate(when.getDate() - 1); when.setHours(16, 20, 0, 0);
-    process.env.GIT_AUTHOR_DATE = process.env.GIT_COMMITTER_DATE = when.toISOString();
-    try { git(seed, "commit", "-qm", "Delete drafts"); } finally { delete process.env.GIT_AUTHOR_DATE; delete process.env.GIT_COMMITTER_DATE; }
+    dated(daysAgo(1, 16, 20), () => git(seed, "commit", "-qm", "Delete drafts"));
   }
   git(seed, ...insteadOf, "push", "-q", url("notebook-private"), "main");
   git(root, "init", "-q", "-b", "main");
   configure(root);
+  person(root);
   for (const repo of ["notebook", "notebook-private"]) git(root, "config", `url.${bare(repo)}.insteadOf`, url(repo));
   git(root, "remote", "add", "origin", url("notebook"));
   write(join(root, ".focus-notes", "workspace.json"), '{"formatVersion":1}\n');
   for (const [path, text] of Object.entries(SCENE_NOTES.public)) write(join(root, "notes", ...path.split("/")), text);
   git(root, ...insteadOf, "submodule", "add", "-q", "-b", "main", url("notebook-private"), "private");
   configure(priv);
+  person(priv);
   for (const repo of ["notebook", "notebook-private"]) git(priv, "config", `url.${bare(repo)}.insteadOf`, url(repo));
   git(priv, "checkout", "-q", "main");
   await configureSharing(dirs, SCENE_SITE);
@@ -131,6 +157,7 @@ export async function startSharedProject(opts: { theme: "light" | "dark"; size: 
   }));
   write(join(dirs.userData, "window.json"), JSON.stringify({ version: 1, bounds: { x: 40, y: 40, width: opts.size.width, height: opts.size.height } }));
   otherProjects(dirs, parent);
+  opts.before?.({ root, priv, userData: dirs.userData });
   const github = new FakeGitHub("focus-notes-local-candidate");
   github.add({ owner: ACCOUNT, name: "notebook", files: [".focus-notes/workspace.json", `notes/${PUBLISHED}.md`, ".github/workflows/pages.yml"] });
   github.add({ owner: ACCOUNT, name: "notebook-private", private: true, files: ["notes/Reading list.md"] });
@@ -168,7 +195,7 @@ export async function startSharedProject(opts: { theme: "light" | "dark"; size: 
     await expect(publishedRow(page).locator('[data-badge="published"]')).toBeVisible({ timeout: 15_000 });
     await expectNoGlobeUnderPrivate(page);
     await page.keyboard.press("Escape");
-    return { l, page, close, privateRemote: bare("notebook-private") };
+    return { l, page, close, privateRemote: bare("notebook-private"), root, priv };
   } catch (error) {
     await close();
     throw error;

@@ -9,7 +9,7 @@
 The design system's components: what each one is for, its variants and key props, the accessibility pattern it implements, and which views and IA components use it. Every row says whether the component is **implemented** (a registered contract a view can name), **composed** (built from implemented parts in a view document, or drawn inside another implemented component), or **planned** (no contract yet, so no view can use it). Views are assembled only from implemented components.
 
 > [!NOTE]
-> **TL;DR.** **88 registered contracts**: **58 primitives** (Text, Icon, Button, TextField, SearchField, Slider, FileTree, WindowControls, and so on), **5 host components** that wrap imperative DOM (EditorSurface, TableControls, BlockHandle, WindowFrame, TextMenu), **20 layouts** (AppRoot, Stack, Section, IconLayout, Inline, Columns, Surface, Layer, Positioner, Sheet, and so on), **1 block component** (NoteContent, which renders a note's blocks on published pages and on paper), and **4 compound components** (Trigger, Toolbar, Dialog, SecureKeyField). The [implemented inventory](#inventory) is generated from those contracts and checked by `pnpm check`, so its names and counts can't drift (D-200). The guidance tables below also keep composed entries (Spotlight, the find bar, the formatting toolbar and other surfaces built in the canvas view document) and planned entries (Checkbox, Select, VirtualList, and others), each marked. The view schema is generated from the contracts (DSY-05).
+> **TL;DR.** **89 registered contracts**: **59 primitives** (Text, Icon, Button, TextField, SearchField, Slider, FileTree, WindowControls, and so on), **5 host components** that wrap imperative DOM (EditorSurface, TableControls, BlockHandle, WindowFrame, TextMenu), **20 layouts** (AppRoot, Stack, Section, IconLayout, Inline, Columns, Surface, Layer, Positioner, Sheet, and so on), **1 block component** (NoteContent, which renders a note's blocks on published pages and on paper), and **4 compound components** (Trigger, Toolbar, Dialog, SecureKeyField). The [implemented inventory](#inventory) is generated from those contracts and checked by `pnpm check`, so its names and counts can't drift (D-200). The guidance tables below also keep composed entries (Spotlight, the find bar, the formatting toolbar and other surfaces built in the canvas view document) and planned entries (Checkbox, Select, VirtualList, and others), each marked. The view schema is generated from the contracts (DSY-05).
 
 <h2 id="button-geometry" data-reader-personas="design engineering">Button geometry</h2>
 
@@ -58,7 +58,7 @@ A declared state is covered by a fixture, reached by a named journey, or listed 
 
 <!-- generated:component-inventory: node tools/component-inventory.mjs; do not edit by hand -->
 
-**88 registered contracts:** 58 primitives, 5 host components, 20 layouts, 1 block component, 4 compound components.
+**89 registered contracts:** 59 primitives, 5 host components, 20 layouts, 1 block component, 4 compound components.
 
 | Component | Tier | Declared states | Fixtures | States listed as gaps |
 | --- | --- | --- | ---: | --- |
@@ -119,6 +119,7 @@ A declared state is covered by a fixture, reached by a named journey, or listed 
 | SiteLink | primitive | `rest`, `hover`, `focus` | 6 | `hover`, `focus` |
 | SiteText | primitive | `rest` | 10 | None |
 | SiteFigure | primitive | `rest` | 3 | None |
+| SiteBadge | primitive | `rest`, `focus` | 2 | `focus` |
 | SiteThemeShowcase | primitive | `light`, `dark`, `focus` | 1 | `dark`, `focus` |
 | EditorSurface | host component | `empty`, `editing`, `readOnly` | 1 | `readOnly` |
 | TableControls | host component | `hidden`, `hover`, `handleHover`, `menuOpen`, `insertPoint`, `dragging`, `resizing`, `rangeSelected` | 0 | `hidden`, `handleHover` |
@@ -402,6 +403,7 @@ Compounds compose primitives, layouts, and other compounds. They hold behavior (
 | **PasscodeGate** | Composed | TextField, Button | IA-VIEW-PUBLIC | The share reader's passcode entry. As built, composed in the share reader's view document from a password TextField, a Button, and Text, inside ReaderPage (WP-5.4). |
 | **SitePage**, **SiteSection**, **SiteGrid** | Implemented as a layout | Stack, Inline, Text, Icon, NoteContent | IA-VIEW-SITE | The product site's pages (WP-10.1): a skip link, the site's navigation and a footer around the content; sections with stable anchors, some on a raised band; a grid of tiles for the visual-first landing page (D-174). Rendered to static HTML with no script (HLP-08). |
 | **SiteLink**, **SiteText**, **SiteFigure**, **SiteThemeShowcase** | Implemented as a primitive | Plain anchors, text, images, and radio buttons | IA-VIEW-SITE | Plain links, the brand, navigation with the current page marked, and two call-to-action looks; the display type; the app's window as a screenshot with its size and a shadow (or a glow, dark on dark); every theme's screenshot chosen by swatches and a *Light / Dark* switch by radio buttons (D-169, D-174, D-176). |
+| **SiteBadge** | Implemented as a primitive | A link around a picture | IA-VIEW-SITE | Microsoft's *Download from the Microsoft Store* badge, its own artwork unchanged and served from the site, the dark one on a light page and the light one on a dark page, as a link to the Store page (D-445) |
 
 <h2 data-reader-personas="product design engineering">Design decisions</h2>
 

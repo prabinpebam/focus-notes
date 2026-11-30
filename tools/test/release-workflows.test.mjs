@@ -215,7 +215,7 @@ describe("preview-channel.yml (D-122 phase 3, D-129)", () => {
     const run = stepsOf(g)[0].run;
     expect(run).toMatch(/actions\/runs\/\$RUN_ID\/jobs/);
     expect(run).toMatch(/test\("windows"; "i"\)/);
-    expect(run).toMatch(/-lt 5/);
+    expect(run).toMatch(/-lt 9/);
     expect(run).toMatch(/\$2 != "success"/);
     expect(job("build").needs).toBe("gate");
     expect(job("attest").needs).toBe("build");
@@ -236,9 +236,9 @@ describe("preview-channel.yml (D-122 phase 3, D-129)", () => {
     expect(stepsOf(job("build"))[0].run).toMatch(/exit 1/);
   });
 
-  it("ci names its Windows jobs so the gate finds them: the Windows test job and four journey shards", () => {
+  it("ci names its Windows jobs so the gate finds them: the Windows test job and eight journey shards", () => {
     expect(ci.wf.jobs.test.strategy.matrix.os).toContain("windows-latest");
-    expect(ci.wf.jobs["journeys-windows"].strategy.matrix.shard).toHaveLength(4);
+    expect(ci.wf.jobs["journeys-windows"].strategy.matrix.shard).toHaveLength(8);
     expect(ci.wf.jobs["journeys-windows"]["runs-on"]).toBe("windows-latest");
   });
 

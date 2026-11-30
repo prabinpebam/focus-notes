@@ -15,7 +15,7 @@
  */
 import { test, expect, screenAllowed, type Page } from "./fixtures.ts";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { bandProblems, bandStartsMove, quit, windowBox, type Launched } from "./helpers.ts";
@@ -95,6 +95,7 @@ const CATALOG: [string, string, string, boolean?][] = [
   ["settings-workspace", "Settings → Workspace", "Settings, Workspace, for someone already set up: the way back into the picker."],
   ["settings-found", "Open another workspace: We found your notes", "Settings → Open another workspace from GitHub: the same picker, without the steps."],
   ["settings-clone", "Open another workspace: Open from GitHub", "The same picker's More options → Open another repository from GitHub."],
+  ["notes-folder-taken", "Your notes, the folder already has other files", "Open on found notes whose download folder already holds other files: nothing is touched; Choose another folder…, Use a new folder or Back."],
 ];
 const STATES: CatalogState[] = CATALOG.map(([id, label, when, primary], i) => {
   const step = id.split("-")[0]!;
@@ -516,6 +517,38 @@ test("existing notes: checking, initials, We found your notes with several, More
   }
 });
 
+test("Your notes: the download folder already has other files", async () => {
+  test.setTimeout(180_000);
+  const w = await world({ gcm: true });
+  existingInstance(w);
+  w.fakes.store(w.gh.token);
+  // Someone else's files where the notes would go: nothing there may be touched.
+  mkdirSync(w.dirs.docs, { recursive: true });
+  writeFileSync(join(w.dirs.docs, "Tax return 2025.pdf"), "not notes");
+  const l = await begin(w);
+  const { page } = l;
+  try {
+    await getStarted(page);
+    await expect(button(page, "Continue as Ada")).toBeFocused({ timeout: 20_000 });
+    await button(page, "Continue as Ada").click();
+    await heading(page, "We found your notes");
+    // The folder chosen for the notes (Folder, under More options) is one that already holds other files.
+    await l.app.evaluate(({ dialog }, folder) => {
+      dialog.showOpenDialog = (async () => ({ canceled: false, filePaths: [folder] })) as typeof dialog.showOpenDialog;
+    }, w.dirs.docs);
+    await page.evaluate(async () => {
+      const api = (window as unknown as { focusNotes: Record<string, { chooseFolder?: () => Promise<unknown> }> }).focusNotes;
+      await Object.values(api).find((part) => part && typeof part.chooseFolder === "function")!.chooseFolder!();
+    });
+    await button(page, "Open").first().click();
+    await expect(text(page, "That folder already has other files, so your notes can't go there.")).toBeVisible({ timeout: 30_000 });
+    await expect(button(page, "Choose another folder…")).toBeVisible();
+    expect(readdirSync(w.dirs.docs)).toEqual(["Tax return 2025.pdf"]);
+    await shot(l, "notes-folder-taken");
+  } finally {
+    await close(l, w);
+  }
+});
 test("Your notes offline, then Look again finds one workspace", async () => {
   test.setTimeout(180_000);
   const w = await world({ gcm: true });

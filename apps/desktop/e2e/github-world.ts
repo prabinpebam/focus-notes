@@ -115,7 +115,9 @@ export function existingInstance(w: World, withPrivate = true) {
 }
 
 export async function start(w: World, firstRun = true): Promise<Launched> {
-  const l = await launch(w.dirs, w.env, { firstRun });
+  // FOCUS_NOTES_FRE_SCALE draws the window at that scale, for Help's 2x pictures of the first run (D-441).
+  const scale = process.env.FOCUS_NOTES_FRE_SCALE;
+  const l = await launch(w.dirs, w.env, { firstRun, ...(scale ? { args: [`--force-device-scale-factor=${scale}`] } : {}) });
   // Pages a person would open in their browser are recorded instead.
   await l.app.evaluate(({ shell }) => {
     (globalThis as { opened?: string[] }).opened = [];

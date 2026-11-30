@@ -109,8 +109,9 @@ test("FIL-12: a sync conflict offers Resolve; Take the other version by keyboard
   // Opened files (D-410) adds tab stops before the footer; allow a full cycle of the panel.
   await tabTo(page, footer, 40);
   await page.keyboard.press("Enter");
-  // Showing the list, the footer leads back to the tree (D-189).
-  await expect(sheet.getByRole("button", { name: "Browse files" })).toBeVisible();
+  // Showing the list, the footer leads back to the tree (D-189). The view opens with its history listing, so it
+  // gets the listing's 15 s: under a loaded runner the default 5 s missed it (CI 46408825466).
+  await expect(sheet.getByRole("button", { name: "Browse files" })).toBeVisible({ timeout: 15_000 });
   await expect(sheet.getByRole("status").filter({ hasText: "1 note deleted in the last 30 days." })).toBeVisible({ timeout: 15_000 });
   await expect(sheet.getByText(/^Welcome \(your version, /)).toBeVisible();
   expect(await settledAxe(page)).toEqual([]);
