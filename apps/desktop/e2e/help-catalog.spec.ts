@@ -19,7 +19,7 @@ import { files, mod, sendFeedback, settings } from "./surfaces.ts";
 import { repoRoot, world } from "./github-world.ts";
 import { captureRegion, captureWindow, fullNote, openNote } from "./scene-capture.ts";
 import { sharedRow, startSharedProject, type SharedProject } from "./scene-sharing.ts";
-import { HISTORY_NOTE, picture, PROBLEMS, PUBLISHED, RICH, SHOWCASE_ACCOUNT } from "./showcase.ts";
+import { HISTORY_NOTE, picture, PROBLEMS, PUBLISHED, RICH, SCENE_SITE, SHOWCASE_ACCOUNT } from "./showcase.ts";
 import messages from "../../../packages/views/messages/en.json" with { type: "json" };
 
 test.skip(process.env.FOCUS_NOTES_CAPTURE_HELP !== "1", "Opt in with FOCUS_NOTES_CAPTURE_HELP=1");
@@ -614,6 +614,31 @@ for (const theme of ["light", "dark"] as const) {
         await dialog.getByRole("button", { name: /^Test/ }).first().click();
         await expect(dialog.getByText(/^Test failed:/).first()).toBeVisible({ timeout: 15_000 });
         await s.window("problem-ai-test-failed");
+        await page.keyboard.press("Escape");
+      });
+      await soft("problem-sharing-setup", async () => {
+        // Sharing off on this project; turning it on, GitHub asks to wait while the site uploads.
+        await s.l.app.evaluate(({ ipcMain }, site) => {
+          ipcMain.removeHandler("access:load");
+          ipcMain.handle("access:load", () => ({ available: true, configured: false, vault: false, setupAvailable: true, site: "", grants: [] }));
+          ipcMain.removeHandler("sharing:setupPreview");
+          ipcMain.handle("sharing:setupPreview", () => ({ owner: "maya-chen", name: "notebook", site, existing: true }));
+          ipcMain.removeHandler("sharing:setupEnable");
+          ipcMain.handle("sharing:setupEnable", async (event) => {
+            for (const step of ["check", "create", "prepare", "push"]) { event.sender.send("sharing:setupStep", step); await new Promise((r) => setTimeout(r, 120)); }
+            throw new Error("sharing:ratelimited");
+          });
+        }, SCENE_SITE);
+        // A fresh window reads the faked listing.
+        await page.reload();
+        await expect(editor).toBeVisible({ timeout: 20_000 });
+        await settings(page, "Sharing");
+        const dialog = page.getByRole("dialog", { name: "Settings" });
+        await dialog.getByRole("button", { name: "Turn on sharing…", exact: true }).click();
+        const confirmation = page.getByRole("dialog", { name: /^Turn on sharing for/ });
+        await confirmation.getByRole("button", { name: "Turn on sharing", exact: true }).click();
+        await expect(confirmation.getByText(say("sharing.setup.problem.ratelimited"), { exact: false })).toBeVisible({ timeout: 15_000 });
+        await s.window("problem-sharing-setup");
         await page.keyboard.press("Escape");
       });
     } finally {
